@@ -1,0 +1,26 @@
+{0} Clasificación de jugadores ¦ {0} Player leaderboard ¦ {0} Classement des joueurs ¦ {0} Rangliste der Spieler
+{0} Clasificación mundial de jugadores ¦ {0} World player leaderboard ¦ {0} Classement mondial des joueurs ¦ {0} Weltrangliste der Spieler
+🎉 Estás en el puesto ¦ 🎉 You are in position ¦ 🎉 Ta place : ¦ 🎉 Dein Platz:
+Platz ¦ Platz ¦ Platz ¦ Platz
+Ver la clasificación ¦ See the leaderboard ¦ Voir le classement ¦ Rangliste ansehen
+Publica tu nota con un apodo. Se verán también el país, la fecha y la versión del juego. ¦ Publish your score with a nickname. The country, date and game version will also be shown. ¦ Publie ta note avec un pseudo. Le pays, la date et la version du jeu seront aussi visibles. ¦ Veröffentliche deine Note mit einem Spitznamen. Land, Datum und Spielversion sind auch zu sehen.
+Tu apodo ¦ Your nickname ¦ Ton pseudo ¦ Dein Spitzname
+Enviando… ¦ Sending… ¦ Envoi… ¦ Wird gesendet …
+Publicar mi nota ¦ Publish my score ¦ Publier ma note ¦ Note veröffentlichen
+Mejor un apodo: no pongas tu nombre completo. ¦ Use a nickname, not your full name. ¦ Mets un pseudo, pas ton nom complet. ¦ Nimm einen Spitznamen, nicht deinen vollen Namen.
+Ese apodo no se puede publicar. Prueba con otro. ¦ That nickname can’t be published. Try another one. ¦ Ce pseudo ne peut pas être publié. Essaies-en un autre. ¦ Dieser Spitzname geht nicht. Probier einen anderen.
+No se ha podido enviar. Inténtalo otra vez. ¦ It could not be sent. Try again. ¦ L’envoi a échoué. Réessaie. ¦ Senden fehlgeschlagen. Versuch es noch einmal.
+Cargando… ¦ Loading… ¦ Chargement… ¦ Lädt …
+No se ha podido cargar. Inténtalo más tarde. ¦ It could not be loaded. Try again later. ¦ Le chargement a échoué. Réessaie plus tard. ¦ Laden fehlgeschlagen. Versuch es später noch einmal.
+Todavía no hay nadie. ¡Sé la primera persona! ¦ Nobody here yet. Be the first! ¦ Encore personne. Sois la première personne ! ¦ Noch niemand da. Sei die erste Person!
+Partidas publicadas: {0} ¦ Published games: {0} ¦ Parties publiées : {0} ¦ Veröffentlichte Spiele: {0}
+Ver más ¦ Show more ¦ Voir plus ¦ Mehr anzeigen
+Todos los países ¦ All countries ¦ Tous les pays ¦ Alle Länder
+mejor ¦ better ¦ mieux ¦ besser
+peor ¦ worse ¦ moins bien ¦ schlechter
+bueno ¦ good ¦ bon ¦ gut
+malo ¦ bad ¦ mauvais ¦ schlecht
+¿Por qué sube {0}? ¦ Why it goes up: {0} ¦ Pourquoi ça monte : {0} ¦ Warum es steigt: {0}
+¿Por qué baja {0}? ¦ Why it goes down: {0} ¦ Pourquoi ça baisse : {0} ¦ Warum es sinkt: {0}
+desde el año {0} ¦ since {0} ¦ depuis {0} ¦ seit {0}
+{0} {1} en el año {2} ¦ {0} {1} in {2} ¦ {0} {1} en {2} ¦ {0} {1} {2}

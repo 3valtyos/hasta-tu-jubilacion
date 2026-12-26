@@ -1,0 +1,14 @@
+!debt ¦ !debt ¦ !debt ¦ !debt
+rural ¦ rural ¦ rural ¦ rural
+desigualdad ¦ inequality ¦ d’inégalités ¦ Ungleichheit
+la ¦ la ¦ la ¦ la
+el ¦ el ¦ el ¦ el
+Te faltó ¦ You were short by ¦ Il t’a manqué ¦ Dir fehlten
+Te falta ¦ You’re short by ¦ Il te manque ¦ Dir fehlen
+Te faltaron ¦ You were short by ¦ Il t’a manqué ¦ Dir fehlten
+Balance de {0} {1} en la próxima ronda ¦ Results of {0} {1} in the next round ¦ Bilan de {0} {1} au prochain tour ¦ Bilanz in der nächsten Runde: {0} {1}
+Número 1 del país ¦ Number 1 in the country ¦ Numéro 1 du pays ¦ Nummer 1 im Land
+propuesta ¦ proposal ¦ proposition ¦ Vorschlag
+propuestas ¦ proposals ¦ propositions ¦ Vorschläge
+PIB ¦ GDP ¦ PIB ¦ BIP
+poca ¦ low ¦ faible ¦ niedrig

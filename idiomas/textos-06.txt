@@ -1,0 +1,577 @@
+Pulsa para cambiar ¦ Tap to change ¦ Appuie pour changer ¦ Zum Ändern tippen
+bronce ¦ bronze ¦ bronze ¦ Bronze
+plata ¦ silver ¦ argent ¦ Silber
+oro ¦ gold ¦ or ¦ Gold
+diamante ¦ diamond ¦ diamant ¦ Diamant
+Bronce 56, plata 64, oro 72. Para plata u oro, ninguna de las tres partes puede bajar de 50. Diamante: 80 sin que ningún grupo viva peor que sin hacer nada ¦ Bronze 56, silver 64, gold 72. For silver or gold, none of the three parts may fall below 50. Diamond: 80 with no group living worse than if you did nothing ¦ Bronze 56, argent 64, or 72. Pour l’argent ou l’or, aucune des trois parties ne peut passer sous 50. Diamant : 80 sans qu’aucun groupe vive moins bien que sans rien faire ¦ Bronze 56, Silber 64, Gold 72. Für Silber oder Gold darf keiner der drei Teile unter 50 liegen. Diamant: 80, ohne dass eine Gruppe schlechter lebt als ohne Eingriff
+Tu bolsillo ¦ Your pocket ¦ Ta poche ¦ Dein Geldbeutel
+Un cuarto de la nota. Sobre todo, lo que cobras de pensión en tu vida; también, lo que te queda del sueldo después de pagar la casa. Se compara con la misma vida sin tus votos ¦ A quarter of the score. Mostly what you collect in pension over your life; also what is left of your salary after paying for housing. It is compared with the same life without your votes ¦ Un quart de la note. Surtout ce que tu touches de retraite dans ta vie ; aussi ce qui reste du salaire après le logement. On compare avec la même vie sans tes votes ¦ Ein Viertel der Note. Vor allem deine Rente im ganzen Leben, dazu was vom Lohn nach dem Wohnen bleibt. Verglichen mit demselben Leben ohne deine Stimmen
+El país ¦ The country ¦ Le pays ¦ Das Land
+La mitad de la nota. Cómo dejas la deuda, los recortes, los servicios públicos, la riqueza, el empleo, la pobreza y los nacimientos ¦ Half the score. How you leave debt, cuts, public services, wealth, jobs, poverty and births ¦ La moitié de la note. L’état où tu laisses dette, coupes, services publics, richesse, emploi, pauvreté et naissances ¦ Die Hälfte der Note. Wie du Schulden, Kürzungen, öffentliche Dienste, Wohlstand, Jobs, Armut und Geburten hinterlässt
+Un cuarto de la nota. El ánimo medio de pensionistas, trabajadores y jóvenes en toda la partida ¦ A quarter of the score. The average mood of pensioners, workers and young people over the whole game ¦ Un quart de la note. Le moral moyen des retraités, travailleurs et jeunes sur toute la partie ¦ Ein Viertel der Note. Die Durchschnittsstimmung von Rentnern, Beschäftigten und Jungen im ganzen Spiel
+Deuda ¦ Debt ¦ Dette ¦ Schulden
+cero · fondo del ¦ zero · fund of ¦ zéro · fonds de ¦ null · Fonds von
+% del PIB ¦ % of GDP ¦ % du PIB ¦ % des BIP
+Servicios públicos ¦ Public services ¦ Services publics ¦ Öffentliche Dienste
+(hoy, 100) ¦ (today, 100) ¦ (aujourd’hui, 100) ¦ (heute 100)
+Recortes forzosos ¦ Forced cuts ¦ Coupes forcées ¦ Zwangskürzungen
+ninguno ¦ none ¦ aucune ¦ keine
+🏅 Nota ¦ 🏅 Score ¦ 🏅 Note ¦ 🏅 Note
+Tu nota ¦ Your score ¦ Ta note ¦ Deine Note
+El país pesa la mitad; tu pensión y la felicidad, un cuarto cada una. 50 es el país sin tus votos ¦ The country counts for half; your pension and happiness, a quarter each. 50 is the country without your votes ¦ Le pays compte pour moitié ; ta retraite et le bonheur, un quart chacun. 50, c’est le pays sans tes votes ¦ Das Land zählt halb, deine Rente und das Glück je ein Viertel. 50 ist das Land ohne deine Stimmen
+Camino a la medalla ¦ On the way to the medal ¦ En route vers la médaille ¦ Auf dem Weg zur Medaille
+Nota ¦ Score ¦ Note ¦ Note
+⚠️ Para plata u oro, sube ¦ ⚠️ For silver or gold, raise ¦ ⚠️ Pour l’argent ou l’or, monte ¦ ⚠️ Für Silber oder Gold erhöhe
+a 50 ¦ to 50 ¦ à 50 ¦ auf 50
+{0} punto{1} ¦ {0} point{1} ¦ {0} point{1} ¦ {0} Pkt{1}
+para {0} {1} ¦ for {0} {1} ¦ pour {0} {1} ¦ bis {0} {1}
+💎 ¡Nivel diamante! ¦ 💎 Diamond level! ¦ 💎 Niveau diamant ! ¦ 💎 Diamant-Niveau!
+¡Nivel oro! 💎 con 80 y sin que ningún grupo salga perdiendo ¦ Gold level! 💎 with 80 and no group losing out ¦ Niveau or ! 💎 avec 80 et sans aucun groupe perdant ¦ Gold-Niveau! 💎 mit 80 und ohne Verlierergruppe
+Edad · {0} ¦ Age · {0} ¦ Âge · {0} ¦ Alter · {0}
+Años cobrando ¦ Years collecting ¦ Années de retraite ¦ Jahre in Rente
+años · ¦ years · ¦ ans · ¦ Jahre ·
+{0} · sin hacer nada, {1} {2} ¦ {0} · doing nothing, {1} {2} ¦ {0} · sans rien faire, {1} {2} ¦ {0} · ohne Eingriff {1} {2}
+Lo que has cobrado en total ¦ Total you have collected ¦ Ce que tu as touché au total ¦ Insgesamt bekommen
+Lo que ya has cobrado ¦ What you have already collected ¦ Ce que tu as déjà touché ¦ Schon bekommen
+Suma de las pensiones que has recibido de verdad desde ¦ Sum of the pensions you have actually received since ¦ Somme des retraites vraiment reçues depuis ¦ Summe der wirklich erhaltenen Renten seit
+, en euros de hoy ¦ , in today’s euros ¦ , en euros d’aujourd’hui ¦ , in heutigen Euro
+Sin hacer nada: ¦ Doing nothing: ¦ Sans rien faire : ¦ Ohne Eingriff:
+Cobrado en toda tu vida ¦ Collected over your whole life ¦ Touché dans toute ta vie ¦ Im ganzen Leben bekommen
+Cobrado de verdad desde ¦ Actually collected since ¦ Vraiment touché depuis ¦ Wirklich bekommen seit
+Empiezas de cero: aquí se suma lo que cobras ¦ You start from zero: what you collect adds up here ¦ Tu pars de zéro : ce que tu touches s’ajoute ici ¦ Du startest bei null: Hier zählt, was du bekommst
+habrían sido ¦ it would have been ¦ ç’aurait été ¦ wären es
+ya llevarías ¦ you would already have ¦ tu aurais déjà ¦ hättest du schon
+{0} Al final, unos {1} si vives hasta los {2} ¦ {0} In the end, about {1} if you live to {2} ¦ {0} À la fin, environ {1} si tu vis jusqu’à {2} ¦ {0} Am Ende rund {1}, wenn du so alt wirst: {2}
+Lo que se espera al final ¦ What is expected in the end ¦ Ce qu’on attend à la fin ¦ Am Ende erwartet
+Lo cobrado más lo que te queda, si vives hasta los ¦ What you have collected plus what is left, if you live to ¦ Le déjà touché plus ce qui reste, si tu vis jusqu’à ¦ Bisher plus was noch kommt, bei einem Alter von
+Previsión en total, en euros de hoy · sin hacer nada: {0} ¦ Total forecast, in today’s euros · doing nothing: {0} ¦ Prévision totale, en euros d’aujourd’hui · sans rien faire : {0} ¦ Gesamtprognose in heutigen Euro · ohne Eingriff: {0}
+Lo que cobrarás en total ¦ Total you will collect ¦ Ce que tu toucheras au total ¦ Insgesamt wirst du bekommen
+Suma de todas tus pensiones, en euros de hoy, si vives lo que se espera (hasta los ¦ Sum of all your pensions, in today’s euros, if you live as long as expected (to ¦ Somme de toutes tes retraites, en euros d’aujourd’hui, si tu vis comme prévu (jusqu’à ¦ Summe all deiner Renten in heutigen Euro bei erwarteter Lebenszeit (bis
+años) ¦ years) ¦ ans) ¦ Jahre)
+Edad de jubilación ¦ Retirement age ¦ Âge de la retraite ¦ Rentenalter
+Con las leyes que hay ahora ¦ Under the laws in force now ¦ Avec les lois actuelles ¦ Mit den jetzigen Gesetzen
+años en ¦ years old in ¦ ans en ¦ Jahre im Jahr
+Pensión al mes ¦ Pension per month ¦ Retraite par mois ¦ Rente im Monat
+En euros de hoy, 14 pagas al año ¦ In today’s euros, 14 payments a year ¦ En euros d’aujourd’hui, 14 versements par an ¦ In heutigen Euro, 14 Zahlungen im Jahr
+. Al jubilarte eran ¦ . When you retired it was ¦ . À ton départ, c’était ¦ . Beim Renteneintritt waren es
+Los que viviste jubilada ¦ Those you lived in retirement ¦ Celles vécues à la retraite ¦ So lange warst du in Rente
+Según la esperanza de vida simulada. El final real es una incógnita ¦ According to simulated life expectancy. The real end is unknown ¦ Selon l’espérance de vie simulée. La vraie fin est inconnue ¦ Nach simulierter Lebenserwartung. Das echte Ende ist ungewiss
+se han plantado: ánimo a cero ¦ have dug in: mood at zero ¦ se sont braqués : moral à zéro ¦ blockieren: Stimmung auf null
+, al límite: ánimo ¦ , at the limit: mood ¦ , à bout : moral ¦ , am Limit: Stimmung
+Solo se paga el {0} % de cada pensión ¦ Only {0}% of each pension is paid ¦ On ne paie que {0} % de chaque retraite ¦ Nur {0} % jeder Rente werden gezahlt
+Las pensiones no cuadran: faltan {0} al año ¦ Pensions don’t add up: {0} missing a year ¦ Retraites en déséquilibre : il manque {0} par an ¦ Die Renten gehen nicht auf: Es fehlen {0} im Jahr
+País rescatado: no puedes gastar más ¦ Country bailed out: you can’t spend more ¦ Pays sous sauvetage : plus de dépenses possibles ¦ Land unter Rettungsschirm: keine Mehrausgaben
+Pagan más impuestos y reciben menos ¦ They pay more tax and get less ¦ Ils paient plus d’impôts et reçoivent moins ¦ Sie zahlen mehr Steuern und bekommen weniger
+Protestas: el país ahorra y sigue recortando ¦ Protests: the country has savings and keeps cutting ¦ Manifs : le pays épargne et coupe encore ¦ Proteste: Das Land spart und kürzt weiter
+Protestas: tus recortes suman {0} pts del PIB ¦ Protests: your cuts add up to {0} pts of GDP ¦ Manifs : tes coupes font {0} pts de PIB ¦ Proteste: Deine Kürzungen machen {0} Pkt. des BIP aus
+Recortes forzosos: {0} pts del PIB ¦ Forced cuts: {0} pts of GDP ¦ Coupes forcées : {0} pts de PIB ¦ Zwangskürzungen: {0} Pkt. des BIP
+Deuda del {0} %: con {1} % llegan recortes ¦ Debt at {0}%: at {1}% cuts begin ¦ Dette à {0} % : à {1} %, coupes forcées ¦ Schulden bei {0} %: Ab {1} % wird gekürzt
+Clima social {0}: {1} ¦ Social mood {0}: {1} ¦ Climat social {0} : {1} ¦ Soziales Klima {0}: {1}
+estallido social ¦ social unrest ¦ explosion sociale ¦ soziale Unruhen
+Faltan {0} millones de viviendas ¦ {0} million homes missing ¦ Il manque {0} millions de logements ¦ Es fehlen {0} Millionen Wohnungen
+Lista de espera de dependencia: {0} mil ¦ Waiting list for care: {0} thousand ¦ Liste d’attente dépendance : {0} mille ¦ Warteliste für Pflege: {0} Tausend
+Los acreedores vigilan: déficit del {0} % ¦ Creditors are watching: deficit of {0}% ¦ Les créanciers surveillent : déficit de {0} % ¦ Gläubiger schauen hin: Defizit {0} %
+{0} No tocar ¦ {0} Leave it as it is ¦ {0} Ne rien toucher ¦ {0} Nicht anrühren
+Todo sigue como está. Tu jubilación no cambia por este tema. ¦ Everything stays as it is. Your retirement does not change because of this topic. ¦ Tout reste comme avant. Ta retraite ne change pas avec ce sujet. ¦ Alles bleibt, wie es ist. Deine Rente ändert sich durch dieses Thema nicht.
+{0} Familia ¦ {0} Family ¦ {0} Famille ¦ {0} Familie
+Ver chat ▸ ¦ See chat ▸ ¦ Voir le chat ▸ ¦ Zum Chat ▸
+{0} Alertas ¦ {0} Alerts ¦ {0} Alertes ¦ {0} Warnungen
+Déficit del país ¦ Country’s deficit ¦ Déficit du pays ¦ Defizit des Landes
+Déficit pensiones ¦ Pension deficit ¦ Déficit retraites ¦ Rentendefizit
+Ánimo pensionistas ¦ Mood of pensioners ¦ Moral retraités ¦ Stimmung Rentner
+Ánimo trabajadores ¦ Mood of workers ¦ Moral travailleurs ¦ Stimmung Beschäftigte
+Ánimo jóvenes ¦ Mood of the young ¦ Moral jeunes ¦ Stimmung Junge
+{0} Si votas: {1} ¦ {0} If you vote for: {1} ¦ {0} Si tu votes : {1} ¦ {0} Wenn du wählst: {1}
+Previsión para {0} · rango según cómo se ejecute. Déficits, en % del PIB ¦ Forecast for {0} · range depends on how it is carried out. Deficits in % of GDP ¦ Prévision pour {0} · fourchette selon l’exécution. Déficits en % du PIB ¦ Prognose für {0} · Spanne je nach Umsetzung. Defizite in % des BIP
+{0} {1} € en total ¦ {0} {1} € in total ¦ {0} {1} € au total ¦ {0} {1} € insgesamt
+{0} pts ¦ {0} pts ¦ {0} pts ¦ {0} Pkt.
+{0} Puede dejar a cero el ánimo de {1}: se plantarían ¦ {0} May drop the mood to zero for {1}: they would dig in ¦ {0} Peut mettre à zéro le moral : {1}. Ils se braqueraient ¦ {0} Kann die Stimmung auf null bringen: {1}. Sie würden blockieren
+Lo que te queda por cobrar ¦ What you still have to collect ¦ Ce qu’il te reste à toucher ¦ Was du noch bekommst
+{0} Ya cobrado: {1}. Eso no cambia ¦ {0} Already collected: {1}. That does not change ¦ {0} Déjà touché : {1}. Cela ne change pas ¦ {0} Schon bekommen: {1}. Das ändert sich nicht
+Cuánto cambiaría tu nota dentro de 4 años: pensión, país y felicidad. Los efectos lentos se notan más tarde ¦ How much your score would change in 4 years: pension, country and happiness. Slow effects show later ¦ De combien ta note changerait dans 4 ans : retraite, pays et bonheur. Les effets lents se voient plus tard ¦ Wie sich deine Note in 4 Jahren ändert: Rente, Land und Glück. Langsame Wirkungen zeigen sich später
+Bachillerato y a trabajar ¦ Upper secondary, then work ¦ Le bac, puis au travail ¦ Abitur und dann arbeiten
+Bachillerato ¦ Upper secondary ¦ Baccalauréat ¦ Abitur
+FP superior ¦ Higher vocational ¦ Formation pro ¦ Berufsausbildung
+Carrera universitaria ¦ University degree ¦ Études universitaires ¦ Studium an der Uni
+Carrera ¦ Degree ¦ Études ¦ Studium
+Empleo en una empresa ¦ Job in a company ¦ Emploi dans une entreprise ¦ Stelle in einer Firma
+en una empresa ¦ in a company ¦ dans une entreprise ¦ in einer Firma
+Oposición a funcionario ¦ Civil service exam ¦ Concours de fonctionnaire ¦ Prüfung für den Staatsdienst
+plaza de funcionario ¦ civil service post ¦ poste de fonctionnaire ¦ Stelle im Staatsdienst
+Trabajar por tu cuenta ¦ Work for yourself ¦ Travailler à ton compte ¦ Selbstständig arbeiten
+por tu cuenta ¦ for yourself ¦ à ton compte ¦ selbstständig
+meses ¦ months ¦ mois ¦ Monate
+en Bachillerato ¦ in upper secondary ¦ au lycée ¦ auf dem Gymnasium
+estudiando ¦ studying ¦ en études ¦ lernt noch
+en la universidad ¦ at university ¦ à l’université ¦ an der Uni
+en FP ¦ in vocational training ¦ en formation pro ¦ in Ausbildung
+preparando oposiciones ¦ preparing for the civil service exam ¦ prépare un concours ¦ lernt für die Staatsprüfung
+trabaja y estudia ¦ works and studies ¦ travaille et étudie ¦ arbeitet und lernt
+trabaja en una empresa ¦ works in a company ¦ travaille dans une entreprise ¦ arbeitet in einer Firma
+trabaja en la Administración ¦ works in the civil service ¦ travaille dans l’administration ¦ arbeitet im Staatsdienst
+trabaja en su negocio ¦ works in their own business ¦ travaille dans son affaire ¦ arbeitet im eigenen Geschäft
+trabaja por su cuenta ¦ is self-employed ¦ travaille à son compte ¦ arbeitet selbstständig
+Tu sueldo ¦ Your salary ¦ Ton salaire ¦ Dein Lohn
+Lo que te llega al banco cada mes, en 12 pagas ¦ What reaches your bank each month, in 12 payments ¦ Ce qui arrive à ta banque chaque mois, en 12 versements ¦ Was jeden Monat auf dein Konto kommt, 12 Zahlungen
+Aún no trabajas ¦ You don’t work yet ¦ Tu ne travailles pas encore ¦ Du arbeitest noch nicht
+Pulsa para ver tu nómina ¦ Tap to see your payslip ¦ Appuie pour voir ta fiche de paie ¦ Tippe für deinen Lohnzettel
+al mes ¦ a month ¦ par mois ¦ im Monat
+Aún sin sueldo ¦ No salary yet ¦ Pas encore de salaire ¦ Noch kein Lohn
+Ganado: ¦ Earned: ¦ Gagné : ¦ Verdient:
+Tu casa ¦ Your home ¦ Ton logement ¦ Deine Wohnung
+Tu casa en ¦ Your home in ¦ Ton logement en ¦ Deine Wohnung
+Lo que pagas al mes por ella ¦ What you pay for it each month ¦ Ce que tu paies par mois pour lui ¦ Was du im Monat dafür zahlst
+sin esta propuesta ¦ without this proposal ¦ sans cette proposition ¦ ohne diesen Vorschlag
+{0} Tu sueldo neto: {1} · en {2} ¦ {0} Your net salary: {1} · in {2} ¦ {0} Ton salaire net : {1} · en {2} ¦ {0} Dein Nettolohn: {1} · {2}
+no cambia ¦ no change ¦ ne change pas ¦ gleich
+Tu sueldo{0} ¦ Your salary{0} ¦ Ton salaire{0} ¦ Dein Lohn{0}
+Tu sueldo neto en ¦ Your net salary in ¦ Ton salaire net en ¦ Dein Nettolohn
+Lo que te llegaría al banco cada mes, después de impuestos y cotizaciones ¦ What would reach your bank each month, after tax and contributions ¦ Ce qui arriverait à ta banque chaque mois, après impôts et cotisations ¦ Was jeden Monat aufs Konto käme, nach Steuern und Beiträgen
+en ¦ in ¦ en ¦ in
+empiezas a trabajar ¦ you start working ¦ tu commences à travailler ¦ du fängst an zu arbeiten
+preparas oposiciones ¦ you prepare for the civil service exam ¦ tu prépares un concours ¦ du lernst für die Staatsprüfung
+¡apruebas la oposición! ¦ you pass the civil service exam! ¦ tu réussis le concours ! ¦ du bestehst die Staatsprüfung!
+cambias de trabajo ¦ you change jobs ¦ tu changes de travail ¦ du wechselst den Job
+vuelves a estudiar ¦ you go back to studying ¦ tu reprends tes études ¦ du lernst wieder
+terminas los estudios ¦ you finish your studies ¦ tu finis tes études ¦ du beendest die Ausbildung
+vendes un piso por las deudas ¦ you sell a flat because of debts ¦ tu vends un appart à cause des dettes ¦ du verkaufst wegen Schulden eine Wohnung
+pierdes tu empresa por las deudas ¦ you lose your company because of debts ¦ tu perds ton entreprise à cause des dettes ¦ du verlierst wegen Schulden deine Firma
+tienes que vender la casa por las deudas ¦ you have to sell your home because of debts ¦ tu dois vendre ton logement à cause des dettes ¦ du musst wegen Schulden dein Zuhause verkaufen
+te mudas a algo más barato porque no llegas ¦ you move somewhere cheaper because you can’t afford it ¦ tu déménages pour moins cher, faute de moyens ¦ du ziehst um, weil das Geld nicht reicht
+muere uno de tus padres: heredas ¦ one of your parents dies: you inherit ¦ un de tes parents meurt : tu hérites de ¦ ein Elternteil stirbt: Du erbst
+y pagas ¦ and pay ¦ et tu paies ¦ und zahlst
+de sucesiones ¦ in inheritance tax ¦ de droits de succession ¦ Erbschaftsteuer
+sin apenas impuestos ¦ with hardly any tax ¦ presque sans impôts ¦ fast ohne Steuern
+Hacienda te pilla y pagas ¦ the tax office catches you and you pay ¦ le fisc t’attrape et tu paies ¦ das Finanzamt erwischt dich, du zahlst
+tu empresa sube de nivel: ¦ your company moves up a level: ¦ ton entreprise passe au niveau : ¦ deine Firma steigt auf:
+¡tienes un hijo! ¦ you have a child! ¦ tu as un enfant ! ¦ du bekommst ein Kind!
+Tu vida: ¦ Your life: ¦ Ta vie : ¦ Dein Leben:
+un año ¦ one year ¦ un an ¦ ein Jahr
+en paro ¦ unemployed ¦ au chômage ¦ arbeitslos
+cuatro años de trabajo ¦ four years of work ¦ quatre ans de travail ¦ vier Jahre Arbeit
+un año de trabajo ¦ one year of work ¦ un an de travail ¦ ein Jahr Arbeit
+años de trabajo ¦ years of work ¦ ans de travail ¦ Jahre Arbeit
+Has ganado ¦ You have earned ¦ Tu as gagné ¦ Verdient hast du
+netos en este tiempo ¦ net in this time ¦ net pendant ce temps ¦ netto in dieser Zeit
+Vives de tu pensión ¦ You live on your pension ¦ Tu vis de ta retraite ¦ Du lebst von deiner Rente
+Todavía sin sueldo ¦ Still no salary ¦ Toujours pas de salaire ¦ Noch immer kein Lohn
+. Ahorro: ¦ . Savings: ¦ . Épargne : ¦ . Erspartes:
+. Con ¦ . With ¦ . Avec ¦ . Anlage:
+has perdido ¦ you have lost ¦ tu as perdu ¦ Verlust
+has ganado ¦ you have gained ¦ tu as gagné ¦ Gewinn
+Empiezas a ganar antes, con el sueldo más bajo y más riesgo de paro. ¦ You start earning sooner, with the lowest salary and more risk of unemployment. ¦ Tu gagnes ta vie plus tôt, avec le salaire le plus bas et plus de risque de chômage. ¦ Du verdienst früher, mit dem niedrigsten Lohn und mehr Risiko, arbeitslos zu werden.
+Dos años de estudio y un oficio con salida. ¦ Two years of study and a trade in demand. ¦ Deux ans d’études et un métier recherché. ¦ Zwei Jahre Ausbildung und ein gefragter Beruf.
+Cuatro años sin ganar. Después, el sueldo más alto y menos paro. ¦ Four years without earning. Then the highest salary and less unemployment. ¦ Quatre ans sans gagner. Ensuite, le salaire le plus haut et moins de chômage. ¦ Vier Jahre ohne Verdienst. Danach der höchste Lohn und weniger Arbeitslosigkeit.
+Empiezas ya. Si el país va mal, puedes quedarte en paro. ¦ You start right away. If the country does badly, you may lose your job. ¦ Tu commences tout de suite. Si le pays va mal, tu peux perdre ton emploi. ¦ Du fängst sofort an. Geht es dem Land schlecht, kannst du arbeitslos werden.
+De 1 a 3 años estudiando sin sueldo; más si hay recortes. Después no hay paro, pero los recortes del Estado te bajan el sueldo. ¦ 1 to 3 years of study without pay; more if there are cuts. After that no unemployment, but State cuts lower your salary. ¦ De 1 à 3 ans d’études sans salaire ; plus s’il y a des coupes. Ensuite pas de chômage, mais les coupes de l’État baissent ton salaire. ¦ 1 bis 3 Jahre Lernen ohne Lohn, bei Kürzungen länger. Danach nie arbeitslos, aber Kürzungen des Staates senken deinen Lohn.
+Puede irte muy bien o muy mal: lo sabrás con los años. Pagas tú toda la cotización y, si es la mínima, tu pensión será baja. ¦ It may go very well or very badly: time will tell. You pay the whole contribution yourself and, if it is the minimum, your pension will be low. ¦ Ça peut très bien ou très mal aller : tu le sauras avec les années. Tu paies toute la cotisation et, si c’est le minimum, ta retraite sera basse. ¦ Es kann sehr gut oder sehr schlecht laufen: Das zeigt die Zeit. Du zahlst den ganzen Beitrag selbst, und beim Minimum wird deine Rente niedrig.
+TU VIDA · {0} · {1} AÑOS ¦ YOUR LIFE · {0} · {1} YEARS OLD ¦ TA VIE · {0} · {1} ANS ¦ DEIN LEBEN · {0} · {1} JAHRE
+Cifras medias con las leyes de hoy, en euros de hoy. Tus votos las irán cambiando{0}. ¦ Average figures under today’s laws, in today’s euros. Your votes will change them{0}. ¦ Chiffres moyens avec les lois d’aujourd’hui, en euros d’aujourd’hui. Tes votes les changeront{0}. ¦ Durchschnittswerte nach heutigen Gesetzen, in heutigen Euro. Deine Stimmen ändern sie{0}.
+🎒 ¿Qué vas a estudiar? ¦ 🎒 What are you going to study? ¦ 🎒 Que vas-tu étudier ? ¦ 🎒 Was willst du lernen?
+💼 ¿De qué vas a trabajar? ¦ 💼 What work will you do? ¦ 💼 Quel travail vas-tu faire ? ¦ 💼 Was willst du arbeiten?
+, y podrás cambiar de trabajo más adelante ¦ , and you can change jobs later ¦ , et tu pourras changer de travail plus tard ¦ , und den Job kannst du später wechseln
+Empiezas a los ¦ You start at age ¦ Tu commences à (ans) ¦ Start mit (Alter)
+Edad a la que empiezas a trabajar ¦ Age at which you start working ¦ Âge où tu commences à travailler ¦ Alter, in dem du zu arbeiten anfängst
+Primer sueldo ¦ First salary ¦ Premier salaire ¦ Erster Lohn
+Neto al mes, en ¦ Net per month, in ¦ Net par mois, en ¦ Netto im Monat, Jahr
+A los 40 ¦ At 40 ¦ À 40 ans ¦ Mit 40
+/mes ¦ /month ¦ /mois ¦ /Monat
+Sueldo neto al mes, en 12 pagas ¦ Net salary per month, in 12 payments ¦ Salaire net par mois, en 12 versements ¦ Nettolohn im Monat, 12 Zahlungen
+Riesgo de paro ¦ Unemployment risk ¦ Risque de chômage ¦ Risiko Arbeitslosigkeit
+Probabilidad de estar en paro cada año, a los 40 ¦ Chance of being unemployed each year, at 40 ¦ Probabilité d’être au chômage chaque année, à 40 ans ¦ Chance, mit 40 in einem Jahr arbeitslos zu sein
+Pensión ¦ Pension ¦ Retraite ¦ Rente
+Tu primera pensión, en 14 pagas ¦ Your first pension, in 14 payments ¦ Ta première retraite, en 14 versements ¦ Deine erste Rente, 14 Zahlungen
+Hecho: empiezas en ¦ Done: you start in ¦ C’est fait : tu commences en ¦ Erledigt: Du beginnst
+. Ya puedes montar tu negocio ¦ . You can now set up your business ¦ . Tu peux déjà monter ton affaire ¦ . Du kannst jetzt dein Geschäft gründen
+Con tus padres ¦ With your parents ¦ Chez tes parents ¦ Bei deinen Eltern
+Barato, pero sin hijos ¦ Cheap, but no children ¦ Pas cher, mais sans enfants ¦ Billig, aber ohne Kinder
+Habitación alquilada ¦ Rented room ¦ Chambre louée ¦ WG-Zimmer
+Sin hijos ¦ No children ¦ Sans enfants ¦ Ohne Kinder
+Alquilar piso pequeño ¦ Rent a small flat ¦ Louer un petit appart ¦ Kleine Wohnung mieten
+60 m² en pareja. Hasta 1 hijo ¦ 60 m² as a couple. Up to 1 child ¦ 60 m² en couple. Jusqu’à 1 enfant ¦ 60 m² zu zweit. Bis 1 Kind
+Alquilar piso grande ¦ Rent a large flat ¦ Louer un grand appart ¦ Große Wohnung mieten
+90 m² en pareja. Hasta 3 hijos ¦ 90 m² as a couple. Up to 3 children ¦ 90 m² en couple. Jusqu’à 3 enfants ¦ 90 m² zu zweit. Bis 3 Kinder
+Comprar piso pequeño ¦ Buy a small flat ¦ Acheter un petit appart ¦ Kleine Wohnung kaufen
+Comprar piso grande ¦ Buy a large flat ¦ Acheter un grand appart ¦ Große Wohnung kaufen
+Austero ¦ Frugal ¦ Économe ¦ Sparsam
+Lo justo. Ahorras más ¦ Just enough. You save more ¦ Le strict nécessaire. Tu épargnes plus ¦ Nur das Nötige. Du sparst mehr
+Normal ¦ Normal ¦ Normal ¦ Normal
+Lo que gasta una persona media ¦ What an average person spends ¦ Ce que dépense une personne moyenne ¦ So viel gibt man im Schnitt aus
+Con caprichos ¦ With treats ¦ Avec des plaisirs ¦ Mit Extras
+Viajes, cenas y ocio ¦ Trips, dinners and fun ¦ Voyages, restos et loisirs ¦ Reisen, Essengehen und Freizeit
+¡Vais a tener un hijo! Nacerá en ¦ You’re having a child! Due in ¦ Vous allez avoir un enfant ! Naissance en ¦ Ihr bekommt ein Kind! Geburt:
+Te mudas en ¦ You move in ¦ Tu déménages en ¦ Umzug:
+, con la casa pagada ¦ , with the home paid off ¦ , logement déjà payé ¦ , Wohnung ganz bezahlt
+Pagas toda la hipoteca ¦ You pay off the whole mortgage ¦ Tu rembourses tout le prêt ¦ Du zahlst den ganzen Kredit ab
+Te juegas la empresa. Lo sabrás en ¦ You bet the company. You will know in ¦ Tu mises l’entreprise. Réponse en ¦ Du setzt die Firma aufs Spiel. Ergebnis:
+Vendes parte de tu empresa ¦ You sell part of your company ¦ Tu vends une part de ton entreprise ¦ Du verkaufst einen Teil deiner Firma
+Inviertes en tu empresa ¦ You invest in your company ¦ Tu investis dans ton entreprise ¦ Du investierst in deine Firma
+Vendes un piso ¦ You sell a flat ¦ Tu vends un appart ¦ Du verkaufst eine Wohnung
+Compras un piso para alquilar ¦ You buy a flat to let ¦ Tu achètes un appart à louer ¦ Du kaufst eine Wohnung zum Vermieten
+Despides a ¦ You lay off ¦ Tu licencies ¦ Du entlässt
+una persona ¦ one person ¦ une personne ¦ eine Person
+Contratas a ¦ You hire ¦ Tu embauches ¦ Du stellst ein:
+Abres tu negocio en ¦ You open your business in ¦ Tu ouvres ton affaire en ¦ Du eröffnest dein Geschäft
+Sales de la inversión ¦ You leave the investment ¦ Tu sors du placement ¦ Du löst die Anlage auf
+Sacas tu dinero de ¦ You take your money out of ¦ Tu retires ton argent : ¦ Du ziehst Geld ab:
+Inviertes en ¦ You invest in ¦ Tu investis : ¦ Du investierst:
+Hecho: desde ¦ Done: from ¦ C’est fait : dès ¦ Erledigt: ab
+{0} Tu mes: lo que entra y lo que sale ¦ {0} Your month: what comes in and goes out ¦ {0} Ton mois : ce qui entre et ce qui sort ¦ {0} Dein Monat: Was kommt und was geht
+a la derecha, lo que cambian tus votos ¦ on the right, what your votes change ¦ à droite, ce que tes votes changent ¦ rechts, was deine Stimmen ändern
+Pensión neta ¦ Net pension ¦ Retraite nette ¦ Nettorente
+Sueldo neto ¦ Net salary ¦ Salaire net ¦ Nettolohn
+Repartido en 12 meses ¦ Spread over 12 months ¦ Réparti sur 12 mois ¦ Auf 12 Monate verteilt
+Gastos del día a día ¦ Everyday spending ¦ Dépenses du quotidien ¦ Ausgaben im Alltag
+Comida, ropa, transporte y ocio. Ritmo: ¦ Food, clothes, transport and leisure. Lifestyle: ¦ Nourriture, vêtements, transport et loisirs. Rythme : ¦ Essen, Kleidung, Verkehr und Freizeit. Stil:
+, porque estás en números rojos ¦ , because you are in the red ¦ , car tu es dans le rouge ¦ , weil du im Minus bist
+Hipoteca y recibos: quedan ¦ Mortgage and bills, still to go: ¦ Prêt et factures, il reste ¦ Kredit und Rechnungen, noch
+Lo que aportas en casa ¦ What you chip in at home ¦ Ce que tu donnes à la maison ¦ Was du zu Hause beisteuerst
+Tu mitad de la hipoteca, luz, comunidad e impuestos ¦ Your half of the mortgage, power, building fees and taxes ¦ Ta moitié du prêt, électricité, charges et impôts ¦ Deine Hälfte von Kredit, Strom, Nebenkosten und Steuern
+Tu parte del alquiler y los recibos ¦ Your share of rent and bills ¦ Ta part du loyer et des factures ¦ Dein Anteil an Miete und Rechnungen
+Un hijo ¦ One child ¦ Un enfant ¦ Ein Kind
+Tu mitad de lo que cuesta criarlos, hasta los 22 años ¦ Your half of what it costs to raise them, up to 22 ¦ Ta moitié du coût pour les élever, jusqu’à 22 ans ¦ Deine Hälfte der Kosten, bis sie 22 sind
+Coche de gasolina ¦ Petrol car ¦ Voiture à essence ¦ Benziner
+Coche eléctrico ¦ Electric car ¦ Voiture électrique ¦ Elektroauto
+Seguro, taller y ¦ Insurance, repairs and ¦ Assurance, garage et ¦ Versicherung, Werkstatt und
+. Sube y baja con la energía ¦ . Goes up and down with energy ¦ . Varie avec l’énergie ¦ . Schwankt mit der Energie
+Servicio doméstico ¦ Domestic help ¦ Aide ménagère ¦ Haushaltshilfe
+Tu mitad. Cambia con el salario mínimo ¦ Your half. Changes with the minimum wage ¦ Ta moitié. Change avec le salaire minimum ¦ Deine Hälfte. Hängt am Mindestlohn
+Seguro médico ¦ Health insurance ¦ Assurance santé ¦ Krankenversicherung
+Más caro con la edad ¦ More expensive with age ¦ Plus chère avec l’âge ¦ Wird mit dem Alter teurer
+Tus cuidados ¦ Your care ¦ Tes soins ¦ Deine Pflege
+Cuidados de tus padres ¦ Care for your parents ¦ Soins de tes parents ¦ Pflege deiner Eltern
+Con plaza pública: pagas una parte ¦ With a public place: you pay part of it ¦ Avec une place publique : tu en paies une partie ¦ Mit öffentlichem Platz: Du zahlst einen Teil
+Sin plaza pública: pagas la residencia ¦ Without a public place: you pay for the care home ¦ Sans place publique : tu paies la maison de retraite ¦ Ohne öffentlichen Platz: Du zahlst das Heim
+Piso alquilado ¦ Let flat ¦ Appart loué ¦ Vermietete Wohnung
+pisos alquilados ¦ let flats ¦ apparts loués ¦ vermietete Wohnungen
+: quedan ¦ : still ¦ : reste ¦ : noch
+meses de hipoteca ¦ months of mortgage ¦ mois de prêt ¦ Monate Kredit
+Lo que te pagan menos hipoteca y gastos ¦ What tenants pay you minus mortgage and costs ¦ Ce qu’on te paie moins prêt et frais ¦ Mieteinnahmen minus Kredit und Kosten
+Tu empresa te paga ¦ Your company pays you ¦ Ton entreprise te verse ¦ Deine Firma zahlt dir
+Un 2 % de lo que vale, cada año ¦ 2% of what it is worth, every year ¦ 2 % de sa valeur, chaque année ¦ 2 % ihres Werts, jedes Jahr
+{0} Tus padres necesitan ayuda y no hay plaza pública. Los cuidas tú: trabajas menos y ganas un 10 % menos. ¦ {0} Your parents need help and there is no public place. You care for them: you work less and earn 10% less. ¦ {0} Tes parents ont besoin d’aide et il n’y a pas de place publique. Tu t’en occupes : tu travailles moins et gagnes 10 % de moins. ¦ {0} Deine Eltern brauchen Hilfe, und es gibt keinen öffentlichen Platz. Du pflegst sie: Du arbeitest weniger und verdienst 10 % weniger.
+{0} Necesitas cuidados y estás en lista de espera. ¦ {0} You need care and are on the waiting list. ¦ {0} Tu as besoin de soins et tu es sur liste d’attente. ¦ {0} Du brauchst Pflege und stehst auf der Warteliste.
+Te sobra ¦ Left over ¦ Il te reste ¦ Übrig
+Te falta ¦ Short by ¦ Il te manque ¦ Es fehlen
+{0} Debes {1}. Vives con lo justo y pagas un 7 % de intereses. Si la deuda crece, tendrás que irte a algo más barato. ¦ {0} You owe {1}. You live on the bare minimum and pay 7% interest. If the debt grows, you will have to move somewhere cheaper. ¦ {0} Tu dois {1}. Tu vis avec le strict minimum et paies 7 % d’intérêts. Si la dette grandit, tu devras prendre moins cher. ¦ {0} Du schuldest {1}. Du lebst vom Nötigsten und zahlst 7 % Zinsen. Wachsen die Schulden, musst du billiger wohnen.
+{0} Declaración de la renta de {1} ¦ {0} Tax return for {1} ¦ {0} Déclaration de revenus {1} ¦ {0} Steuererklärung {1}
+Impuesto por tu pensión ¦ Tax on your pension ¦ Impôt sur ta retraite ¦ Steuer auf deine Rente
+Impuesto por tu trabajo ¦ Tax on your work ¦ Impôt sur ton travail ¦ Steuer auf deine Arbeit
+IRPF de todo el año ¦ Income tax for the whole year ¦ Impôt sur le revenu de l’année ¦ Einkommensteuer fürs ganze Jahr
+Por tus alquileres ¦ On your rents ¦ Sur tes loyers ¦ Auf deine Mieten
+La mitad de lo que ganas alquilando no paga ¦ Half of what you earn from letting is tax-free ¦ La moitié de ce que tu gagnes en louant n’est pas imposée ¦ Die Hälfte deiner Mieteinnahmen ist steuerfrei
+Por tus ahorros y tu empresa ¦ On your savings and company ¦ Sur ton épargne et ton entreprise ¦ Auf Erspartes und Firma
+Del 19 % al 30 % de lo que has ganado ¦ 19% to 30% of what you gained ¦ De 19 % à 30 % de ce que tu as gagné ¦ 19 % bis 30 % deines Gewinns
+Rebaja por hijos ¦ Child allowance ¦ Réduction pour enfants ¦ Abzug für Kinder
+Tu mitad del mínimo por hijos ¦ Your half of the allowance for children ¦ Ta moitié de l’abattement pour enfants ¦ Deine Hälfte des Kinderfreibetrags
+Lo que has ocultado ¦ What you hid ¦ Ce que tu as caché ¦ Was du verschwiegen hast
+Si te inspeccionan, lo pagas doble ¦ If they inspect you, you pay double ¦ En cas de contrôle, tu paies le double ¦ Bei einer Prüfung zahlst du doppelt
+Ya te lo habían quitado ¦ Already taken off ¦ Déjà prélevé ¦ Schon abgezogen
+Lo que la empresa y el banco ya pagaron por ti ¦ What the company and the bank already paid for you ¦ Ce que l’entreprise et la banque ont déjà payé pour toi ¦ Was Firma und Bank schon für dich zahlten
+Ni pagas ni te devuelven ¦ Nothing to pay, nothing back ¦ Rien à payer, rien à rendre ¦ Nichts zu zahlen, nichts zurück
+Hacienda te devuelve ¦ The tax office refunds you ¦ Le fisc te rend ¦ Du bekommst zurück
+Te toca pagar ¦ You have to pay ¦ Tu dois payer ¦ Du musst zahlen
+{0} Inspección: Hacienda te reclama {1} entre lo ocultado y la multa. ¦ {0} Inspection: the tax office claims {1} from you, hidden income plus fine. ¦ {0} Contrôle : le fisc te réclame {1}, montant caché et amende compris. ¦ {0} Prüfung: Das Finanzamt fordert {1}, Verschwiegenes plus Strafe.
+Declararlo todo ¦ Declare everything ¦ Tout déclarer ¦ Alles angeben
+Duermes tranquilo ¦ You sleep soundly ¦ Tu dors tranquille ¦ Du schläfst ruhig
+Ocultar una parte ¦ Hide part of it ¦ En cacher une partie ¦ Einen Teil verschweigen
+Pagas menos. Cada año hay un ¦ You pay less. Every year there is a ¦ Tu paies moins. Chaque année, il y a ¦ Du zahlst weniger. Jedes Jahr gibt es
+% de riesgo de inspección, y la multa es el doble ¦ % chance of inspection, and the fine is double ¦ % de risque de contrôle, et l’amende est le double ¦ % Risiko einer Prüfung, und die Strafe ist das Doppelte
+Ahora ¦ Now ¦ Maintenant ¦ Jetzt
+Desde ¦ From ¦ Dès ¦ Ab
+· deshacer ¦ · undo ¦ · annuler ¦ · zurück
+Salir a otros países ¦ Expand abroad ¦ Aller à l’étranger ¦ Ins Ausland gehen
+Abres en medio mundo ¦ You open in half the world ¦ Tu ouvres dans la moitié du monde ¦ Du eröffnest auf der halben Welt
+Apostar por robots e inteligencia artificial ¦ Bet on robots and artificial intelligence ¦ Miser sur les robots et l’intelligence artificielle ¦ Auf Roboter und künstliche Intelligenz setzen
+O te comes el mercado o te come él ¦ Eat the market or be eaten ¦ Tu manges le marché ou il te mange ¦ Du frisst den Markt oder er dich
+Fabricar cohetes ¦ Build rockets ¦ Construire des fusées ¦ Raketen bauen
+Una locura. Es el camino a lo más alto ¦ Madness. It is the way to the very top ¦ Une folie. C’est le chemin vers le sommet ¦ Verrückt. Aber der Weg ganz nach oben
+✅ superado ¦ ✅ beaten ¦ ✅ dépassé ¦ ✅ überholt
+te falta multiplicarla por ¦ multiply yours by ¦ il faut la multiplier par ¦ du brauchst das Fache: ×
+{0} {1} (en {2} serían {3}): {4} ¦ {0} {1} (in {2} it would be {3}): {4} ¦ {0} {1} (en {2}, ce serait {3}) : {4} ¦ {0} {1} ({2} wären das {3}): {4}
+{0} Elon Musk, el más rico del mundo (en {1} serían {2}): {3} ¦ {0} Elon Musk, the richest person in the world (in {1} it would be {2}): {3} ¦ {0} Elon Musk, le plus riche du monde (en {1}, ce serait {2}) : {3} ¦ {0} Elon Musk, der Reichste der Welt ({1} wären das {2}): {3}
+Amancio Ortega, el más rico de España ¦ Amancio Ortega, the richest person in Spain ¦ Amancio Ortega, le plus riche d’Espagne ¦ Amancio Ortega, der Reichste in Spanien
+La mayor fortuna de España, como referencia ¦ The largest fortune in Spain, as a reference ¦ La plus grande fortune d’Espagne, comme repère ¦ Das größte Vermögen Spaniens, zum Vergleich
+tu apuesta de ¦ your bet: ¦ ton pari : ¦ deine Wette:
+¡aciertas con ¦ it pays off: ¦ pari gagné : ¦ gewonnen:
+salir a otros países ¦ expanding abroad ¦ aller à l’étranger ¦ Ausland
+los robots ¦ robots ¦ les robots ¦ Roboter
+los cohetes ¦ rockets ¦ les fusées ¦ Raketen
+fracasa y la empresa pierde un ¦ fails and the company loses ¦ échoue et l’entreprise perd ¦ scheitert, die Firma verliert
+y la empresa se multiplica por ¦ and the company multiplies by ¦ et l’entreprise se multiplie par ¦ und die Firma wächst um das Fache: ×
+Nivel de tu empresa ¦ Your company’s level ¦ Niveau de ton entreprise ¦ Stufe deiner Firma
+{0} Has metido {1} y ahora vale {2}: {3}. {4} ¦ {0} You have put in {1} and now it is worth {2}: {3}. {4} ¦ {0} Tu as mis {1} et elle vaut maintenant {2} : {3}. {4} ¦ {0} Eingesetzt hast du {1}, jetzt ist sie wert: {2}: {3}. {4}
+Siguiente: ¦ Next: ¦ Suivant : ¦ Nächste:
+No hay nadie por encima ¦ There is nobody above ¦ Il n’y a personne au-dessus ¦ Darüber ist keiner
+Último año: ¦ Last year: ¦ Dernière année : ¦ Letztes Jahr:
+Empieza este año ¦ Starts this year ¦ Commence cette année ¦ Beginnt dieses Jahr
+La llevas tú. ¦ You run it. ¦ C’est toi qui la diriges. ¦ Du leitest sie.
+La lleva un encargado: crece 3 puntos menos al año que si la llevaras tú. ¦ A manager runs it: it grows 3 points less a year than if you ran it. ¦ Un gérant la dirige : elle croît de 3 points de moins par an que si c’était toi. ¦ Ein Geschäftsführer leitet sie: Sie wächst 3 Punkte weniger im Jahr als mit dir.
+la cuenta del banco ¦ the bank account ¦ le compte en banque ¦ Bankkonto
+el fondo tranquilo ¦ the quiet fund ¦ le fonds tranquille ¦ ruhiger Fonds
+la bolsa ¦ the stock market ¦ la Bourse ¦ Börse
+criptomonedas ¦ cryptocurrency ¦ les cryptomonnaies ¦ Kryptowährungen
+deuda a un año ¦ one-year bonds ¦ la dette à un an ¦ Staatspapiere (1 Jahr)
+deuda del país ¦ government bonds ¦ la dette du pays ¦ Staatsanleihen
+la bolsa del país ¦ the national stock market ¦ la Bourse du pays ¦ Börse des Landes
+el S&amp;P 500 ¦ the S&amp;P 500 ¦ le S&amp;P 500 ¦ S&amp;P 500
+{0} Tu dinero en {1} ¦ {0} Your money in {1} ¦ {0} Ton argent : {1} ¦ {0} Dein Geld: {1}
+Has invertido ¦ You have invested ¦ Tu as investi ¦ Investiert
+Ahora vale ¦ Now worth ¦ Vaut maintenant ¦ Jetzt wert
+Pierdes ¦ You lose ¦ Tu perds ¦ Verlust
+Ganas ¦ You gain ¦ Tu gagnes ¦ Gewinn
+Lo que hizo tu inversión ese año ¦ What your investment did that year ¦ Ce qu’a fait ton placement cette année-là ¦ So lief deine Anlage in dem Jahr
+Salir de la inversión ¦ Leave the investment ¦ Sortir du placement ¦ Anlage auflösen
+Todo vuelve a tu cuenta del banco ¦ Everything goes back to your bank account ¦ Tout revient sur ton compte ¦ Alles geht zurück aufs Konto
+Sacas ¦ You take out ¦ Tu retires ¦ Du bekommst
+Sacado hoy ¦ Taken out today ¦ Retiré aujourd’hui ¦ Heute abgehoben
+Antes, deshaz lo que has invertido hoy ¦ First undo what you invested today ¦ D’abord, annule ce que tu as investi aujourd’hui ¦ Nimm erst die heutige Anlage zurück
+Sacar la mitad ¦ Take out half ¦ Retirer la moitié ¦ Die Hälfte abheben
+El resto sigue invertido ¦ The rest stays invested ¦ Le reste demeure placé ¦ Der Rest bleibt angelegt
+Cada año sube o baja al azar, con medias parecidas a las que hubo de verdad y ya quitada la subida de precios. El pasado no asegura el futuro. Los impuestos se pagan cada año en la declaración, así que salir no cuesta nada. ¦ Each year it goes up or down at random, with averages similar to the real ones and price rises already taken off. The past does not guarantee the future. Taxes are paid each year in your tax return, so leaving costs nothing. ¦ Chaque année, ça monte ou baisse au hasard, avec des moyennes proches de la réalité et sans l’inflation. Le passé n’assure pas l’avenir. Les impôts se paient chaque année dans la déclaration, donc sortir ne coûte rien. ¦ Jedes Jahr geht es zufällig hoch oder runter, im Schnitt ähnlich wie in echt und ohne Inflation. Die Vergangenheit garantiert nichts. Steuern zahlst du jährlich mit der Erklärung, Aussteigen kostet also nichts.
+{0} Gastar tu dinero ¦ {0} Spend your money ¦ {0} Dépenser ton argent ¦ {0} Dein Geld ausgeben
+Podrás hacerlo cuando toque votar. ¦ You can do this when it is time to vote. ¦ Tu pourras le faire au moment de voter. ¦ Das geht, wenn wieder gewählt wird.
+Entrada ¦ Deposit ¦ Apport ¦ Anzahlung
+/mes durante ¦ /month for ¦ /mois pendant ¦ /Monat für
+El banco ya no te da hipoteca ¦ The bank won’t give you a mortgage any more ¦ La banque ne te prête plus ¦ Die Bank gibt dir keinen Kredit mehr
+Te faltan ¦ You’re short by ¦ Il te manque ¦ Dir fehlen
+de entrada ¦ for the deposit ¦ d’apport ¦ Anzahlung
+La cuota pasa del 35 % de tu sueldo ¦ The payment is over 35% of your salary ¦ La mensualité dépasse 35 % de ton salaire ¦ Die Rate liegt über 35 % deines Lohns
+No cabéis todos ¦ You don’t all fit ¦ Vous ne tenez pas tous ¦ Zu klein für euch alle
+Ya no tienes edad ¦ You’re too old for this ¦ Tu n’as plus l’âge ¦ Du bist zu alt dafür
+Sin sueldo no puedes ¦ You can’t without a salary ¦ Impossible sans salaire ¦ Ohne Lohn geht das nicht
+. Te quedan ¦ . You have left ¦ . Il te reste ¦ . Offen sind noch
+de hipoteca ( ¦ of mortgage ( ¦ de prêt ( ¦ Kredit (
+años). Debes ¦ years). You owe ¦ ans). Tu dois ¦ Jahre). Du schuldest
+. Ya está pagada ¦ . Already paid off ¦ . Déjà payé ¦ . Schon bezahlt
+Piso pequeño, de golpe ¦ Small flat, in cash ¦ Petit appart, comptant ¦ Kleine Wohnung, bar
+Piso grande, de golpe ¦ Large flat, in cash ¦ Grand appart, comptant ¦ Große Wohnung, bar
+Sin hipoteca. Tu mitad con impuestos y gastos: ¦ No mortgage. Your half with taxes and costs: ¦ Sans prêt. Ta moitié avec impôts et frais : ¦ Ohne Kredit. Deine Hälfte mit Steuern und Kosten:
+. Después, solo ¦ . After that, only ¦ . Ensuite, seulement ¦ . Danach nur
+/mes de recibos ¦ /month in bills ¦ /mois de factures ¦ /Monat Rechnungen
+Pagar toda la hipoteca ¦ Pay off the whole mortgage ¦ Rembourser tout le prêt ¦ Ganzen Kredit abzahlen
+y te quedan ¦ and still have ¦ et il te reste ¦ und zahlst noch
+. Te quitas una cuota de ¦ . You get rid of a payment of ¦ . Tu évites une mensualité de ¦ . Du sparst eine Rate von
+Tener otro hijo ¦ Have another child ¦ Avoir un autre enfant ¦ Noch ein Kind bekommen
+Tener un hijo ¦ Have a child ¦ Avoir un enfant ¦ Ein Kind bekommen
+Tenéis ¦ Children: ¦ Enfants : ¦ Kinder:
+. En tu casa caben ¦ . Your home fits ¦ . Place chez toi pour ¦ . Platz ist für
+Unos ¦ About ¦ Environ ¦ Etwa
+/mes hasta los 22 años ¦ /month until they are 22 ¦ /mois jusqu’à 22 ans ¦ /Monat, bis es 22 ist
+Necesitas un piso para ti ¦ You need a flat of your own ¦ Il te faut ton propre appart ¦ Du brauchst eine eigene Wohnung
+Necesitas una casa más grande ¦ You need a bigger home ¦ Il te faut plus grand ¦ Du brauchst mehr Platz
+No cabéis más ¦ No room for more ¦ Plus de place ¦ Kein Platz mehr
+Deuda a un año ¦ One-year bonds ¦ Dette à un an ¦ Staatspapiere, 1 Jahr
+Prestas dinero al país durante un año. Es lo más tranquilo, pero apenas gana a la subida de precios ¦ You lend money to the country for a year. It is the quietest option, but barely beats rising prices ¦ Tu prêtes de l’argent au pays pendant un an. C’est le plus tranquille, mais ça bat à peine la hausse des prix ¦ Du leihst dem Land ein Jahr lang Geld. Am ruhigsten, schlägt aber die Preise kaum
+En España, de 1976 a 2025 rindió un ¦ In Spain, from 1976 to 2025 it returned ¦ En Espagne, de 1976 à 2025, rendement de ¦ In Spanien brachte das von 1976 bis 2025
++1 % al año ¦ +1% a year ¦ +1 % par an ¦ +1 % im Jahr
+. Entre 2006 y 2025, un −1 % ¦ . Between 2006 and 2025, −1% ¦ . Entre 2006 et 2025, −1 % ¦ . Zwischen 2006 und 2025 −1 %
+Deuda a 10 años ¦ 10-year bonds ¦ Dette à 10 ans ¦ Staatsanleihen, 10 Jahre
+Bonos a 10 años. Si tus votos endeudan más al país y suben los intereses, tus bonos bajan; los años siguientes pagan más ¦ Bonds for 10 years. If your votes push up the country’s debt and interest rates rise, your bonds fall; in later years they pay more ¦ Obligations à 10 ans. Si tes votes endettent le pays et font monter les taux, elles baissent ; ensuite elles rapportent plus ¦ Anleihen über 10 Jahre. Machen deine Stimmen mehr Schulden und steigen die Zinsen, sinken sie; in den Jahren danach zahlen sie mehr
++2,6 % al año ¦ +2.6% a year ¦ +2,6 % par an ¦ +2,6 % im Jahr
+. Entre 2006 y 2025, un +1,3 % ¦ . Between 2006 and 2025, +1.3% ¦ . Entre 2006 et 2025, +1,3 % ¦ . Zwischen 2006 und 2025 +1,3 %
+Bolsa del país ¦ National stock market ¦ Bourse du pays ¦ Börse des Landes
+Las empresas más grandes de la bolsa nacional ¦ The largest companies on the national market ¦ Les plus grandes entreprises de la Bourse nationale ¦ Die größten Firmen der nationalen Börse
+De 1976 a 2025 la bolsa española rindió un ¦ From 1976 to 2025 the Spanish market returned ¦ De 1976 à 2025, la Bourse espagnole a rapporté ¦ Von 1976 bis 2025 brachte die spanische Börse
++4,9 % al año ¦ +4.9% a year ¦ +4,9 % par an ¦ +4,9 % im Jahr
+. En 2008 perdió un 36,5 % y en 2025 ganó casi un 50 % (sin quitar la inflación) ¦ . In 2008 it lost 36.5% and in 2025 it gained almost 50% (before inflation) ¦ . En 2008, −36,5 %, et en 2025, presque +50 % (sans retirer l’inflation) ¦ . 2008 verlor sie 36,5 %, 2025 gewann sie fast 50 % (ohne Abzug der Inflation)
+Las 500 empresas más grandes de Estados Unidos ¦ The 500 largest companies in the United States ¦ Les 500 plus grandes entreprises des États-Unis ¦ Die 500 größten Firmen der USA
+De 1900 a 2025 la bolsa de EE. UU. rindió un ¦ From 1900 to 2025 the US market returned ¦ De 1900 à 2025, la Bourse américaine a rapporté ¦ Von 1900 bis 2025 brachte die US-Börse
++6,6 % al año ¦ +6.6% a year ¦ +6,6 % par an ¦ +6,6 % im Jahr
+. En 2008 perdió un 36,6 % y en 2024 ganó un 24,9 % (sin quitar la inflación) ¦ . In 2008 it lost 36.6% and in 2024 it gained 24.9% (before inflation) ¦ . En 2008, −36,6 %, et en 2024, +24,9 % (sans retirer l’inflation) ¦ . 2008 verlor sie 36,6 %, 2024 gewann sie 24,9 % (ohne Abzug der Inflation)
+Bitcoin ¦ Bitcoin ¦ Bitcoin ¦ Bitcoin
+No hay nada detrás que dé beneficios: vale lo que otros quieran pagar ¦ There is nothing behind it that earns profits: it is worth what others will pay ¦ Rien derrière qui rapporte : ça vaut ce que les autres veulent payer ¦ Dahinter steckt nichts, was Gewinn bringt: Es ist wert, was andere zahlen
+En 2018 perdió un 73,5 %, en 2020 ganó un ¦ In 2018 it lost 73.5%, in 2020 it gained ¦ En 2018, −73,5 % ; en 2020, il a gagné ¦ 2018 verlor er 73,5 %, 2020 gewann er
+, en 2022 perdió un 64,4 % y en 2026 llevaba un −49,4 % (15 de diciembre). Nadie sabe qué hará: en el juego, a la larga ganas la mitad de las veces ¦ , in 2022 it lost 64.4% and in 2026 it stood at −49.4% (15 December). Nobody knows what it will do: in the game, in the long run you win half the time ¦ , en 2022, −64,4 %, et en 2026 il était à −49,4 % (15 décembre). Personne ne sait la suite : dans le jeu, à la longue tu gagnes une fois sur deux ¦ , 2022 verlor er 64,4 %, und 2026 stand er bei −49,4 % (15. Dezember). Keiner weiß, was kommt: Im Spiel gewinnst du auf Dauer in der Hälfte der Fälle
+Inviertes ¦ You invest ¦ Tu investis ¦ Du investierst
+Pulsa otra cantidad para sumar más ¦ Tap another amount to add more ¦ Appuie sur un autre montant pour ajouter ¦ Tippe einen anderen Betrag, um mehr zu geben
+Desde hoy ¦ From today ¦ Dès aujourd’hui ¦ Ab heute
+Antes, sal de tu inversión de arriba ¦ First leave your investment above ¦ D’abord, sors de ton placement ci-dessus ¦ Löse erst deine Anlage oben auf
+Acabas de sacar dinero de aquí ¦ You have just taken money out of here ¦ Tu viens d’en retirer de l’argent ¦ Hier hast du gerade Geld abgehoben
+Invertir ¦ Invest ¦ Investir ¦ Investiere
+más ¦ more ¦ de plus ¦ mehr
+Un cuarto de lo que te queda ¦ A quarter of what you have left ¦ Un quart de ce qu’il te reste ¦ Ein Viertel vom Rest
+La mitad de lo que te queda ¦ Half of what you have left ¦ La moitié de ce qu’il te reste ¦ Die Hälfte vom Rest
+Todo lo que te queda ¦ Everything you have left ¦ Tout ce qu’il te reste ¦ Alles, was übrig ist
+Pon tus ahorros a trabajar ¦ Put your savings to work ¦ Fais travailler ton épargne ¦ Lass dein Erspartes arbeiten
+Necesitas al menos ¦ You need at least ¦ Il te faut au moins ¦ Du brauchst mindestens
+Comprar un piso para alquilar ¦ Buy a flat to let ¦ Acheter un appart à louer ¦ Wohnung zum Vermieten kaufen
+Te queda al mes ¦ Each month you keep ¦ Il te reste par mois ¦ Im Monat bleiben dir
+con la hipoteca ( ¦ with the mortgage ( ¦ avec le prêt ( ¦ mit Kredit (
+) y ¦ ) and ¦ ) et ¦ ) und
+al acabarla. Los topes lo bajan ¦ once it is paid. Rent caps lower it ¦ une fois fini. Les plafonds le baissent ¦ danach. Mietdeckel senken das
+· tienes ¦ · you have ¦ · tu en as ¦ · du hast
+Ya tienes 3 ¦ You already have 3 ¦ Tu en as déjà 3 ¦ Du hast schon 3
+El banco no te presta tanto ¦ The bank won’t lend you that much ¦ La banque ne te prête pas autant ¦ So viel leiht dir die Bank nicht
+Comprarlo de golpe, sin hipoteca ¦ Buy it in cash, with no mortgage ¦ L’acheter comptant, sans prêt ¦ Bar kaufen, ohne Kredit
+al mes desde el primer día ¦ a month from day one ¦ par mois dès le premier jour ¦ im Monat ab dem ersten Tag
+Vender un piso alquilado ¦ Sell a let flat ¦ Vendre un appart loué ¦ Vermietete Wohnung verkaufen
+Cobras su precio menos la hipoteca ¦ You get its price minus the mortgage ¦ Tu touches son prix moins le prêt ¦ Du bekommst den Preis minus Kredit
+De media, unos ¦ On average, about ¦ En moyenne, environ ¦ Im Schnitt rund
+Sin coche ¦ No car ¦ Sans voiture ¦ Kein Auto
+Bus, tren y a pie ¦ Bus, train and on foot ¦ Bus, train et à pied ¦ Bus, Bahn und zu Fuß
+/mes. Sube si la energía se encarece ¦ /month. Rises if energy gets expensive ¦ /mois. Monte si l’énergie augmente ¦ /Monat. Steigt mit teurer Energie
+/mes. Le afecta menos la energía ¦ /month. Energy affects it less ¦ /mois. L’énergie le touche moins ¦ /Monat. Energie wirkt weniger
+Limpias tú ¦ You do the cleaning ¦ Tu fais le ménage ¦ Du putzt selbst
+Gratis, pero cansa ¦ Free, but tiring ¦ Gratuit, mais fatigant ¦ Kostenlos, aber anstrengend
+0 €/mes ¦ 0 €/month ¦ 0 €/mois ¦ 0 €/Monat
+Ayuda 4 horas a la semana ¦ Help 4 hours a week ¦ Aide 4 heures par semaine ¦ Hilfe 4 Stunden pro Woche
+Más tiempo libre. Tu mitad ¦ More free time. Your half ¦ Plus de temps libre. Ta moitié ¦ Mehr Freizeit. Deine Hälfte
+Alguien toda la semana ¦ Someone all week ¦ Quelqu’un toute la semaine ¦ Hilfe die ganze Woche
+A jornada completa. Tu mitad ¦ Full time. Your half ¦ À temps plein. Ta moitié ¦ Vollzeit. Deine Hälfte
+Primero, vete de casa ¦ First, move out ¦ D’abord, quitte la maison ¦ Zieh erst zu Hause aus
+Necesitas un piso ¦ You need a flat ¦ Il te faut un appart ¦ Du brauchst eine Wohnung
+Dejar el seguro médico ¦ Drop the health insurance ¦ Arrêter l’assurance santé ¦ Krankenversicherung kündigen
+Solo sanidad pública ¦ Public health care only ¦ Seulement le public ¦ Nur öffentliche Versorgung
+Ahorras ¦ You save ¦ Tu économises ¦ Du sparst
+Seguro médico privado ¦ Private health insurance ¦ Assurance santé privée ¦ Private Krankenversicherung
+Te protege si la sanidad pública empeora. Hoy los servicios están al ¦ Protects you if public health care gets worse. Services today are at ¦ Te protège si la santé publique empire. Les services sont aujourd’hui à ¦ Schützt dich, wenn die öffentliche Versorgung schlechter wird. Heute stehen die Dienste bei
+/mes, y sube con la edad ¦ /month, and it rises with age ¦ /mois, et ça monte avec l’âge ¦ /Monat, steigt mit dem Alter
+Tus padres necesitan ayuda ¦ Your parents need help ¦ Tes parents ont besoin d’aide ¦ Deine Eltern brauchen Hilfe
+y tienen plaza pública ¦ and have a public place ¦ et ont une place publique ¦ und haben einen öffentlichen Platz
+y no hay plaza ¦ and there is no place ¦ et il n’y a pas de place ¦ und es gibt keinen Platz
+Necesitas ayuda ¦ You need help ¦ Tu as besoin d’aide ¦ Du brauchst Hilfe
+y tienes plaza pública ¦ and have a public place ¦ et tu as une place publique ¦ und hast einen öffentlichen Platz
+Para tus padres, y para ti de mayor, si no hay plaza pública ¦ For your parents, and for you when older, if there is no public place ¦ Pour tes parents, et toi plus tard, s’il n’y a pas de place publique ¦ Für deine Eltern und später für dich, wenn ein öffentlicher Platz fehlt
+No pagar cuidados ¦ Do not pay for care ¦ Ne pas payer de soins ¦ Keine Pflege bezahlen
+Si no hay plaza, a esperar ¦ If there is no place, wait ¦ Sans place, on attend ¦ Ohne Platz heißt es warten
+Gratis ¦ Free ¦ Gratuit ¦ Kostenlos
+Pagar cuidados si no hay plaza ¦ Pay for care if there is no place ¦ Payer des soins s’il n’y a pas de place ¦ Pflege bezahlen, wenn kein Platz da ist
+. Hoy, ¦ . Today, ¦ . Aujourd’hui, ¦ . Heute warten
+mil personas esperan ¦ thousand people are waiting ¦ mille personnes attendent ¦ Tausend Menschen
+/mes por tus padres, ¦ /month for your parents, ¦ /mois pour tes parents, ¦ /Monat für deine Eltern,
+por ti ¦ for you ¦ pour toi ¦ für dich
+Pagar la carrera a un hijo ¦ Pay for a child’s degree ¦ Payer les études d’un enfant ¦ Einem Kind das Studium zahlen
+Estudiar fuera cuatro años. Tu mitad ¦ Four years studying away. Your half ¦ Quatre ans d’études ailleurs. Ta moitié ¦ Vier Jahre woanders studieren. Deine Hälfte
+Ya se la has pagado ¦ You have already paid for it ¦ Tu les as déjà payées ¦ Schon bezahlt
+Aún es pequeño ¦ Still too young ¦ Encore trop petit ¦ Noch zu klein
+Ya ha terminado ¦ Already finished ¦ Déjà terminé ¦ Schon fertig
+Ayudar con la entrada de su casa ¦ Help with the deposit on their home ¦ Aider pour l’apport de son logement ¦ Bei der Anzahlung fürs Zuhause helfen
+Se independiza antes ¦ They move out sooner ¦ Il part plus tôt ¦ Zieht früher aus
+Ya le has ayudado ¦ You have already helped ¦ Tu as déjà aidé ¦ Du hast schon geholfen
+Aún es joven ¦ Still young ¦ Encore jeune ¦ Noch zu jung
+Hacer un máster o curso ¦ Do a master’s or a course ¦ Faire un master ou un cours ¦ Master oder Kurs machen
+Sueldo un 5 % más alto. Solo una vez ¦ Salary 5% higher. Only once ¦ Salaire 5 % plus haut. Une seule fois ¦ 5 % mehr Lohn. Nur einmal
+Poner placas solares ¦ Install solar panels ¦ Poser des panneaux solaires ¦ Solaranlage installieren
+Ahorras unos ¦ You save about ¦ Tu économises environ ¦ Du sparst etwa
+al mes en luz ¦ a month on electricity ¦ par mois d’électricité ¦ Strom im Monat
+Necesitas casa propia ¦ You need a home of your own ¦ Il te faut ton propre logement ¦ Du brauchst ein eigenes Zuhause
+Abrir un local ¦ Open premises ¦ Ouvrir un local ¦ Ladenlokal eröffnen
+Solo web y herramientas ¦ Website and tools only ¦ Seulement site web et outils ¦ Nur Website und Werkzeug
+Ganas un 10 % más ¦ You earn 10% more ¦ Tu gagnes 10 % de plus ¦ Du verdienst 10 % mehr
+Ganas un 6 % más ¦ You earn 6% more ¦ Tu gagnes 6 % de plus ¦ Du verdienst 6 % mehr
+Web, herramientas y local ¦ Website, tools and premises ¦ Site web, outils et local ¦ Website, Werkzeug und Lokal
+Tu negocio ya está al completo ¦ Your business is complete ¦ Ton affaire est au complet ¦ Dein Geschäft ist komplett
+Montarlo todo: web, herramientas y local ¦ Set it all up: website, tools and premises ¦ Tout monter : site web, outils et local ¦ Alles einrichten: Website, Werkzeug und Lokal
+Ganas un 16 % más ¦ You earn 16% more ¦ Tu gagnes 16 % de plus ¦ Du verdienst 16 % mehr
+Contratar a una persona ¦ Hire one person ¦ Embaucher une personne ¦ Eine Person einstellen
+Contratar a ¦ Hire ¦ Embaucher ¦ Einstellen:
+Pagas sueldo y Seguridad Social: ¦ Wages and Social Security: ¦ Salaire et Sécurité sociale : ¦ Lohn und Sozialabgaben:
+/mes. ¦ /month. ¦ /mois. ¦ /Monat.
+dejan ¦ they bring in ¦ gain de ¦ bringen sie
+cuestan ¦ they cost ¦ perte de ¦ kosten sie
+Si el negocio va normal, ¦ If business is normal, ¦ Si l’affaire va normalement, ¦ Läuft es normal,
+te dejan ¦ they bring in ¦ gain de ¦ bringen sie
+te deja ¦ this brings in ¦ gain de ¦ bringt das
+al mes antes de impuestos; si va mal, pierdes ¦ a month before tax; if it goes badly, you lose ¦ par mois avant impôts ; si ça va mal, perte de ¦ im Monat vor Steuern; läuft es schlecht, verlierst du
+de 3 ¦ of 3 ¦ sur 3 ¦ von 3
+Ten antes ¦ First have ¦ Aie d’abord ¦ Erst brauchst du
+ahorrados ¦ saved ¦ d’épargne ¦ gespart
+Convertirlo en una gran empresa ¦ Turn it into a big company ¦ En faire une grande entreprise ¦ Zum Großunternehmen machen
+Invierte en ella y llega a magnate ¦ Invest in it and become a tycoon ¦ Investis dedans et deviens magnat ¦ Investiere und werde Magnat
+Antes, abre un local ¦ First open premises ¦ D’abord, ouvre un local ¦ Erst ein Lokal eröffnen
+Antes, contrata a alguien ¦ First hire someone ¦ D’abord, embauche quelqu’un ¦ Erst jemanden einstellen
+Despedir a una persona ¦ Lay off one person ¦ Licencier une personne ¦ Eine Person entlassen
+Indemnización ¦ Severance pay ¦ Indemnité ¦ Abfindung
+Despedir a las ¦ Lay off all ¦ Licencier les ¦ Alle entlassen:
+Tienda por internet ¦ Online shop ¦ Boutique en ligne ¦ Onlineshop
+Bar o tienda de barrio ¦ Bar or local shop ¦ Bar ou magasin de quartier ¦ Bar oder Laden im Viertel
+Taller o pequeña fábrica ¦ Workshop or small factory ¦ Atelier ou petite usine ¦ Werkstatt oder kleine Fabrik
+Montar: ¦ Set up: ¦ Monter : ¦ Gründen:
+Sin dejar lo que haces: lo lleva un encargado y te paga un 2 % de lo que vale al año ¦ Without leaving what you do: a manager runs it and it pays you 2% of its value a year ¦ Sans quitter ce que tu fais : un gérant la dirige et elle te verse 2 % de sa valeur par an ¦ Neben deinem Job: Ein Geschäftsführer leitet es, du bekommst 2 % des Werts im Jahr
+Ya has hecho un cambio en esta ronda ¦ You have already made a change this round ¦ Tu as déjà fait un changement ce tour ¦ Du hast diese Runde schon etwas geändert
+Primero, termina los estudios o la oposición ¦ First finish your studies or exam ¦ D’abord, finis tes études ou le concours ¦ Beende erst Ausbildung oder Prüfung
+Unirte a tu negocio ¦ Join your business ¦ Rejoindre ton affaire ¦ Ins eigene Geschäft einsteigen
+Dejas tu trabajo y lo llevas tú: crece 3 puntos más cada año. Empiezas ya con clientes ¦ You leave your job and run it yourself: it grows 3 points more each year. You start with clients already ¦ Tu quittes ton travail et la diriges : elle croît de 3 points de plus par an. Tu commences déjà avec des clients ¦ Du kündigst und leitest es selbst: Es wächst 3 Punkte mehr im Jahr. Kunden hast du schon
+Te unes en ¦ You join in ¦ Tu la rejoins en ¦ Einstieg:
+Vas a invertir ¦ You are about to invest ¦ Tu vas investir ¦ Du investierst gleich
+Todo lo que te queda. Si la empresa cae, te quedas sin colchón ¦ Everything you have left. If the company falls, you have no cushion ¦ Tout ce qu’il te reste. Si l’entreprise chute, plus de réserve ¦ Alles, was du hast. Fällt die Firma, bleibt kein Polster
+Pasa a valer tu empresa ¦ Your company becomes worth ¦ Ton entreprise vaudra ¦ Deine Firma ist dann wert
+Invertir en tu empresa ¦ Invest in your company ¦ Investir dans ton entreprise ¦ In deine Firma investieren
+Mete ahorros en ella cuando quieras ¦ Put savings into it whenever you like ¦ Mets-y de l’épargne quand tu veux ¦ Steck Erspartes hinein, wann du willst
+pierdes ¦ you lose ¦ tu perds ¦ du verlierst
+la mitad ¦ half ¦ la moitié ¦ die Hälfte
+Te juegas toda la empresa ¦ You bet the whole company ¦ Tu mises toute l’entreprise ¦ Du setzt die ganze Firma aufs Spiel
+Aún no se sabe cómo acaba tu apuesta de ¦ The result is not known yet for your bet of ¦ On ne sait pas encore pour ton pari de ¦ Noch offen ist deine Wette von
+Tu empresa debe valer ¦ Your company must be worth ¦ Ton entreprise doit valoir ¦ Deine Firma muss wert sein:
+Vender la mitad de tu empresa ¦ Sell half your company ¦ Vendre la moitié de ton entreprise ¦ Halbe Firma verkaufen
+Pasa a tus ahorros, menos un 20 % de impuestos ¦ Goes to your savings, minus 20% tax ¦ Va à ton épargne, moins 20 % d’impôts ¦ Geht aufs Ersparte, minus 20 % Steuern
+Vender toda tu empresa ¦ Sell your whole company ¦ Vendre toute ton entreprise ¦ Ganze Firma verkaufen
+Se acaba el riesgo ¦ No more risk ¦ Fini le risque ¦ Kein Risiko mehr
+Elige lo que quieras. Todo empieza el año que viene y puedes deshacerlo hasta que votes la última consulta. ¦ Choose what you like. Everything starts next year and you can undo it until you cast the last vote. ¦ Choisis ce que tu veux. Tout commence l’an prochain et tu peux annuler jusqu’à ton dernier vote. ¦ Wähle, was du willst. Alles beginnt nächstes Jahr, und du kannst es bis zur letzten Stimme zurücknehmen.
+invertidos ¦ invested ¦ investis ¦ investiert
+Casa ¦ Home ¦ Logement ¦ Wohnen
+Pagar de golpe ¦ Pay in cash ¦ Payer comptant ¦ Bar bezahlen
+con tus ahorros ¦ with your savings ¦ avec ton épargne ¦ mit deinem Ersparten
+Mejoras ¦ Improvements ¦ Améliorations ¦ Verbesserungen
+Hijos ¦ Children ¦ Enfants ¦ Kinder
+Salud y cuidados ¦ Health and care ¦ Santé et soins ¦ Gesundheit und Pflege
+Apuestas para llegar a lo más alto ¦ Bets to reach the very top ¦ Paris pour arriver au sommet ¦ Wetten für den Weg nach ganz oben
+se sabe a los 3 años; la ciencia y el empleo del país mejoran tu suerte ¦ known after 3 years; the country’s science and jobs improve your luck ¦ résultat après 3 ans ; la science et l’emploi du pays aident ta chance ¦ Ergebnis nach 3 Jahren; Forschung und Jobs im Land helfen dem Glück
+Tu negocio ¦ Your business ¦ Ton affaire ¦ Dein Geschäft
+Ritmo de vida ¦ Lifestyle ¦ Rythme de vie ¦ Lebensstil
+Coche ¦ Car ¦ Voiture ¦ Auto
+{0} Tus inversiones ¦ {0} Your investments ¦ {0} Tes placements ¦ {0} Deine Anlagen
+{0} Invertir más ¦ {0} Invest more ¦ {0} Investir plus ¦ {0} Mehr investieren
+elige dónde y cuánto ¦ choose where and how much ¦ choisis où et combien ¦ wähle wo und wie viel
+{0}. El dinero que no inviertes se queda en el banco: ni sube ni baja. ¦ {0}. Money you don’t invest stays in the bank: it neither rises nor falls. ¦ {0}. L’argent non investi reste à la banque : il ne monte ni ne baisse. ¦ {0}. Was du nicht anlegst, bleibt auf der Bank: Es steigt nicht und sinkt nicht.
+En la vida real: {0}. ¦ In real life: {0}. ¦ Dans la vraie vie : {0}. ¦ Im echten Leben: {0}.
+Pisos ¦ Flats ¦ Apparts ¦ Wohnungen
+En ti ¦ In yourself ¦ En toi ¦ In dich selbst
+Tu sueldo neto al mes, año a año ¦ Your net salary per month, year by year ¦ Ton salaire net par mois, année par année ¦ Dein Nettolohn im Monat, Jahr für Jahr
+{0}: en paro ¦ {0}: unemployed ¦ {0} : au chômage ¦ {0}: arbeitslos
+{0} Tu negocio ¦ {0} Your business ¦ {0} Ton affaire ¦ {0} Dein Geschäft
+Quién lo lleva ¦ Who runs it ¦ Qui la dirige ¦ Wer es leitet
+Un encargado ¦ A manager ¦ Un gérant ¦ Ein Geschäftsführer
+Si lo llevas tú, crece 3 puntos más cada año ¦ If you run it, it grows 3 points more each year ¦ Si tu la diriges, elle croît de 3 points de plus par an ¦ Leitest du es selbst, wächst es 3 Punkte mehr im Jahr
+Te paga ¦ It pays you ¦ Elle te verse ¦ Zahlt dir
+Lo que ganas trabajando en él ¦ What you earn working in it ¦ Ce que tu gagnes en y travaillant ¦ Was du mit deiner Arbeit darin verdienst
+Ya sin impuestos ni cuota de autónomo ¦ After tax and self-employed contributions ¦ Après impôts et cotisation d’indépendant ¦ Nach Steuern und Beitrag für Selbstständige
+Personas contratadas ¦ People hired ¦ Personnes embauchées ¦ Angestellte
+te cuestan ¦ they cost you ¦ elles te coûtent ¦ kosten dich
+Ninguna ¦ None ¦ Aucune ¦ Keine
+Lo que ingresan menos lo que cuestan, antes de impuestos ¦ What they bring in minus what they cost, before tax ¦ Ce qu’elles rapportent moins leur coût, avant impôts ¦ Was sie einbringen minus Kosten, vor Steuern
+Todo montado ¦ All set up ¦ Tout est monté ¦ Alles eingerichtet
+Falta el local ¦ Premises missing ¦ Il manque le local ¦ Lokal fehlt
+Sin montar ¦ Not set up ¦ Pas encore monté ¦ Nicht eingerichtet
+La web da un 6 % más y el local, un 10 % más ¦ The website adds 6% and the premises 10% ¦ Le site web rapporte 6 % de plus et le local 10 % ¦ Die Website bringt 6 % mehr, das Lokal 10 %
+Si lo vendes hoy ¦ If you sell it today ¦ Si tu la vends aujourd’hui ¦ Wenn du heute verkaufst
+Ya descontado un 20 % de impuestos ¦ With 20% tax already taken off ¦ 20 % d’impôts déjà déduits ¦ 20 % Steuern schon abgezogen
+Apuesta en marcha: ¦ Bet under way: ¦ Pari en cours : ¦ Laufende Wette:
+Se sabe en ¦ Result in ¦ Résultat en ¦ Ergebnis:
+Nómina: {0} → {1} al mes ({2}){3} ¦ Payslip: {0} → {1} a month ({2}){3} ¦ Paie : {0} → {1} par mois ({2}){3} ¦ Lohn: {0} → {1} im Monat ({2}){3}
+desde ¦ since ¦ depuis ¦ seit
+{0} Mi vida ¦ {0} My life ¦ {0} Ma vie ¦ {0} Mein Leben
+Esta partida empezó antes de que existiera la vida laboral. En la próxima podrás elegir estudios y trabajo. ¦ This game started before working life existed. In the next one you can choose studies and work. ¦ Cette partie a commencé avant l’arrivée de la vie professionnelle. Dans la prochaine, tu choisiras études et travail. ¦ Dieses Spiel begann, bevor es das Berufsleben gab. Beim nächsten kannst du Ausbildung und Job wählen.
+En la próxima ronda elegirás tus estudios y tu trabajo. ¦ In the next round you will choose your studies and your job. ¦ Au prochain tour, tu choisiras tes études et ton travail. ¦ In der nächsten Runde wählst du Ausbildung und Job.
+Lo que ingresa tu negocio ¦ What your business brings in ¦ Ce que rapporte ton affaire ¦ Einnahmen deines Geschäfts
+Antes de pagar a tus empleados ¦ Before paying your employees ¦ Avant de payer tes employés ¦ Bevor du deine Leute bezahlst
+Tu empleado: sueldo y cotización ¦ Your employee: wages and contributions ¦ Ton employé : salaire et cotisation ¦ Deine Kraft: Lohn und Beiträge
+Tus ¦ Your ¦ Tes ¦ Deine
+empleados: sueldos y cotización ¦ employees: wages and contributions ¦ employés : salaires et cotisations ¦ Angestellten: Löhne und Beiträge
+Cada uno cuesta ¦ Each one costs ¦ Chacun coûte ¦ Jeder kostet
+al mes: ¦ a month: ¦ par mois : ¦ im Monat:
+de sueldo y ¦ in wages and ¦ de salaire et ¦ Lohn und
+de Seguridad Social ¦ in Social Security ¦ de Sécurité sociale ¦ Sozialabgaben
+Lo que cuestas a la Administración ¦ What you cost the State ¦ Ce que tu coûtes à l’administration ¦ Was du den Staat kostest
+Lo que cuestas a la empresa ¦ What you cost the company ¦ Ce que tu coûtes à l’entreprise ¦ Was du die Firma kostest
+Tu sueldo bruto más lo que se paga por ti a la Seguridad Social ¦ Your gross salary plus what is paid for you to Social Security ¦ Ton salaire brut plus ce qu’on paie pour toi à la Sécurité sociale ¦ Dein Bruttolohn plus die für dich gezahlten Sozialabgaben
+Cotización de la Administración ¦ State’s contribution ¦ Cotisation de l’administration ¦ Beitrag des Staates
+Cotización de la empresa ¦ Company’s contribution ¦ Cotisation de l’entreprise ¦ Beitrag der Firma
+Un ¦ It is ¦ Soit ¦ Das sind
+% sobre tu base de cotización. No sale en tu sueldo bruto ¦ % of your contribution base. It is not part of your gross salary ¦ % de ta base de cotisation. N’apparaît pas dans ton brut ¦ % deiner Beitragsgrundlage. Steht nicht in deinem Bruttolohn
+De cada 100 € que {0} por ti: {1} € te llegan, {2} € van a la Seguridad Social{3} y {4} € son IRPF. ¦ Of every 100 € {0} for you: {1} € reach you, {2} € go to Social Security{3} and {4} € are income tax. ¦ Sur 100 € {0} pour toi : tu reçois {1} €, {2} € vont à la Sécurité sociale{3} et {4} € sont de l’impôt. ¦ Von 100 €, die {0} für dich zahlt: {1} € bekommst du, {2} € gehen an die Sozialversicherung{3} und {4} € sind Steuer.
+pagan ¦ paid ¦ payés ¦ man
+paga la empresa ¦ the company pays ¦ payés par l’entreprise ¦ die Firma
+€ a tu plan de pensiones ¦ € to your pension plan ¦ € à ton plan de retraite ¦ € in deinen Rentenplan
+{0} Tu nómina de {1} ¦ {0} Your payslip for {1} ¦ {0} Ta fiche de paie {1} ¦ {0} Dein Lohnzettel {1}

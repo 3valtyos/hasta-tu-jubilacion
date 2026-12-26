@@ -1,0 +1,450 @@
+Te llega al banco ¦ Reaches your bank ¦ Arrive à ta banque ¦ Kommt aufs Konto
+sin tus votos, ya tendrías la jubilación ¦ without your votes, you would already be retired ¦ sans tes votes, tu serais déjà à la retraite ¦ ohne deine Stimmen wärst du schon in Rente
+Lo que ganas ¦ What you earn ¦ Ce que tu gagnes ¦ Was du verdienst
+Sueldo bruto ¦ Gross salary ¦ Salaire brut ¦ Bruttolohn
+Antes de impuestos, repartido en 12 meses ¦ Before tax, spread over 12 months ¦ Avant impôts, réparti sur 12 mois ¦ Vor Steuern, auf 12 Monate verteilt
+Cuota de autónomo ¦ Self-employed contribution ¦ Cotisation d’indépendant ¦ Beitrag für Selbstständige
+Seguridad Social: tu parte ¦ Social Security: your part ¦ Sécurité sociale : ta part ¦ Sozialversicherung: dein Teil
+Pagas tú toda la cotización, por la base mínima de tu tramo ¦ You pay the whole contribution yourself, on the minimum base of your bracket ¦ Tu paies toute la cotisation, sur la base minimale de ta tranche ¦ Du zahlst den ganzen Beitrag selbst, auf die Mindestgrundlage deiner Stufe
+Tu parte. La de la empresa está arriba ¦ Your part. The company’s part is above ¦ Ta part. Celle de l’entreprise est au-dessus ¦ Dein Teil. Der Teil der Firma steht oben
+El impuesto sobre tu sueldo. Media: ¦ The tax on your salary. Average: ¦ L’impôt sur ton salaire. Moyenne : ¦ Die Steuer auf deinen Lohn. Schnitt:
+% del bruto ¦ % of gross ¦ % du brut ¦ % vom Brutto
+Plan de pensiones ¦ Pension plan ¦ Plan de retraite ¦ Rentenplan
+El 3 % va a tu plan de empresa: lo cobrarás al jubilarte ¦ 3% goes into your workplace plan: you will collect it when you retire ¦ 3 % vont à ton plan d’entreprise : tu les toucheras à la retraite ¦ 3 % gehen in deine Betriebsrente: Du bekommst sie im Ruhestand
+Renta básica ¦ Basic income ¦ Revenu de base ¦ Grundeinkommen
+La cobra toda persona adulta ¦ Every adult gets it ¦ Chaque adulte le touche ¦ Bekommt jeder Erwachsene
+Ya no trabajas ¦ You no longer work ¦ Tu ne travailles plus ¦ Du arbeitest nicht mehr
+Ahora vives de tu pensión: ¦ You now live on your pension: ¦ Tu vis maintenant de ta retraite : ¦ Du lebst jetzt von deiner Rente:
+€ al mes. ¦ € a month. ¦ € par mois. ¦ € im Monat.
+Mientras preparas la oposición no tienes sueldo. ¦ While you prepare for the civil service exam you have no salary. ¦ Pendant que tu prépares le concours, tu n’as pas de salaire. ¦ Während du für die Staatsprüfung lernst, hast du keinen Lohn.
+Empezarás a trabajar en ¦ You will start working in ¦ Tu commenceras à travailler en ¦ Du fängst an zu arbeiten:
+{0} €/mes ¦ {0} €/month ¦ {0} €/mois ¦ {0} €/Monat
+Opositar ¦ Try for the civil service ¦ Passer un concours ¦ In den Staatsdienst
+Buscar empleo en una empresa ¦ Look for a job in a company ¦ Chercher un emploi en entreprise ¦ Stelle in einer Firma suchen
+Hacerte autónomo ¦ Become self-employed ¦ Devenir indépendant ¦ Selbstständig werden
+Sigues trabajando mientras estudias, de 1 a 3 años ¦ You keep working while you study, 1 to 3 years ¦ Tu continues à travailler en étudiant, de 1 à 3 ans ¦ Du arbeitest weiter, während du lernst, 1 bis 3 Jahre
+Más pensión que de autónomo, con riesgo de paro ¦ More pension than self-employed, with a risk of unemployment ¦ Plus de retraite qu’en indépendant, avec un risque de chômage ¦ Mehr Rente als selbstständig, aber Risiko, arbeitslos zu werden
+. Tu negocio sigue, con un encargado ¦ . Your business goes on, with a manager ¦ . Ton affaire continue, avec un gérant ¦ . Dein Geschäft läuft weiter, mit Geschäftsführer
+Dejas tu trabajo y lo llevas tú: tu empresa crece 3 puntos más cada año ¦ You leave your job and run it yourself: your company grows 3 points more each year ¦ Tu quittes ton travail et la diriges : ton entreprise croît de 3 points de plus par an ¦ Du kündigst und leitest sie selbst: Deine Firma wächst 3 Punkte mehr im Jahr
+Más riesgo y menos pensión, pero puede irte muy bien. Puedes montar tu negocio en este mismo turno ¦ More risk and a lower pension, but it can go very well. You can set up your business this same turn ¦ Plus de risque et moins de retraite, mais ça peut très bien marcher. Tu peux monter ton affaire ce même tour ¦ Mehr Risiko und weniger Rente, aber es kann sehr gut laufen. Dein Geschäft kannst du noch in dieser Runde gründen
+Estudiar ¦ Study ¦ Étudier : ¦ Lernen:
+una carrera ¦ a degree ¦ un diplôme ¦ ein Studium
+años a media jornada y medio sueldo. Después ganas más ¦ years on half days and half pay. After that you earn more ¦ ans à mi-temps et demi-salaire. Ensuite, tu gagnes plus ¦ Jahre halbe Stelle und halber Lohn. Danach verdienst du mehr
+Empiezas a trabajar ¦ You start working ¦ Tu commences à travailler ¦ Du fängst an zu arbeiten
+Preparas oposiciones ¦ You prepare for the civil service exam ¦ Tu prépares un concours ¦ Du lernst für die Staatsprüfung
+Consigues plaza de funcionario ¦ You get a civil service post ¦ Tu obtiens un poste de fonctionnaire ¦ Du bekommst eine Stelle im Staatsdienst
+Pasas a trabajar ¦ You now work ¦ Tu travailles maintenant ¦ Du arbeitest jetzt
+Vuelves a estudiar ¦ You go back to studying ¦ Tu reprends tes études ¦ Du lernst wieder
+Terminas ¦ You finish ¦ Tu termines ¦ Geschafft:
+la carrera ¦ your degree ¦ tes études ¦ Studium
+la FP ¦ your vocational course ¦ ta formation pro ¦ Ausbildung
+Nace un hijo ¦ A child is born ¦ Un enfant naît ¦ Ein Kind kommt zur Welt
+Vuelves con tus padres ¦ You move back in with your parents ¦ Tu retournes chez tes parents ¦ Du ziehst zurück zu den Eltern
+Alquilas una habitación ¦ You rent a room ¦ Tu loues une chambre ¦ Du mietest ein Zimmer
+Compras un piso ¦ You buy a flat: ¦ Tu achètes un appart ¦ Du kaufst eine Wohnung:
+Alquilas un piso ¦ You rent a flat: ¦ Tu loues un appart ¦ Du mietest eine Wohnung:
+grande ¦ large ¦ grand ¦ groß
+pequeño ¦ small ¦ petit ¦ klein
+Heredas ¦ You inherit ¦ Tu hérites de ¦ Du erbst
+de impuestos) ¦ in tax) ¦ d’impôts) ¦ Steuer)
+Inspección: pagas ¦ Inspection: you pay ¦ Contrôle : tu paies ¦ Prüfung: Du zahlst
+Vendes un piso alquilado ¦ You sell a let flat ¦ Tu vends un appart loué ¦ Du verkaufst eine vermietete Wohnung
+Vendes un piso por las deudas ¦ You sell a flat because of debts ¦ Tu vends un appart à cause des dettes ¦ Du verkaufst wegen Schulden eine Wohnung
+Pierdes tu empresa por las deudas ¦ You lose your company because of debts ¦ Tu perds ton entreprise à cause des dettes ¦ Du verlierst wegen Schulden deine Firma
+Vendes la casa por las deudas ¦ You sell your home because of debts ¦ Tu vends ton logement à cause des dettes ¦ Du verkaufst wegen Schulden dein Zuhause
+Te mudas: no llegas a fin de mes ¦ You move: you can’t make ends meet ¦ Tu déménages : tu n’arrives pas à la fin du mois ¦ Du ziehst um: Das Geld reicht nicht
+Contratas a una persona ¦ You hire one person ¦ Tu embauches une personne ¦ Du stellst eine Person ein
+Despides a una persona ¦ You lay off one person ¦ Tu licencies une personne ¦ Du entlässt eine Person
+Un año en paro ¦ One year unemployed ¦ Un an au chômage ¦ Ein Jahr arbeitslos
+{0}, {1} años ¦ {0}, {1} years old ¦ {0}, {1} ans ¦ {0}, {1} Jahre
+{0} Tu sueldo neto al mes, toda la vida ¦ {0} Your net salary per month, all your life ¦ {0} Ton salaire net par mois, toute la vie ¦ {0} Dein Nettolohn im Monat, das ganze Leben
+Amarillo: tu vida; más claro, lo que se espera · gris: la misma vida sin tus votos · rojo: años en paro ¦ Yellow: your life; lighter, what is expected · grey: the same life without your votes · red: years unemployed ¦ Jaune : ta vie ; plus clair, ce qu’on attend · gris : la même vie sans tes votes · rouge : années de chômage ¦ Gelb: dein Leben; heller: erwartet · grau: dasselbe Leben ohne deine Stimmen · rot: Jahre ohne Arbeit
+Aún sin decidir estudios ¦ Studies not chosen yet ¦ Études pas encore choisies ¦ Ausbildung noch offen
+Ganado en neto ¦ Net earnings ¦ Gagné en net ¦ Netto verdient
+Todos tus sueldos hasta hoy, ya sin impuestos ni cotizaciones. Sin tus votos: ¦ All your salaries up to today, after tax and contributions. Without your votes: ¦ Tous tes salaires jusqu’à aujourd’hui, après impôts et cotisations. Sans tes votes : ¦ All deine Löhne bis heute, nach Steuern und Beiträgen. Ohne deine Stimmen:
+Ahorro ¦ Savings ¦ Épargne ¦ Erspartes
+Lo que te queda después de todos tus gastos, contando lo invertido. Sin tus votos: ¦ What you have left after all your spending, including investments. Without your votes: ¦ Ce qu’il te reste après toutes tes dépenses, placements compris. Sans tes votes : ¦ Was nach allen Ausgaben bleibt, mit Anlagen. Ohne deine Stimmen:
+Patrimonio ¦ Wealth ¦ Patrimoine ¦ Vermögen
+· tu casa ¦ · your home ¦ · ton logement ¦ · dein Zuhause
+· pisos alquilados ¦ · let flats ¦ · apparts loués ¦ · vermietete Wohnungen
+· empresa ¦ · company ¦ · entreprise ¦ · Firma
+Bienestar ¦ Wellbeing ¦ Bien-être ¦ Wohlbefinden
+Lo que tu dinero hace por tu vida: casa, hijos, caprichos y tranquilidad. No cuenta para la nota ¦ What your money does for your life: home, children, treats and peace of mind. It does not count for the score ¦ Ce que ton argent fait pour ta vie : logement, enfants, plaisirs et tranquillité. Ne compte pas pour la note ¦ Was dein Geld für dein Leben tut: Wohnen, Kinder, Extras und Ruhe. Zählt nicht für die Note
+IRPF pagado ¦ Income tax paid ¦ Impôt payé ¦ Gezahlte Steuer
+Sin tus votos: ¦ Without your votes: ¦ Sans tes votes : ¦ Ohne deine Stimmen:
+Cotizado ¦ Contributed ¦ Cotisé ¦ Eingezahlt
+Lo que has pagado tú a la Seguridad Social. Sin tus votos: ¦ What you have paid into Social Security yourself. Without your votes: ¦ Ce que tu as payé toi-même à la Sécurité sociale. Sans tes votes : ¦ Was du selbst in die Sozialversicherung gezahlt hast. Ohne deine Stimmen:
+Cuántos caben depende de tu casa ¦ How many fit depends on your home ¦ Combien tiennent dépend de ton logement ¦ Wie viele passen, hängt von der Wohnung ab
+{0} Qué votos cambian tu sueldo ¦ {0} Which votes change your salary ¦ {0} Quels votes changent ton salaire ¦ {0} Welche Stimmen deinen Lohn ändern
+Impuestos en tu presupuesto ¦ Taxes in your budget ¦ Impôts dans ton budget ¦ Steuern in deinem Haushalt
+Cómo va la economía con tus decisiones ¦ How the economy does with your decisions ¦ Comment va l’économie avec tes décisions ¦ Wie es der Wirtschaft mit deinen Entscheidungen geht
+De momento, ninguno. Te afectan sobre todo las propuestas de impuestos, cotizaciones y sueldos. ¦ None so far. You are mostly affected by proposals on taxes, contributions and wages. ¦ Aucun pour l’instant. Ce sont surtout les propositions sur impôts, cotisations et salaires qui te touchent. ¦ Bisher keine. Vor allem Vorschläge zu Steuern, Beiträgen und Löhnen betreffen dich.
+{0} Cambiar de vida ¦ {0} Change your life ¦ {0} Changer de vie ¦ {0} Leben ändern
+Un cambio por ronda. Empieza el año que viene. ¦ One change per round. It starts next year. ¦ Un changement par tour. Il commence l’an prochain. ¦ Eine Änderung pro Runde. Sie beginnt nächstes Jahr.
+Ya has hecho un cambio en esta ronda. ¦ You have already made a change this round. ¦ Tu as déjà fait un changement ce tour. ¦ Du hast diese Runde schon etwas geändert.
+Primero, la oposición: la preparas ahora. ¦ First, the civil service exam: you are preparing for it now. ¦ D’abord le concours : tu le prépares en ce moment. ¦ Erst die Staatsprüfung: Du lernst gerade dafür.
+Primero, termina los estudios. ¦ First, finish your studies. ¦ D’abord, finis tes études. ¦ Beende erst deine Ausbildung.
+{0} Tu historia laboral ¦ {0} Your working life ¦ {0} Ton parcours professionnel ¦ {0} Dein Berufsweg
+de cada 100 ¦ out of 100 ¦ sur 100 ¦ von 100
+Pirámide de población de ¦ Population pyramid for ¦ Pyramide des âges de ¦ Bevölkerungspyramide für
+. Menores de 20 años: ¦ . Under 20: ¦ . Moins de 20 ans : ¦ . Unter 20 Jahre:
+. De 20 a 64: ¦ . 20 to 64: ¦ . De 20 à 64 : ¦ . 20 bis 64:
+. De 65 o más: ¦ . 65 or over: ¦ . 65 ou plus : ¦ . 65 oder älter:
+{0}{1} años · {2} ¦ {0}{1} years old · {2} ¦ {0}{1} ans · {2} ¦ {0}{1} Jahre · {2}
+⭐ Tu generación · ¦ ⭐ Your generation · ¦ ⭐ Ta génération · ¦ ⭐ Deine Generation ·
+👨 {0} mil hombres · 👩 {1} mil mujeres ¦ 👨 {0} thousand men · 👩 {1} thousand women ¦ 👨 {0} mille hommes · 👩 {1} mille femmes ¦ 👨 {0} Tausend Männer · 👩 {1} Tausend Frauen
+Sin hacer nada: {0} mil ¦ Doing nothing: {0} thousand ¦ Sans rien faire : {0} mille ¦ Ohne Eingriff: {0} Tausend
+{0} Pirámide de población ¦ {0} Population pyramid ¦ {0} Pyramide des âges ¦ {0} Bevölkerungspyramide
+Hombres ¦ Men ¦ Hommes ¦ Männer
+Mujeres ¦ Women ¦ Femmes ¦ Frauen
+Sin hacer nada ¦ Doing nothing ¦ Sans rien faire ¦ Ohne Eingriff
+Año de la pirámide ¦ Year of the pyramid ¦ Année de la pyramide ¦ Jahr der Pyramide
+{0} Tú · {1} años ¦ {0} You · {1} years old ¦ {0} Toi · {1} ans ¦ {0} Du · {1} Jahre
+Reproducir ¦ Play ¦ Lire ¦ Abspielen
+Mira cómo envejece el país año a año ¦ Watch the country age year by year ¦ Vois le pays vieillir année après année ¦ Sieh, wie das Land Jahr für Jahr altert
+Ingresos de las pensiones ¦ Pension income ¦ Recettes des retraites ¦ Einnahmen der Rentenkasse
+Cotizaciones {0} % del PIB{1} ¦ Contributions {0}% of GDP{1} ¦ Cotisations {0} % du PIB{1} ¦ Beiträge {0} % des BIP{1}
++ hucha ¦ + pot ¦ + réserve ¦ + Rücklage
+Gasto en pensiones ¦ Pension spending ¦ Dépenses de retraites ¦ Rentenausgaben
+{0} M de pensiones · media {1} €/mes ¦ {0} M pensions · average {1} €/month ¦ {0} M de retraites · moyenne {1} €/mois ¦ {0} M Renten · Schnitt {1} €/Monat
+Balanza: ingresos {0} % y gasto {1} % del PIB ¦ Scales: income {0}% and spending {1}% of GDP ¦ Balance : recettes {0} % et dépenses {1} % du PIB ¦ Waage: Einnahmen {0} % und Ausgaben {1} % des BIP
+Ingresos ¦ Income ¦ Recettes ¦ Einnahmen
+Gasto ¦ Spending ¦ Dépenses ¦ Ausgaben
+casas ¦ homes ¦ logements ¦ Wohnungen
+{0} Viviendas ¦ {0} Homes ¦ {0} Logements ¦ {0} Wohnungen
+{0} millones en total ¦ {0} million in total ¦ {0} millions au total ¦ {0} Millionen insgesamt
+Casas ¦ Homes ¦ Logements ¦ Wohnungen
+Hogares ¦ Households ¦ Foyers ¦ Haushalte
+Este año ¦ This year ¦ Cette année ¦ Dieses Jahr
+Todas las casas del país ¦ All the homes in the country ¦ Tous les logements du pays ¦ Alle Wohnungen im Land
+Incluye las habitadas, las vacías, las segundas residencias y las turísticas ¦ Includes occupied, empty, second and tourist homes ¦ Inclut les habités, vides, secondaires et touristiques ¦ Bewohnte, leere, Zweit- und Ferienwohnungen
+Casas para vivir ¦ Homes to live in ¦ Logements habitables ¦ Wohnungen zum Leben
+Todas menos vacías, segundas residencias ( ¦ All except empty, second homes ( ¦ Tous sauf vides, résidences secondaires ( ¦ Alle außer leeren, Zweitwohnungen (
+M) y turísticas ( ¦ M) and tourist ones ( ¦ M) et touristiques ( ¦ M) und Ferienwohnungen (
+Hogares que necesitan casa ¦ Households that need a home ¦ Foyers qui ont besoin d’un logement ¦ Haushalte, die eine Wohnung brauchen
+También cuenta a quien querría independizarse y no puede ¦ Also counts those who want to move out and can’t ¦ Compte aussi ceux qui voudraient partir et ne peuvent pas ¦ Zählt auch alle, die ausziehen wollen und nicht können
+casas de sobra ¦ homes to spare ¦ logements en trop ¦ Wohnungen übrig
+nuevas ¦ new ¦ neufs ¦ neue
+Casas terminadas. Suben con el presupuesto de vivienda y con tus leyes ¦ Finished homes. They rise with the housing budget and your laws ¦ Logements terminés. Ils montent avec le budget logement et tes lois ¦ Fertige Wohnungen. Mehr mit Wohnbudget und deinen Gesetzen
+vacías que se ocupan ¦ empty ones now occupied ¦ vides qu’on occupe ¦ leere, jetzt bewohnt
+Casas vacías o segundas residencias que pasan a ser vivienda habitual ¦ Empty or second homes that become main homes ¦ Logements vides ou secondaires qui deviennent des résidences principales ¦ Leere oder Zweitwohnungen, die zum Hauptwohnsitz werden
+viejas ¦ old ¦ vieux ¦ alte
+Casas que se caen de viejas o se derriban. Cada vez más, cuando envejecen las de 1960 a 1980 ¦ Homes that fall apart or are knocked down. More and more, as those from 1960 to 1980 age ¦ Logements trop vieux ou démolis. De plus en plus, quand ceux de 1960 à 1980 vieillissent ¦ Verfallene oder abgerissene Wohnungen. Immer mehr, wenn die von 1960 bis 1980 altern
+a pisos turísticos ¦ to tourist lets ¦ vers le touristique ¦ zu Ferienwohnungen
+dejan de ser turísticas ¦ no longer tourist lets ¦ ne sont plus touristiques ¦ keine Ferienwohnungen mehr
+Ahora hay ¦ There are now ¦ Il y a maintenant ¦ Jetzt gibt es
+pisos turísticos ¦ tourist flats ¦ locations touristiques ¦ Ferienwohnungen
+salen del alquiler ¦ leave the rental market ¦ quittent la location ¦ nicht mehr vermietet
+vuelven al alquiler ¦ return to the rental market ¦ reviennent à la location ¦ wieder vermietet
+Por las leyes que has votado ¦ Because of the laws you voted for ¦ À cause des lois que tu as votées ¦ Wegen der Gesetze, die du gewählt hast
+Cuidados ¦ Care ¦ Soins ¦ Pflege
+k en espera ¦ k waiting ¦ k en attente ¦ Tsd. warten
+Mayores esperando ayuda de dependencia ¦ Older people waiting for care support ¦ Aînés qui attendent une aide dépendance ¦ Ältere, die auf Pflegehilfe warten
+Acreedores ¦ Creditors ¦ Créanciers ¦ Gläubiger
+Semáforo rojo ¦ Red light ¦ Feu rouge ¦ Rote Ampel
+Semáforo ámbar ¦ Amber light ¦ Feu orange ¦ Gelbe Ampel
+Semáforo verde ¦ Green light ¦ Feu vert ¦ Grüne Ampel
+Quienes prestan dinero al país vigilan tu déficit y tu deuda ¦ Those who lend money to the country watch your deficit and debt ¦ Ceux qui prêtent au pays surveillent ton déficit et ta dette ¦ Wer dem Land Geld leiht, beobachtet Defizit und Schulden
+Gini ¦ Gini ¦ Gini ¦ Gini
+Cuánto se reparte la riqueza ¦ How evenly wealth is shared ¦ Comment la richesse est répartie ¦ Wie der Wohlstand verteilt ist
+Territorio ¦ Territory ¦ Territoire ¦ Regionen
+% rural ¦ % rural ¦ % rural ¦ % ländlich
+Población que vive en pueblos ¦ People living in villages ¦ Population qui vit dans les villages ¦ Menschen, die in Dörfern leben
+Sumergida ¦ Shadow ¦ Souterraine ¦ Schwarzarbeit
+Trabajo que no cotiza ¦ Work that pays no contributions ¦ Travail qui ne cotise pas ¦ Arbeit ohne Beiträge
+Tecnología ¦ Technology ¦ Technologie ¦ Technik
+Salarios ¦ Wages ¦ Salaires ¦ Löhne
+Parte de la riqueza que va a sueldos ¦ Share of wealth that goes to wages ¦ Part de la richesse qui va aux salaires ¦ Anteil des Wohlstands, der in Löhne geht
+Clima ¦ Climate ¦ Climat ¦ Klima
+Calentamiento global y sus daños ¦ Global warming and its damage ¦ Réchauffement et ses dégâts ¦ Erderwärmung und ihre Schäden
+{0} Balanza de las pensiones ¦ {0} Pension scales ¦ {0} Balance des retraites ¦ {0} Rentenwaage
+{0} pts del PIB = {1} ¦ {0} pts of GDP = {1} ¦ {0} pts de PIB = {1} ¦ {0} Pkt. des BIP = {1}
+{0} Hucha: {1} ¦ {0} Pot: {1} ¦ {0} Réserve : {1} ¦ {0} Rücklage: {1}
+Nacimientos al año ¦ Births a year ¦ Naissances par an ¦ Geburten im Jahr
+Fondo de ahorro ¦ Savings fund ¦ Fonds d’épargne ¦ Sparfonds
+Deuda del PIB ¦ Debt of GDP ¦ Dette du PIB ¦ Schulden am BIP
+mil M ¦ bn ¦ Md ¦ Mrd.
+Hucha ¦ Pot ¦ Réserve ¦ Rücklage
+cubre ¦ covers ¦ couvre ¦ deckt
+pts este año ¦ pts this year ¦ pts cette année ¦ Pkt. dieses Jahr
+aún no se puede usar ¦ cannot be used yet ¦ pas encore utilisable ¦ noch gesperrt
+sin usar ¦ unused ¦ pas utilisée ¦ ungenutzt
+Todas las pensiones suben, también la tuya ¦ All pensions rise, yours too ¦ Toutes les retraites montent, la tienne aussi ¦ Alle Renten steigen, auch deine
+Todas las pensiones bajan, también la tuya ¦ All pensions fall, yours too ¦ Toutes les retraites baissent, la tienne aussi ¦ Alle Renten sinken, auch deine
+Sanidad ¦ Health ¦ Santé ¦ Gesundheit
+Se vive más y mejora el ánimo ¦ People live longer and mood improves ¦ On vit plus et le moral monte ¦ Man lebt länger, und die Stimmung steigt
+Listas de espera, se vive menos y peor ánimo ¦ Waiting lists, shorter lives and worse mood ¦ Listes d’attente, vie plus courte et moral en baisse ¦ Wartelisten, kürzeres Leben und schlechtere Stimmung
+Educación ¦ Education ¦ Éducation ¦ Bildung
+Más riqueza dentro de 10 o 15 años y jóvenes más contentos ¦ More wealth in 10 or 15 years and happier young people ¦ Plus de richesse dans 10 ou 15 ans et des jeunes plus contents ¦ Mehr Wohlstand in 10 oder 15 Jahren und zufriedenere Junge
+Al principio no se nota; luego el país es más pobre ¦ Not noticed at first; later the country is poorer ¦ Rien au début ; ensuite, le pays est plus pauvre ¦ Anfangs merkt man nichts, später ist das Land ärmer
+Dependencia ¦ Long-term care ¦ Dépendance ¦ Pflege
+Menos mayores esperando ayuda ¦ Fewer older people waiting for help ¦ Moins d’aînés en attente d’aide ¦ Weniger Ältere warten auf Hilfe
+Más espera y familias que dejan de trabajar para cuidar ¦ More waiting, and families who stop working to provide care ¦ Plus d’attente et des familles qui arrêtent de travailler pour soigner ¦ Mehr Warten, und Familien hören für die Pflege auf zu arbeiten
+Ayudas al paro ¦ Unemployment benefits ¦ Allocations chômage ¦ Arbeitslosengeld
+Quien pierde el empleo vive mejor; el paro sube un poco ¦ Those who lose their job live better; unemployment rises slightly ¦ Qui perd son emploi vit mieux ; le chômage monte un peu ¦ Wer den Job verliert, lebt besser; die Arbeitslosigkeit steigt etwas
+Menos gasto y algo menos de paro, con trabajadores enfadados ¦ Less spending and slightly less unemployment, with angry workers ¦ Moins de dépenses et un peu moins de chômage, avec des travailleurs fâchés ¦ Weniger Ausgaben, etwas weniger Arbeitslose, aber verärgerte Beschäftigte
+Vivienda ¦ Housing ¦ Logement ¦ Wohnen
+Más casas públicas: unas 100.000 al año por cada punto del PIB ¦ More public homes: about 100,000 a year for each point of GDP ¦ Plus de logements publics : environ 100 000 par an par point de PIB ¦ Mehr Sozialwohnungen: rund 100.000 im Jahr je Punkt des BIP
+Se construye menos y faltan más casas ¦ Less is built and more homes are missing ¦ On construit moins et il manque plus de logements ¦ Es wird weniger gebaut, und mehr Wohnungen fehlen
+Familia y pobreza ¦ Family and poverty ¦ Famille et pauvreté ¦ Familie und Armut
+Menos pobreza y algún nacimiento más ¦ Less poverty and a few more births ¦ Moins de pauvreté et quelques naissances en plus ¦ Weniger Armut und etwas mehr Geburten
+Más pobreza y jóvenes peor ¦ More poverty and young people worse off ¦ Plus de pauvreté et des jeunes moins bien ¦ Mehr Armut, und den Jungen geht es schlechter
+Carreteras y trenes ¦ Roads and trains ¦ Routes et trains ¦ Straßen und Bahn
+Más empleo y riqueza en unos 5 años ¦ More jobs and wealth in about 5 years ¦ Plus d’emploi et de richesse en 5 ans environ ¦ Mehr Jobs und Wohlstand in rund 5 Jahren
+Ahorro rápido; luego el país se atasca ¦ Quick savings; then the country gets stuck ¦ Économie rapide ; ensuite, le pays se bloque ¦ Schnelle Ersparnis, dann stockt das Land
+Ciencia, energía y empresas ¦ Science, energy and business ¦ Science, énergie et entreprises ¦ Forschung, Energie und Firmen
+Más riqueza dentro de unos 10 años ¦ More wealth in about 10 years ¦ Plus de richesse dans 10 ans environ ¦ Mehr Wohlstand in rund 10 Jahren
+El país produce menos con el tiempo ¦ The country produces less over time ¦ Le pays produit moins avec le temps ¦ Das Land leistet mit der Zeit weniger
+Policía, bomberos y justicia ¦ Police, fire service and courts ¦ Police, pompiers et justice ¦ Polizei, Feuerwehr und Justiz
+La gente se siente más segura ¦ People feel safer ¦ Les gens se sentent plus en sécurité ¦ Die Menschen fühlen sich sicherer
+Peor ánimo ¦ Worse mood ¦ Moral en baisse ¦ Schlechtere Stimmung
+Defensa ¦ Defence ¦ Défense ¦ Verteidigung
+Protege algo frente a crisis de suministros ¦ Gives some protection against supply crises ¦ Protège un peu des crises d’approvisionnement ¦ Schützt etwas vor Lieferkrisen
+Ahorra, con algo más de riesgo fuera ¦ Saves money, with a bit more risk abroad ¦ Économise, avec un peu plus de risque à l’extérieur ¦ Spart, mit etwas mehr Risiko von außen
+Medio ambiente ¦ Environment ¦ Environnement ¦ Umwelt
+Menos daños por el clima ¦ Less climate damage ¦ Moins de dégâts du climat ¦ Weniger Klimaschäden
+Más daños por calor, sequía y riadas ¦ More damage from heat, drought and floods ¦ Plus de dégâts par chaleur, sécheresse et crues ¦ Mehr Schäden durch Hitze, Dürre und Fluten
+Administración y otros ¦ Administration and other ¦ Administration et autres ¦ Verwaltung und anderes
+Las leyes y obras se cumplen mejor y hay menos fraude ¦ Laws and works are carried out better and there is less fraud ¦ Lois et travaux mieux exécutés et moins de fraude ¦ Gesetze und Bauten klappen besser, und es gibt weniger Betrug
+Ahorra, pero todo se ejecuta peor ¦ Saves money, but everything is carried out worse ¦ Économise, mais tout s’exécute moins bien ¦ Spart, aber alles klappt schlechter
+Impuestos ¦ Taxes ¦ Impôts ¦ Steuern
+No sobra bastante para subir otra barra ¦ Not enough to spare to raise another bar ¦ Pas assez de surplus pour monter une autre barre ¦ Nicht genug übrig, um einen Balken zu erhöhen
+País rescatado: no se puede subir el gasto ¦ Country bailed out: spending cannot rise ¦ Pays sous sauvetage : pas de hausse des dépenses ¦ Land unter Rettungsschirm: keine höheren Ausgaben
+{0} Ingresos ¦ {0} Income ¦ {0} Recettes ¦ {0} Einnahmen
+{0} Gastos ¦ {0} Spending ¦ {0} Dépenses ¦ {0} Ausgaben
+{0} % del PIB{1} ¦ {0}% of GDP{1} ¦ {0} % du PIB{1} ¦ {0} % des BIP{1}
+· cotizaciones ¦ · contributions ¦ · cotisations ¦ · Beiträge
+· otros ¦ · other ¦ · autres ¦ · andere
+· fondo ¦ · fund ¦ · fonds ¦ · Fonds
+(en % del PIB) ¦ (in % of GDP) ¦ (en % du PIB) ¦ (in % des BIP)
+Gastos ¦ Spending ¦ Dépenses ¦ Ausgaben
+Todas las partidas, los intereses y las leyes votadas, menos los recortes forzosos ¦ All items, interest and the laws voted for, minus forced cuts ¦ Tous les postes, les intérêts et les lois votées, moins les coupes forcées ¦ Alle Posten, Zinsen und gewählte Gesetze, minus Zwangskürzungen
+Faltan cada año ¦ Missing each year ¦ Il manque chaque année ¦ Es fehlen jedes Jahr
+Sobran cada año ¦ To spare each year ¦ En trop chaque année ¦ Übrig jedes Jahr
+· sale del fondo ¦ · comes out of the fund ¦ · sort du fonds ¦ · kommt aus dem Fonds
+· va a la deuda ¦ · goes to the debt ¦ · va à la dette ¦ · geht in die Schulden
+· baja la deuda ¦ · lowers the debt ¦ · baisse la dette ¦ · senkt die Schulden
+· va al fondo de ahorro ¦ · goes to the savings fund ¦ · va au fonds d’épargne ¦ · geht in den Sparfonds
+{0} Con tanto superávit se pierden otros {1} al año: se recauda menos y la gente exige bajar impuestos. Si lo gastas en las barras, no se pierde. ¦ {0} With this much surplus another {1} a year is lost: less tax comes in and people demand lower taxes. If you spend it in the bars, it is not lost. ¦ {0} Avec un tel excédent, on perd encore {1} par an : on encaisse moins et les gens exigent moins d’impôts. Si tu le dépenses dans les barres, rien n’est perdu. ¦ {0} Bei so viel Überschuss gehen jährlich weitere {1} verloren: Es kommt weniger herein, und die Leute fordern niedrigere Steuern. Mit den Balken ausgegeben geht nichts verloren.
+{0} Puedes repartir ¦ {0} You can share out ¦ {0} Tu peux répartir ¦ {0} Du kannst verteilen:
+al año sin {0}{1} ¦ a year without {0}{1} ¦ par an sans {0}{1} ¦ im Jahr, ohne {0}{1}
+Repartir en las barras ¦ Share out in the bars ¦ Répartir dans les barres ¦ Auf die Balken verteilen
+aumentar la deuda ¦ raising the debt ¦ augmenter la dette ¦ mehr Schulden
+endeudarte ¦ borrowing ¦ t’endetter ¦ neue Schulden
+. Con tanta deuda, conviene guardar una parte ¦ . With this much debt, it is wise to keep part of it ¦ . Avec autant de dette, mieux vaut en garder une partie ¦ . Bei so vielen Schulden behältst du besser einen Teil
+Repartir lo que sobra ¦ Share out the surplus ¦ Répartir le surplus ¦ Überschuss verteilen
+Sube todas las barras de gasto por igual hasta gastar lo que sobra este año. Luego puedes retocarlas ¦ Raises all spending bars equally until this year’s surplus is used. You can then adjust them ¦ Monte toutes les barres de dépenses également jusqu’à utiliser le surplus de l’année. Tu peux ensuite les ajuster ¦ Erhöht alle Ausgabenbalken gleich, bis der Überschuss weg ist. Danach kannst du sie anpassen
+{0}: cambio en % ¦ {0}: change in % ¦ {0} : changement en % ¦ {0}: Änderung in %
+Hoy: ¦ Today: ¦ Aujourd’hui : ¦ Heute:
+Bajar {0} ¦ Lower {0} ¦ Baisser {0} ¦ {0} senken
+Subir {0} ¦ Raise {0} ¦ Augmenter {0} ¦ {0} erhöhen
+como siempre ¦ as usual ¦ comme toujours ¦ wie immer
+{0} Presupuesto · {1} · {2} ¦ {0} Budget · {1} · {2} ¦ {0} Budget · {1} · {2} ¦ {0} Haushalt · {1} · {2}
+{0} Deuda {1} % ¦ {0} Debt {1}% ¦ {0} Dette {1} % ¦ {0} Schulden {1} %
+{0} De dónde sale el dinero ¦ {0} Where the money comes from ¦ {0} D’où vient l’argent ¦ {0} Woher das Geld kommt
+{0} En qué se gasta ¦ {0} What it is spent on ¦ {0} À quoi il sert ¦ {0} Wofür es ausgegeben wird
+{0} La raya marca «como siempre». Los cambios tardan 3 años en aplicarse. ¦ {0} The line marks “as usual”. Changes take 3 years to apply. ¦ {0} Le trait marque « comme toujours ». Les changements mettent 3 ans à s’appliquer. ¦ {0} Der Strich zeigt „wie immer“. Änderungen brauchen 3 Jahre.
+Mueve las barras y pulsa «Aprobar» ¦ Move the bars and tap “Approve” ¦ Bouge les barres et appuie sur « Approuver » ¦ Bewege die Balken und tippe auf „Beschließen“
+Primero, el dilema ¦ First, the dilemma ¦ D’abord, le dilemme ¦ Erst das Dilemma
+Solo para mirar ¦ Just to look ¦ Seulement pour voir ¦ Nur zum Ansehen
+Deuda: ¦ Debt: ¦ Dette : ¦ Schulden:
+Con ¦ At ¦ À ¦ Ab
+% empiezan los recortes forzosos, con ¦ % forced cuts begin, at ¦ % commencent les coupes forcées, à ¦ % beginnen Zwangskürzungen, ab
+% llega el rescate y con ¦ % the bailout comes and at ¦ % arrive le sauvetage et à ¦ % kommt die Rettung und ab
+% el país quiebra ¦ % the country goes bankrupt ¦ % le pays fait faillite ¦ % ist das Land pleite
+Interés: ¦ Interest: ¦ Intérêt : ¦ Zins:
+Recortes ¦ Cuts ¦ Coupes ¦ Kürzung
+Rescate ¦ Bailout ¦ Sauvetage ¦ Rettung
+Quiebra ¦ Bankrupt ¦ Faillite ¦ Pleite
+Ver qué cambia ¦ See what changes ¦ Voir ce qui change ¦ Was ändert sich?
+Fondo de ahorro: {0} ¦ Savings fund: {0} ¦ Fonds d’épargne : {0} ¦ Sparfonds: {0}
+Es el {0} % del PIB. Este año pone {1} para las pensiones. Mientras haya fondo, las barras de gasto llegan más lejos. ¦ It is {0}% of GDP. This year it puts {1} into pensions. While there is a fund, the spending bars go further. ¦ C’est {0} % du PIB. Cette année, il met {1} pour les retraites. Tant qu’il y a un fonds, les barres de dépenses vont plus loin. ¦ Das sind {0} % des BIP. Dieses Jahr gibt er {1} für Renten. Solange es ihn gibt, reichen die Ausgabenbalken weiter.
+Con la deuda a cero, lo que sobra se ahorra y crece un 3 % al año, además de los precios. Si un año falta dinero, sale de aquí antes de pedir prestado ¦ With debt at zero, whatever is left over is saved and grows 3% a year on top of prices. If money runs short one year, it comes from here before borrowing ¦ Avec la dette à zéro, le surplus est épargné et croît de 3 % par an, en plus des prix. Si l’argent manque une année, il sort d’ici avant d’emprunter ¦ Bei null Schulden wird der Überschuss gespart und wächst real 3 % im Jahr. Fehlt einmal Geld, kommt es erst von hier, dann vom Kredit
+El país está rescatado ¦ The country is bailed out ¦ Le pays est sous sauvetage ¦ Das Land ist unter dem Rettungsschirm
+Las subidas de gasto no valen y las leyes caras van a la mitad. Baja la deuda del {0} % para volver a decidir. ¦ Spending increases do not count and expensive laws run at half strength. Bring debt below {0}% to decide again. ¦ Les hausses de dépenses ne comptent pas et les lois chères vont à moitié. Baisse la dette sous {0} % pour décider de nouveau. ¦ Mehrausgaben zählen nicht, teure Gesetze laufen halb. Senke die Schulden unter {0} %, um wieder zu entscheiden.
+Entra más dinero, pero enfada a todos, sobre todo a quien trabaja, y frena la economía ¦ More money comes in, but it angers everyone, especially workers, and slows the economy ¦ Plus d’argent rentre, mais ça fâche tout le monde, surtout ceux qui travaillent, et freine l’économie ¦ Mehr Geld kommt herein, aber alle ärgern sich, vor allem Beschäftigte, und die Wirtschaft wird gebremst
+La gente está más contenta, pero entra menos dinero ¦ People are happier, but less money comes in ¦ Les gens sont plus contents, mais moins d’argent rentre ¦ Die Leute sind zufriedener, aber es kommt weniger Geld herein
+Cotizaciones ¦ Contributions ¦ Cotisations ¦ Beiträge
+Lo que pagan trabajadores y empresas para las pensiones. Cambia con el empleo y con tus votos ¦ What workers and companies pay for pensions. Changes with employment and your votes ¦ Ce que paient travailleurs et entreprises pour les retraites. Change avec l’emploi et tes votes ¦ Was Beschäftigte und Firmen für Renten zahlen. Hängt an Jobs und deinen Stimmen
+Cada año pone un 3 % de lo ahorrado para pagar pensiones. Hay ahorrados ¦ Each year it puts 3% of what is saved into paying pensions. Saved so far: ¦ Chaque année, il met 3 % de l’épargne pour payer les retraites. Déjà épargné : ¦ Jedes Jahr gehen 3 % des Ersparten in die Renten. Erspart sind
+Intereses de la deuda ¦ Interest on the debt ¦ Intérêts de la dette ¦ Zinsen auf die Schulden
+No se puede tocar: solo baja si baja la deuda. Interés medio: ¦ Cannot be touched: it only falls if debt falls. Average interest: ¦ On ne peut pas y toucher : ça ne baisse que si la dette baisse. Intérêt moyen : ¦ Nicht änderbar: Sinkt nur mit den Schulden. Zins im Schnitt:
+Leyes que has votado ¦ Laws you voted for ¦ Lois que tu as votées ¦ Von dir gewählte Gesetze
+Tus votos ahorran dinero ¦ Your votes save money ¦ Tes votes économisent de l’argent ¦ Deine Stimmen sparen Geld
+Lo que cuestan tus votos en Decidir ¦ What your votes in Decide cost ¦ Ce que coûtent tes votes dans Décider ¦ Was deine Stimmen unter Entscheiden kosten
+Con tanta deuda, todas las barras bajan solas alrededor de un ¦ With this much debt, all bars fall by themselves by about ¦ Avec autant de dette, toutes les barres baissent seules d’environ ¦ Bei so vielen Schulden sinken alle Balken von selbst um rund
+GBR USA CAN MEX CHL BRA MAR CHN IND JPN KOR AUS TUR ¦ GBR USA CAN MEX CHL BRA MAR CHN IND JPN KOR AUS TUR ¦ GBR USA CAN MEX CHL BRA MAR CHN IND JPN KOR AUS TUR ¦ GBR USA CAN MEX CHL BRA MAR CHN IND JPN KOR AUS TUR
+Punto de partida: gasto real del país en 2024. ¦ Starting point: the country’s real spending in 2024. ¦ Point de départ : dépenses réelles du pays en 2024. ¦ Ausgangspunkt: echte Ausgaben des Landes 2024.
+Eurostat ¦ Eurostat ¦ Eurostat ¦ Eurostat
+Punto de partida: gasto del país, aproximado. ¦ Starting point: the country’s spending, approximate. ¦ Point de départ : dépenses du pays, approximatives. ¦ Ausgangspunkt: Ausgaben des Landes, ungefähr.
+Casas que faltan ¦ Homes missing ¦ Logements manquants ¦ Fehlende Wohnungen
+Esperanza de vida ¦ Life expectancy ¦ Espérance de vie ¦ Lebenserwartung
+🏅 Nota en {0} ¦ 🏅 Score in {0} ¦ 🏅 Note en {0} ¦ 🏅 Note {0}
+Si lo apruebas ¦ If you approve it ¦ Si tu l’approuves ¦ Wenn du zustimmst
+Si no cambias nada ¦ If you change nothing ¦ Si tu ne changes rien ¦ Wenn du nichts änderst
+{0} Con este presupuesto llega el rescate ¦ {0} This budget leads to a bailout ¦ {0} Avec ce budget, le sauvetage arrive ¦ {0} Mit diesem Haushalt kommt die Rettung
+{0}, y la economía se frena ¦ {0}, and the economy slows down ¦ {0}, et l’économie ralentit ¦ {0}, und die Wirtschaft bremst
+La gente paga más y recibe menos: se enfadan todos ¦ People pay more and get less: everyone gets angry ¦ Les gens paient plus et reçoivent moins : tous se fâchent ¦ Alle zahlen mehr und bekommen weniger: Alle ärgern sich
+La gente paga más impuestos: baja el ánimo ¦ People pay more tax: mood falls ¦ Les gens paient plus d’impôts : le moral baisse ¦ Die Leute zahlen mehr Steuern: Die Stimmung sinkt
+Tus recortes suman {0} puntos del PIB: habrá paro al principio y protestas mientras duren ¦ Your cuts add up to {0} points of GDP: unemployment at first and protests while they last ¦ Tes coupes font {0} points de PIB : du chômage au début et des manifs tant qu’elles durent ¦ Deine Kürzungen machen {0} Punkte des BIP aus: anfangs mehr Arbeitslose und Proteste, solange sie dauern
+En color, lo que cambia frente a no tocar nada. ¦ In colour, what changes compared with touching nothing. ¦ En couleur, ce qui change par rapport à ne rien toucher. ¦ In Farbe: was sich gegenüber Nichtstun ändert.
+Cuánto cambiaría tu nota dentro de 12 años ¦ How much your score would change in 12 years ¦ De combien ta note changerait dans 12 ans ¦ Wie sich deine Note in 12 Jahren ändern würde
+{0} Aprobar presupuesto ¦ {0} Approve budget ¦ {0} Approuver le budget ¦ {0} Haushalt beschließen
+Deshacer ¦ Undo ¦ Annuler ¦ Zurücknehmen
+Todo como siempre ¦ Everything as usual ¦ Tout comme toujours ¦ Alles wie immer
+casas en ¦ homes in ¦ logements en ¦ Wohnungen,
+Casas gracias a esta barra ¦ Homes thanks to this bar ¦ Logements grâce à cette barre ¦ Wohnungen durch diesen Balken
+Diferencia frente a dejarla como siempre. Cada casita son unas 50.000. Construir tarda: el número es para ¦ Difference compared with leaving it as usual. Each little house is about 50,000. Building takes time: the number is for ¦ Différence par rapport à la laisser comme toujours. Chaque petite maison en vaut environ 50 000. Construire prend du temps : le chiffre est pour ¦ Unterschied zu „wie immer“. Jedes Häuschen steht für rund 50.000. Bauen dauert: Die Zahl gilt für
+Faltarían ¦ Missing would be ¦ Il manquerait ¦ Es würden fehlen:
+Ya no faltarían casas ¦ No homes would be missing any more ¦ Il ne manquerait plus de logements ¦ Es würden keine Wohnungen mehr fehlen
+[data-bp="{0}"] ¦ [data-bp="{0}"] ¦ [data-bp="{0}"] ¦ [data-bp="{0}"]
+[data-ba="{0}"] ¦ [data-ba="{0}"] ¦ [data-ba="{0}"] ¦ [data-ba="{0}"]
+Ya hiciste la gran reforma en ¦ You already made the big reform in ¦ Tu as déjà fait la grande réforme en ¦ Die große Reform hast du schon gemacht:
+Primero, resuelve el dilema ¦ First, solve the dilemma ¦ D’abord, résous le dilemme ¦ Löse erst das Dilemma
+Ahora no se puede cambiar ¦ It cannot be changed now ¦ On ne peut pas changer maintenant ¦ Jetzt nicht änderbar
+El país está rescatado: no puede pagar este cambio ¦ The country is bailed out: it cannot pay for this change ¦ Le pays est sous sauvetage : il ne peut pas payer ce changement ¦ Das Land ist unter dem Rettungsschirm: Es kann diesen Wechsel nicht bezahlen
+Modelo de pensiones: {0} ¦ Pension model: {0} ¦ Modèle de retraites : {0} ¦ Rentenmodell: {0}
+Lo cambiaste en {0}. El nuevo modelo tarda décadas en llegar del todo. ¦ You changed it in {0}. The new model takes decades to arrive in full. ¦ Tu l’as changé en {0}. Le nouveau modèle met des décennies à arriver complètement. ¦ Du hast es {0} gewechselt. Bis das neue Modell ganz greift, dauert es Jahrzehnte.
+Es el de siempre. Puedes cambiarlo por el de otro país, solo una vez en toda la partida. ¦ It is the same as ever. You can switch it for another country’s, only once in the whole game. ¦ C’est celui de toujours. Tu peux le changer pour celui d’un autre pays, une seule fois dans la partie. ¦ Es ist das bisherige. Du kannst es gegen das eines anderen Landes tauschen, nur einmal im Spiel.
+Ver los modelos ¦ See the models ¦ Voir les modèles ¦ Modelle ansehen
+{0} La gran reforma ¦ {0} The big reform ¦ {0} La grande réforme ¦ {0} Die große Reform
+Cerrar ¦ Close ¦ Fermer ¦ Schließen
+Cuatro formas de pagar las pensiones. Pulsa una para ver de dónde salió, qué pasó y qué haría aquí. Solo puedes cambiar una vez. ¦ Four ways to pay for pensions. Tap one to see where it came from, what happened and what it would do here. You can only change once. ¦ Quatre façons de payer les retraites. Appuie sur une pour voir d’où elle vient, ce qui s’est passé et ce qu’elle ferait ici. Tu ne peux changer qu’une fois. ¦ Vier Wege, Renten zu bezahlen. Tippe einen an: woher er kommt, was geschah und was er hier täte. Wechseln geht nur einmal.
+Modelos ¦ Models ¦ Modèles ¦ Modelle
+{0} Por qué nació: {1} ¦ {0} Why it was born: {1} ¦ {0} Pourquoi il est né : {1} ¦ {0} Warum es entstand: {1}
+{0} Qué pasó de verdad ¦ {0} What really happened ¦ {0} Ce qui s’est vraiment passé ¦ {0} Was wirklich geschah
+{0} Tu primera pensión ¦ {0} Your first pension ¦ {0} Ta première retraite ¦ {0} Deine erste Rente
+Gasto, cotizaciones y deuda, en % del PIB. Estimación del juego. ¦ Spending, contributions and debt, in % of GDP. Estimate by the game. ¦ Dépenses, cotisations et dette, en % du PIB. Estimation du jeu. ¦ Ausgaben, Beiträge und Schulden in % des BIP. Schätzung des Spiels.
+En plena crisis: ¦ In the middle of a crisis: ¦ En pleine crise : ¦ Mitten in der Krise:
+la gente lo entiende y se enfada la mitad, pero hay menos dinero para pagarlo. ¦ people understand it and get half as angry, but there is less money to pay for it. ¦ les gens le comprennent et se fâchent moitié moins, mais il y a moins d’argent pour le payer. ¦ Die Leute verstehen es und ärgern sich nur halb so sehr, aber es ist weniger Geld da.
+Todavía no se ve el problema: ¦ The problem is not visible yet: ¦ On ne voit pas encore le problème : ¦ Das Problem sieht man noch nicht:
+si cambias ahora, los tres grupos se enfadan más. A cambio, el modelo tiene más años para funcionar. ¦ if you change now, all three groups get angrier. In exchange, the model has more years to work. ¦ si tu changes maintenant, les trois groupes se fâchent plus. En échange, le modèle a plus d’années pour agir. ¦ Wechselst du jetzt, ärgern sich alle drei Gruppen mehr. Dafür hat das Modell mehr Zeit zu wirken.
+Las pensiones no cuadran: ¦ Pensions don’t add up: ¦ Les retraites sont en déséquilibre : ¦ Die Renten gehen nicht auf:
+la gente ya ve que hace falta un cambio. ¦ people can already see that change is needed. ¦ les gens voient déjà qu’il faut changer. ¦ Die Leute sehen schon, dass sich etwas ändern muss.
+· en vigor ¦ · in force ¦ · en vigueur ¦ · gilt schon
+Si sigues como ahora ¦ If you go on as now ¦ Si tu continues comme maintenant ¦ Wenn es so weitergeht
+Si el país cambia ahora ¦ If the country changes now ¦ Si le pays change maintenant ¦ Wenn das Land jetzt wechselt
+Ya estás jubilada o jubilado: tu pensión no cambia de modelo ¦ You are already retired: your pension does not change model ¦ Tu es déjà à la retraite : ta pension ne change pas de modèle ¦ Du bist schon in Rente: Deine Rente wechselt das Modell nicht
+al mes · ¦ a month · ¦ par mois · ¦ im Monat ·
+· {0} € salen de tu ahorro ¦ · {0} € come from your savings ¦ · {0} € viennent de ton épargne ¦ · {0} € kommen aus deinem Ersparten
+{0} Aprobar la gran reforma ¦ {0} Approve the big reform ¦ {0} Approuver la grande réforme ¦ {0} Große Reform beschließen
+Gran reforma aprobada: ¦ Big reform approved: ¦ Grande réforme approuvée : ¦ Große Reform beschlossen:
+. Tardará décadas en llegar del todo ¦ . It will take decades to arrive in full ¦ . Il faudra des décennies pour l’appliquer en entier ¦ . Bis sie ganz greift, dauert es Jahrzehnte
+Presupuesto aprobado: se nota poco a poco en 3 años ¦ Budget approved: it shows little by little over 3 years ¦ Budget approuvé : effet peu à peu en 3 ans ¦ Haushalt beschlossen: Er wirkt nach und nach in 3 Jahren
+{0} Consulta ciudadana ¦ {0} Citizens’ vote ¦ {0} Consultation citoyenne ¦ {0} Bürgerbefragung
+Primero, el dilema de la ronda. ¦ First, the round’s dilemma. ¦ D’abord, le dilemme du tour. ¦ Erst das Dilemma der Runde.
+La ronda ha terminado. Sigue en la ventana abierta. ¦ The round is over. Go on in the open window. ¦ Le tour est fini. Continue dans la fenêtre ouverte. ¦ Die Runde ist vorbei. Weiter im offenen Fenster.
+{0} Dilema ¦ {0} Dilemma ¦ {0} Dilemme ¦ {0} Dilemma
+Dilema resuelto ¦ Dilemma solved ¦ Dilemme résolu ¦ Dilemma gelöst
+Tema ¦ Topic ¦ Sujet ¦ Thema
+Votado: ¦ Voted: ¦ Voté : ¦ Gewählt:
+El Diario ¦ The Daily ¦ Le Journal ¦ Die Zeitung
+Al votar los tres temas pasan 4 años y llega el periódico ¦ Once you vote on the three topics, 4 years go by and the newspaper arrives ¦ Après les trois votes, 4 ans passent et le journal arrive ¦ Nach allen drei Themen vergehen 4 Jahre, dann kommt die Zeitung
+CONSULTA CIUDADANA · TEMA {0} DE {1} · {2} ¦ CITIZENS’ VOTE · TOPIC {0} OF {1} · {2} ¦ CONSULTATION CITOYENNE · SUJET {0} SUR {1} · {2} ¦ BÜRGERBEFRAGUNG · THEMA {0} VON {1} · {2}
+Los partidos te preguntan: {0} ¦ The parties ask you: {0} ¦ Les partis te demandent : {0} ¦ Die Parteien fragen dich: {0}
+Propuestas ¦ Proposals ¦ Propositions ¦ Vorschläge
+Votar y seguir ¦ Vote and go on ¦ Voter ¦ Abstimmen
+Tu voto pesa: 100 % · {0}/{1} ¦ Your vote counts: 100% · {0}/{1} ¦ Il compte 100 % · {0}/{1} ¦ Sie zählt 100 % · {0}/{1}
+{0} Elige ¦ {0} Choose ¦ {0} Choisis ¦ {0} Wähle
+una propuesta ¦ a proposal ¦ une proposition ¦ einen Vorschlag
+{0} Igual ¦ {0} Same ¦ {0} Pareil ¦ {0} Gleich
+Ver detalle ¦ See details ¦ Voir le détail ¦ Details ansehen
+La deuda es del {0} % del PIB. No puedes aprobar nada que cueste dinero hasta que baje del {1} %. Mira el presupuesto. ¦ Debt is {0}% of GDP. You cannot approve anything that costs money until it falls below {1}%. Look at the budget. ¦ La dette est à {0} % du PIB. Tu ne peux rien approuver qui coûte de l’argent tant qu’elle n’est pas sous {1} %. Regarde le budget. ¦ Die Schulden liegen bei {0} % des BIP. Nichts, was Geld kostet, bis sie unter {1} % fallen. Sieh in den Haushalt.
+Ver presupuesto ¦ See budget ¦ Voir le budget ¦ Haushalt ansehen
+{0} no aguantan más ¦ {0} can’t take any more ¦ {0} n’en peuvent plus ¦ {0} können nicht mehr
+Su ánimo ha llegado a cero. No puedes votar nada que les perjudique hasta que vuelva a {0}. ¦ Their mood has hit zero. You cannot vote for anything that harms them until it is back at {0}. ¦ Leur moral est tombé à zéro. Tu ne peux rien voter qui leur nuise avant le retour à {0}. ¦ Ihre Stimmung ist auf null. Du kannst nichts wählen, was ihnen schadet, bis sie wieder bei {0} ist.
+no tocar ¦ leave it ¦ ne rien toucher ¦ nicht anrühren
+⚖️ Déficit de las pensiones: {0} pts del PIB = {1} al año ¦ ⚖️ Pension deficit: {0} pts of GDP = {1} a year ¦ ⚖️ Déficit des retraites : {0} pts de PIB = {1} par an ¦ ⚖️ Rentendefizit: {0} Pkt. des BIP = {1} im Jahr
+👷 Paro: {0} % = {1} parados ¦ 👷 Unemployment: {0}% = {1} people ¦ 👷 Chômage : {0} % = {1} personnes ¦ 👷 Arbeitslosigkeit: {0} % = {1} Menschen
+🏠 {0} millones de casas para vivir · {1} ¦ 🏠 {0} million homes to live in · {1} ¦ 🏠 {0} millions de logements habitables · {1} ¦ 🏠 {0} Millionen Wohnungen zum Leben · {1}
+faltan ¦ missing ¦ il manque ¦ es fehlen
+no faltan casas ¦ no homes missing ¦ aucun logement ne manque ¦ keine Wohnungen fehlen
+👶 Nacimientos: {0} al año · {1} hijos por mujer ¦ 👶 Births: {0} a year · {1} children per woman ¦ 👶 Naissances : {0} par an · {1} enfants par femme ¦ 👶 Geburten: {0} im Jahr · {1} Kinder pro Frau
+🛬 Saldo migratorio: {0} mil personas al año ¦ 🛬 Net migration: {0} thousand people a year ¦ 🛬 Solde migratoire : {0} mille personnes par an ¦ 🛬 Wanderungssaldo: {0} Tausend Menschen im Jahr
+🛒 Inflación: {0} % · dependencias del exterior: {1} ¦ 🛒 Inflation: {0}% · dependence on others: {1} ¦ 🛒 Inflation : {0} % · dépendances extérieures : {1} ¦ 🛒 Inflation: {0} % · Abhängigkeit von außen: {1}
+🤲 Lista de espera: {0} personas ¦ 🤲 Waiting list: {0} people ¦ 🤲 Liste d’attente : {0} personnes ¦ 🤲 Warteliste: {0} Menschen
+🏦 Déficit público: {0} % del PIB · deuda {1} % ¦ 🏦 Public deficit: {0}% of GDP · debt {1}% ¦ 🏦 Déficit public : {0} % du PIB · dette {1} % ¦ 🏦 Staatsdefizit: {0} % des BIP · Schulden {1} %
+¿Qué es? {0} ¦ What is it? {0} ¦ C’est quoi ? {0} ¦ Was ist das? {0}
+{0} Ya está en vigor ¦ {0} Already in force ¦ {0} Déjà en vigueur ¦ {0} Gilt schon
+Ya está en vigor ¦ Already in force ¦ Déjà en vigueur ¦ Gilt schon
+La aprobaste antes y sigue funcionando ¦ You approved it before and it still works ¦ Tu l’as approuvée avant et elle marche toujours ¦ Du hast es früher beschlossen, und es wirkt weiter
+Repetirla no suma ¦ Repeating it adds nothing ¦ La répéter n’ajoute rien ¦ Noch einmal bringt nichts
+{0} Perjudica a {1} ¦ {0} Harms {1} ¦ {0} Nuit à ceux-ci : {1} ¦ {0} Schadet: {1}
+Bloqueada ¦ Blocked ¦ Bloquée ¦ Gesperrt
+, que tienen el ánimo a cero ¦ , whose mood is at zero ¦ , dont le moral est à zéro ¦ , Stimmung auf null
+Se libera cuando vuelva a ¦ Unlocks when it is back at ¦ Se débloque au retour à ¦ Wieder frei ab
+{0} No hay dinero: país rescatado ¦ {0} No money: country bailed out ¦ {0} Pas d’argent : pays sous sauvetage ¦ {0} Kein Geld: Land unter Rettungsschirm
+País rescatado ¦ Country bailed out ¦ Pays sous sauvetage ¦ Land unter Rettungsschirm
+Cuesta dinero y nadie nos presta más ¦ It costs money and nobody lends us more ¦ Ça coûte de l’argent et personne ne nous prête plus ¦ Es kostet Geld, und keiner leiht uns mehr
+Se libera cuando la deuda baje del ¦ Unlocks when debt falls below ¦ Se débloque quand la dette passe sous ¦ Wieder frei bei Schulden unter
+Lo que cuesta ¦ What it costs ¦ Ce que ça coûte ¦ Was es kostet
+Lo que mejora las cuentas ¦ How much it improves the accounts ¦ Ce que ça améliore dans les comptes ¦ Was es der Kasse bringt
+Casi gratis ¦ Almost free ¦ Presque gratuit ¦ Fast kostenlos
+De media al año, en los próximos 12 años. Cuenta también lo que cambia en impuestos y empleo ¦ Yearly average over the next 12 years. Also counts changes in taxes and jobs ¦ En moyenne par an, sur les 12 prochaines années. Compte aussi les changements d’impôts et d’emploi ¦ Im Schnitt pro Jahr, in den nächsten 12 Jahren. Mit Änderungen bei Steuern und Jobs
+Cuesta ¦ Costs ¦ Coûte ¦ Kostet
+Ahorra ¦ Saves ¦ Économise ¦ Spart
+Casi no cuesta ¦ Hardly costs anything ¦ Ne coûte presque rien ¦ Kostet fast nichts
+Efecto descubierto ¦ Effect discovered ¦ Effet découvert ¦ Wirkung entdeckt
+Ya lo viste pasar en esta partida ¦ You have already seen it happen in this game ¦ Tu l’as déjà vu arriver dans cette partie ¦ Das hast du in diesem Spiel schon erlebt
+{0} Puede pasar: {1} ¦ {0} It may happen: {1} ¦ {0} Peut arriver : {1} ¦ {0} Kann passieren: {1}
+Lo que no se cuenta ¦ What goes unsaid ¦ Ce qu’on ne dit pas ¦ Was nicht gesagt wird
+No es seguro que ocurra. Pulsa ? para ver qué pasó en otros sitios ¦ It is not certain to happen. Tap ? to see what happened elsewhere ¦ Ce n’est pas sûr. Appuie sur ? pour voir ce qui s’est passé ailleurs ¦ Es ist nicht sicher. Tippe auf ?, um zu sehen, was anderswo geschah
+% de probabilidad en el juego ¦ % probability in the game ¦ % de probabilité dans le jeu ¦ % Wahrscheinlichkeit im Spiel
+Retraso ¦ Delay ¦ Délai ¦ Verzögerung
+Años hasta notar todo el efecto ¦ Years until the full effect shows ¦ Années avant l’effet complet ¦ Jahre bis zur vollen Wirkung
+inmediato ¦ immediate ¦ immédiat ¦ sofort
+año ¦ year ¦ an ¦ Jahr
+Riesgo de ejecución ¦ Risk in carrying it out ¦ Risque d’exécution ¦ Umsetzungsrisiko
+Aprobar no es cumplir: obras y gestión fallan más que una ley ¦ Approving is not delivering: works and management fail more than a law ¦ Approuver n’est pas réaliser : travaux et gestion échouent plus qu’une loi ¦ Beschließen ist nicht umsetzen: Bau und Verwaltung scheitern öfter als ein Gesetz
+Bajo ¦ Low ¦ Faible ¦ Niedrig
+Medio ¦ Medium ¦ Moyen ¦ Mittel
+Alto ¦ High ¦ Élevé ¦ Hoch
+Podría ser recurrida ¦ It may be challenged in court ¦ Peut être contestée ¦ Kann angefochten werden
+Puede chocar con la Constitución o la UE. Cada año puede anularse ¦ It may clash with the Constitution or the EU. Every year it can be struck down ¦ Peut heurter la Constitution ou l’UE. Annulable chaque année ¦ Kann gegen Verfassung oder EU verstoßen. Jedes Jahr kann es gekippt werden
+12 % al año ¦ 12% a year ¦ 12 % par an ¦ 12 % im Jahr
+Se quedó corto ¦ It fell short ¦ C’était insuffisant ¦ Reichte nicht
+Salió como se esperaba ¦ It went as expected ¦ Comme prévu ¦ Wie erwartet
+Salió mejor de lo previsto ¦ It went better than expected ¦ Mieux que prévu ¦ Besser als erwartet
+Resultado mixto ¦ Mixed result ¦ Résultat mitigé ¦ Gemischtes Ergebnis
+Costó más de lo previsto ¦ It cost more than expected ¦ A coûté plus que prévu ¦ Kostete mehr als erwartet
+Aún sin resultado final ¦ No final result yet ¦ Pas encore de résultat final ¦ Noch kein Endergebnis
+Sin caso real evaluado ¦ No real case evaluated ¦ Aucun cas réel évalué ¦ Kein echter Fall ausgewertet
+Medido ¦ Measured ¦ Mesuré ¦ Gemessen
+Discutido ¦ Disputed ¦ Discuté ¦ Umstritten
+Solo indicios ¦ Only hints ¦ Seulement des indices ¦ Nur Hinweise
+Sin pruebas ¦ No evidence ¦ Sans preuves ¦ Keine Belege
+Fuente ¦ Source ¦ Source ¦ Quelle
+{0} En la vida real ¦ {0} In real life ¦ {0} Dans la vraie vie ¦ {0} Im echten Leben
+Se esperaba ¦ Expected ¦ On attendait ¦ Erwartet
+Se buscaba ¦ Aim ¦ On cherchait ¦ Ziel
+Pasó: ¦ What happened: ¦ Ce qui s’est passé : ¦ Was geschah:
+{0} Lo que no se contó: ¦ {0} What went unsaid: ¦ {0} Ce qu’on n’a pas dit : ¦ {0} Was nicht gesagt wurde:
+{0} En el juego: {1} ¦ {0} In the game: {1} ¦ {0} Dans le jeu : {1} ¦ {0} Im Spiel: {1}
+{0} {1}: {2} en total ({3} a {4} €/mes) ¦ {0} {1}: {2} in total ({3} to {4} €/month) ¦ {0} {1} : {2} au total ({3} à {4} €/mois) ¦ {0} {1}: {2} insgesamt ({3} bis {4} €/Monat)
+{0} Origen: {1} · ¦ {0} Origin: {1} · ¦ {0} Origine : {1} · ¦ {0} Herkunft: {1} ·
+(Ejemplo con cifras de España) ¦ (Example with figures from Spain) ¦ (Exemple avec des chiffres d’Espagne) ¦ (Beispiel mit Zahlen aus Spanien)
+{0} {1}: {2} · en {3} ¦ {0} {1}: {2} · in {3} ¦ {0} {1} : {2} · en {3} ¦ {0} {1}: {2} · {3}
+Efecto pequeño en las grandes cifras ¦ Small effect on the big figures ¦ Petit effet sur les grands chiffres ¦ Kleine Wirkung auf die großen Zahlen
+{0} Efecto conocido: {1} ¦ {0} Known effect: {1} ¦ {0} Effet connu : {1} ¦ {0} Bekannte Wirkung: {1}
+El dato: ¦ The fact: ¦ La donnée : ¦ Die Zahl:
+Ver ¦ See ¦ Voir ¦ Ansehen
+· 🧑‍⚖️ Podría ser recurrida ¦ · 🧑‍⚖️ It may be challenged in court ¦ · 🧑‍⚖️ Peut être contestée ¦ · 🧑‍⚖️ Kann angefochten werden
+{0} En marcha ¦ {0} Under way ¦ {0} En cours ¦ {0} Läuft
+Aún no hay obras ni planes que ejecutar. Las inversiones tardan años y pueden retrasarse. ¦ There are no works or plans to carry out yet. Investments take years and may be delayed. ¦ Pas encore de travaux ni de plans à réaliser. Les investissements prennent des années et peuvent prendre du retard. ¦ Noch gibt es keine Bauten oder Pläne. Investitionen dauern Jahre und können sich verspäten.
+{0} En marcha · {1} ¦ {0} Under way · {1} ¦ {0} En cours · {1} ¦ {0} Läuft · {1}
+🐌 Retraso: {0} año{1} ¦ 🐌 Delay: {0} yr{1} ¦ 🐌 Retard : {0} an{1} ¦ 🐌 Verspätung: {0} J.{1}
+⚠️ Ejecución del {0} % ¦ ⚠️ {0}% carried out ¦ ⚠️ Exécution à {0} % ¦ ⚠️ Zu {0} % umgesetzt
+✅ Según lo previsto ¦ ✅ As planned ¦ ✅ Comme prévu ¦ ✅ Nach Plan
+La raya negra marca dónde debería ir; la barra, lo que se ha hecho de verdad ¦ The black line shows where it should be; the bar, what has really been done ¦ Le trait noir montre où on devrait être ; la barre, ce qui est vraiment fait ¦ Der schwarze Strich zeigt den Plan, der Balken das wirklich Erreichte
+% hecho ¦ % done ¦ % fait ¦ % fertig
+Ánimo ¦ Mood ¦ Moral ¦ Stimmung
+Dependencias ¦ Dependencies ¦ Dépendances ¦ Abhängigkeiten
+{0} ¿Por qué {1} {2}? ¦ {0} Why {1} {2}? ¦ {0} Pourquoi : {1} {2} ? ¦ {0} Warum {1} {2}?
+Ha ayudado ¦ It has helped ¦ A aidé ¦ Hat geholfen
+Ha empeorado la cifra ¦ It has made the figure worse ¦ A empiré le chiffre ¦ Hat die Zahl verschlechtert
+{0} ¿Por qué cambia? ¦ {0} Why does it change? ¦ {0} Pourquoi ça change ? ¦ {0} Warum ändert es sich?
+Juega la primera ronda y aquí verás qué parte se debe a tus decisiones, al mundo y a la tendencia. ¦ Play the first round and you will see here what is due to your decisions, the world and the trend. ¦ Joue le premier tour et tu verras ici la part de tes décisions, du monde et de la tendance. ¦ Spiel die erste Runde, dann siehst du hier, was an dir, der Welt und dem Trend liegt.
+Gráfico de {0} ¦ Chart of {0} ¦ Graphique : {0} ¦ Diagramm: {0}
+{0} Mis propuestas ¦ {0} My proposals ¦ {0} Mes propositions ¦ {0} Meine Vorschläge
+⏳ Balance en ¦ ⏳ Results in ¦ ⏳ Bilan en ¦ ⏳ Bilanz:
+· votada en ¦ · voted in ¦ · votée en ¦ · gewählt

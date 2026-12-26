@@ -1,0 +1,406 @@
+Pulsa para ver el balance ¦ Tap to see the results ¦ Appuie pour voir le bilan ¦ Tippe für die Bilanz
+Aún es pronto para juzgarla ¦ It is too soon to judge ¦ Trop tôt pour la juger ¦ Noch zu früh für ein Urteil
+Cuando votes propuestas aparecerán aquí con su balance. ¦ When you vote for proposals they will appear here with their results. ¦ Quand tu voteras des propositions, elles apparaîtront ici avec leur bilan. ¦ Wenn du Vorschläge wählst, erscheinen sie hier mit ihrer Bilanz.
+Población (M) ¦ Population (M) ¦ Population (M) ¦ Bevölkerung (M)
+Deuda % PIB ¦ Debt % GDP ¦ Dette % PIB ¦ Schulden % BIP
+Nacimientos (k) ¦ Births (k) ¦ Naissances (k) ¦ Geburten (Tsd.)
+Defunciones (k) ¦ Deaths (k) ¦ Décès (k) ¦ Todesfälle (Tsd.)
+Revalorización ¦ Pension rise ¦ Hausse retraites ¦ Rentenanpassung
+Subida salarios ¦ Pay rise ¦ Hausse salaires ¦ Lohnanstieg
+Casas (M) ¦ Homes (M) ¦ Logements (M) ¦ Wohnungen (M)
+Hogares (M) ¦ Households (M) ¦ Foyers (M) ¦ Haushalte (M)
+Energía ¦ Energy ¦ Énergie ¦ Energie
+Alimentos ¦ Food ¦ Aliments ¦ Essen
+Comercio ¦ Trade ¦ Commerce ¦ Handel
+Suministros ¦ Supplies ¦ Approvis. ¦ Lieferketten
+Tipos ¦ Rates ¦ Taux ¦ Zinsen
+🔮 Futuro por jugar ¦ 🔮 Future still to play ¦ 🔮 Futur à jouer ¦ 🔮 Zukunft, noch offen
+Gráfico de ¦ Chart of ¦ Graphique : ¦ Diagramm:
+{0}: {1} en {2} y {3} en {4} ¦ {0}: {1} in {2} and {3} in {4} ¦ {0} : {1} en {2} et {3} en {4} ¦ {0}: {1} ({2}) und {3} ({4})
+. Sin hacer nada, {0}: {1} en {2} ¦ . Doing nothing, {0}: {1} in {2} ¦ . Sans rien faire, {0} : {1} en {2} ¦ . Ohne Eingriff, {0}: {1} ({2})
+Datos del gráfico, cada cuatro años ¦ Chart data, every four years ¦ Données du graphique, tous les quatre ans ¦ Daten des Diagramms, alle vier Jahre
+· Tu jubilación|La partida sigue después| ¦ · Your retirement|The game goes on afterwards| ¦ · Ta retraite|La partie continue après| ¦ · Deine Rente|Danach geht das Spiel weiter|
+|Choque o imprevisto que movió las cifras| ¦ |Shock or surprise that moved the figures| ¦ |Choc ou imprévu qui a bougé les chiffres| ¦ |Krise oder Überraschung, die die Zahlen bewegte|
+· previsión ¦ · forecast ¦ · prévision ¦ · Prognose
+┄ Sin hacer nada: {0} ¦ ┄ Doing nothing: {0} ¦ ┄ Sans rien faire : {0} ¦ ┄ Ohne Eingriff: {0}
+alta ¦ high ¦ forte ¦ hoch
+media ¦ medium ¦ moyenne ¦ mittel
+Petróleo y gas ¦ Oil and gas ¦ Pétrole et gaz ¦ Öl und Gas
+Precio mundial de la energía (100 = normal) ¦ World price of energy (100 = normal) ¦ Prix mondial de l’énergie (100 = normal) ¦ Weltpreis für Energie (100 = normal)
+Precio mundial de la comida (100 = normal) ¦ World price of food (100 = normal) ¦ Prix mondial de la nourriture (100 = normal) ¦ Weltpreis für Essen (100 = normal)
+Comercio mundial ¦ World trade ¦ Commerce mondial ¦ Welthandel
+Cuánto comercia el mundo (100 = normal) ¦ How much the world trades (100 = normal) ¦ Combien le monde commerce (100 = normal) ¦ Wie viel die Welt handelt (100 = normal)
+Tensión ¦ Strain ¦ Tension ¦ Engpass
+Rotura ¦ Broken ¦ Rupture ¦ Bruch
+Chips, piezas y fletes ¦ Chips, parts and shipping ¦ Puces, pièces et fret ¦ Chips, Teile und Fracht
+Tipos de interés ¦ Interest rates ¦ Taux d’intérêt ¦ Leitzinsen
+El precio del dinero que fija el banco central ¦ The price of money set by the central bank ¦ Le prix de l’argent fixé par la banque centrale ¦ Der Preis des Geldes, den die Zentralbank festlegt
+💶 El banco central fija los tipos en el {0} % ¦ 💶 The central bank sets rates at {0}% ¦ 💶 La banque centrale fixe les taux à {0} % ¦ 💶 Die Zentralbank setzt die Zinsen auf {0} %
+🛢️ Petróleo y gas: índice {0} ¦ 🛢️ Oil and gas: index {0} ¦ 🛢️ Pétrole et gaz : indice {0} ¦ 🛢️ Öl und Gas: Index {0}
+🌾 Alimentos: índice {0} ¦ 🌾 Food: index {0} ¦ 🌾 Aliments : indice {0} ¦ 🌾 Essen: Index {0}
+Objetivo ¦ Target ¦ Objectif ¦ Ziel
+Interna ¦ Domestic ¦ Interne ¦ Inland
+Última hora ¦ Breaking ¦ Dernière minute ¦ Eilmeldung
+🔴 Última hora ¦ 🔴 Breaking ¦ 🔴 Dernière minute ¦ 🔴 Eilmeldung
+{0} El mundo no lo controlas. Tu escudo, sí. ¦ {0} You don’t control the world. You do control your shield. ¦ {0} Le monde, tu ne le contrôles pas. Ton bouclier, si. ¦ {0} Die Welt steuerst du nicht. Deinen Schild schon.
+{0} ¿De dónde viene la inflación? ¦ {0} Where does inflation come from? ¦ {0} D’où vient l’inflation ? ¦ {0} Woher kommt die Inflation?
+{0} ¿Quién la paga? ¦ {0} Who pays for it? ¦ {0} Qui la paie ? ¦ {0} Wer bezahlt sie?
+Poder de compra este año ¦ Buying power this year ¦ Pouvoir d’achat cette année ¦ Kaufkraft dieses Jahr
+{0} Reforzar un escudo ¦ {0} Strengthen a shield ¦ {0} Renforcer un bouclier ¦ {0} Einen Schild stärken
+Propuestas que pueden salir en Decidir ¦ Proposals that may come up in Decide ¦ Propositions qui peuvent sortir dans Décider ¦ Vorschläge, die unter Entscheiden kommen können
+Tu escudo ¦ Your shield ¦ Ton bouclier ¦ Dein Schild
+Dependencia {0} · {1} ¦ Dependence {0} · {1} ¦ Dépendance {0} · {1} ¦ Abhängigkeit {0} · {1}
+· escudo ¦ · shield ¦ · bouclier ¦ · Schild
+Puntos de inflación que vienen de aquí ¦ Points of inflation that come from here ¦ Points d’inflation qui viennent d’ici ¦ Inflationspunkte, die von hier kommen
+{0} Escudo débil en {1}: dependencia {2}. Este golpe te cuesta inflación y empleo. ¦ {0} Weak shield in {1}: dependence {2}. This blow costs you inflation and jobs. ¦ {0} Bouclier faible, {1} : dépendance {2}. Ce coup te vaut de l’inflation et des emplois. ¦ {0} Schwacher Schild bei {1}: Abhängigkeit {2}. Das kostet dich Inflation und Jobs.
+{0} Ningún golpe exterior grave este año. ¦ {0} No serious blow from abroad this year. ¦ {0} Aucun coup extérieur grave cette année. ¦ {0} Dieses Jahr kein schwerer Schlag von außen.
+Cambio de poder de compra este año: cuánto más (o menos) pueden comprar ¦ Change in buying power this year: how much more (or less) they can buy ¦ Changement de pouvoir d’achat cette année : combien ils peuvent acheter en plus (ou en moins) ¦ Änderung der Kaufkraft dieses Jahr: wie viel mehr (oder weniger) sie kaufen können
+Nota global ¦ Overall score ¦ Note globale ¦ Gesamtnote
+La media de los demás apartados, todos con el mismo peso ¦ The average of the other sections, all with the same weight ¦ La moyenne des autres rubriques, toutes au même poids ¦ Der Schnitt aller anderen Bereiche, alle gleich gewichtet
+Vende ¦ Sells ¦ Vend ¦ Verkauft
+{0} {1} en el mundo ¦ {0} {1} in the world ¦ {0} {1} dans le monde ¦ {0} {1} in der Welt
+de {0} ¦ of {0} ¦ sur {0} ¦ von {0}
+Empezaste ¦ You started ¦ Au début ¦ Am Anfang
+Sin tus votos ¦ Without your votes ¦ Sans tes votes ¦ Ohne deine Stimmen
+{0} Por apartados ¦ {0} By section ¦ {0} Par rubrique ¦ {0} Nach Bereich
+Pulsa uno para ver todos los países ¦ Tap one to see every country ¦ Appuie sur une pour voir tous les pays ¦ Tippe einen an, um alle Länder zu sehen
+Los datos de partida son reales, los últimos publicados. Lo que pasa después en los demás países es una simulación, no una previsión. ¦ The starting data are real, the latest published. What happens later in other countries is a simulation, not a forecast. ¦ Les données de départ sont réelles, les dernières publiées. La suite dans les autres pays est une simulation, pas une prévision. ¦ Die Startdaten sind echt, die zuletzt veröffentlichten. Was danach in anderen Ländern geschieht, ist eine Simulation, keine Prognose.
+El puesto con el que recibes el país, con datos reales ¦ The position in which you receive the country, with real data ¦ La place à laquelle tu reçois le pays, avec des données réelles ¦ Der Platz, auf dem du das Land übernimmst, mit echten Daten
+El puesto que tendría el país este año si no hubieras cambiado nada ¦ The position the country would have this year if you had changed nothing ¦ La place qu’aurait le pays cette année si tu n’avais rien changé ¦ Der Platz des Landes in diesem Jahr, wenn du nichts geändert hättest
+Así recibes el país. Vuelve cada ronda para ver si sube o baja. ¦ This is how you receive the country. Come back each round to see if it rises or falls. ¦ Voici comment tu reçois le pays. Reviens à chaque tour voir s’il monte ou descend. ¦ So übernimmst du das Land. Schau jede Runde, ob es steigt oder fällt.
+El país ha subido ¦ The country has gone up ¦ Le pays a gagné ¦ Das Land steigt um
+puesto ¦ place ¦ place ¦ Platz
+puestos ¦ places ¦ places ¦ Plätze
+El país ha bajado ¦ The country has gone down ¦ Le pays a perdu ¦ Das Land fällt um
+El país sigue en el mismo puesto que en ¦ The country is in the same position as in ¦ Le pays est à la même place qu’en ¦ Das Land steht auf demselben Platz wie
+Tus votos lo dejan mejor que no hacer nada. ¦ Your votes leave it better than doing nothing. ¦ Tes votes le laissent mieux que ne rien faire. ¦ Mit deinen Stimmen steht es besser da als ohne Eingriff.
+Sin tus votos estaría mejor. ¦ Without your votes it would be better. ¦ Sans tes votes, il irait mieux. ¦ Ohne deine Stimmen stünde es besser da.
+{0} Para bajarlo: vota en «¿cómo bajamos el paro?», apuesta por la formación, sube la barra de Educación y no recortes de golpe. Los mejores países rondan el 3 o 4 %: hacen falta varias medidas a la vez. ¦ {0} To lower it: vote in “how do we lower unemployment?”, back training, raise the Education bar and do not cut suddenly. The best countries are around 3 or 4%: it takes several measures at once. ¦ {0} Pour le baisser : vote dans « comment baisser le chômage ? », mise sur la formation, monte la barre Éducation et ne coupe pas d’un coup. Les meilleurs pays sont vers 3 ou 4 % : il faut plusieurs mesures à la fois. ¦ {0} So sinkt sie: Stimme beim Thema Arbeitslosigkeit ab, setz auf Weiterbildung, erhöhe den Balken Bildung und kürze nicht plötzlich. Die besten Länder liegen bei 3 oder 4 %: Es braucht mehrere Maßnahmen zugleich.
+Brasil, China, India y Marruecos no salen: no tienen un dato comparable. ¦ Brazil, China, India and Morocco are not shown: they have no comparable figure. ¦ Brésil, Chine, Inde et Maroc n’apparaissent pas : pas de donnée comparable. ¦ Brasilien, China, Indien und Marokko fehlen: keine vergleichbaren Daten.
+{0} Tu puesto, año a año ¦ {0} Your position, year by year ¦ {0} Ta place, année par année ¦ {0} Dein Platz, Jahr für Jahr
+{0} Qué hacen los demás ¦ {0} What the others are doing ¦ {0} Ce que font les autres ¦ {0} Was die anderen tun
+Años tranquilos en el resto del mundo. ¦ Quiet years in the rest of the world. ¦ Années tranquilles dans le reste du monde. ¦ Ruhige Jahre im Rest der Welt.
+Puesto del país cada año ¦ The country’s position each year ¦ Place du pays chaque année ¦ Platz des Landes in jedem Jahr
+━ Con tus votos ¦ ━ With your votes ¦ ━ Avec tes votes ¦ ━ Mit deinen Stimmen
+┅ Sin tus votos ¦ ┅ Without your votes ¦ ┅ Sans tes votes ¦ ┅ Ohne deine Stimmen
+{0} {1} en el mundo: {2} que al empezar ¦ {0} {1} in the world: {2} than at the start ¦ {0} {1} dans le monde : {2} qu’au départ ¦ {0} {1} in der Welt: {2} als am Anfang
+Sin tus votos habría acabado la {0}. ¦ Without your votes it would have ended {0}. ¦ Sans tes votes, il aurait fini {0}. ¦ Ohne deine Stimmen wäre es am Ende {0}.
+{0} La familia García ¦ {0} The García family ¦ {0} La famille García ¦ {0} Familie García
+{0} Tu perfil político ¦ {0} Your political profile ¦ {0} Ton profil politique ¦ {0} Dein politisches Profil
+{0} decisiones · se actualiza en cada ronda ¦ {0} decisions · updated every round ¦ {0} décisions · mis à jour à chaque tour ¦ {0} Entscheidungen · jede Runde aktualisiert
+Su ánimo depende de cómo le tratan tus votos ¦ Their mood depends on how your votes treat them ¦ Leur moral dépend de la façon dont tes votes les traitent ¦ Ihre Stimmung hängt davon ab, wie deine Stimmen sie behandeln
+En nuestro recuerdo ¦ In our memory ¦ Dans notre souvenir ¦ In unserer Erinnerung
+{0} años · {1} ¦ {0} years old · {1} ¦ {0} ans · {1} ¦ {0} Jahre · {1}
+En nuestro recuerdo ({0}-{1}) ¦ In our memory ({0}-{1}) ¦ Dans notre souvenir ({0}-{1}) ¦ In unserer Erinnerung ({0}–{1})
+Tus decisiones coinciden más con… ¦ Your decisions match best with… ¦ Tes décisions coïncident surtout avec… ¦ Deine Entscheidungen passen am besten zu …
+Compara tus votos con lo que elegiría cada posición política. No representa a ningún partido real ni es un consejo de voto. No sale de tu dispositivo. ¦ Compares your votes with what each political position would choose. It does not stand for any real party and is not voting advice. It never leaves your device. ¦ Compare tes votes à ce que choisirait chaque position politique. Ne représente aucun vrai parti et n’est pas un conseil de vote. Rien ne sort de ton appareil. ¦ Vergleicht deine Stimmen mit dem, was jede politische Richtung wählen würde. Steht für keine echte Partei und ist keine Wahlempfehlung. Es verlässt dein Gerät nicht.
+Tu posición ¦ Your position ¦ Ta position ¦ Deine Position
+Media de las familias de las propuestas que has votado ¦ Average of the families of the proposals you voted for ¦ Moyenne des familles des propositions que tu as votées ¦ Schnitt der Richtungen deiner gewählten Vorschläge
+Todavía no hay suficientes decisiones: hacen falta 3 votos a propuestas. ¦ Not enough decisions yet: 3 votes for proposals are needed. ¦ Pas encore assez de décisions : il faut 3 votes pour des propositions. ¦ Noch zu wenige Entscheidungen: Es braucht 3 Stimmen für Vorschläge.
+¿Y esto a los mayores cómo nos afecta, hija? ¦ And how does this affect us older people, dear? ¦ Et nous, les vieux, ça nous touche comment, ma chérie ? ¦ Und was heißt das für uns Alte, Schatz?
+Decidas lo que decidas, alguien lo va a pagar. ¦ Whatever you decide, someone will pay for it. ¦ Quoi que tu décides, quelqu’un va payer. ¦ Egal, was du entscheidest, jemand bezahlt es.
+Yo lo veo cada día en el hospital… ¦ I see it every day at the hospital… ¦ Moi, je le vois tous les jours à l’hôpital… ¦ Ich sehe das jeden Tag im Krankenhaus …
+Ninguna opción es gratis, ¿eh? ¦ No option is free, you know. ¦ Aucune option n’est gratuite, hein ? ¦ Keine Option ist gratis, oder?
+En mi país esto lo arreglaban de otra forma, pero aquí no sé. ¦ Back home they fixed this differently, but here I don’t know. ¦ Dans mon pays, on réglait ça autrement, mais ici je ne sais pas. ¦ In meiner Heimat löste man das anders, aber hier weiß ich nicht.
+Tú votas, pero yo voy a vivir con esto más años que tú. ¦ You vote, but I’ll live with this for more years than you. ¦ Toi, tu votes, mais moi, je vivrai avec ça plus longtemps que toi. ¦ Du stimmst ab, aber ich lebe damit länger als du.
+⚡ DILEMA DE LA RONDA · NO SE PUEDE SALTAR ¦ ⚡ DILEMMA OF THE ROUND · CANNOT BE SKIPPED ¦ ⚡ DILEMME DU TOUR · IMPOSSIBLE À PASSER ¦ ⚡ DILEMMA DER RUNDE · NICHT ÜBERSPRINGBAR
+Tiempo restante ¦ Time left ¦ Temps restant ¦ Restzeit
+Todas perjudican a alguien al límite: esta es la que menos ¦ They all harm someone at the limit: this one harms least ¦ Toutes nuisent à quelqu’un à bout : celle-ci le moins ¦ Alle schaden jemandem am Limit: Diese am wenigsten
+Modo sin tiempo activado. ¦ Untimed mode is on. ¦ Mode sans chrono activé. ¦ Modus ohne Zeit ist an.
+⏱️ Si se acaba el tiempo, se queda sin resolver: « ¦ ⏱️ If time runs out, it stays unsolved: « ¦ ⏱️ Si le temps s’écoule, cela reste sans solution : « ¦ ⏱️ Läuft die Zeit ab, bleibt es ungelöst: «
+segundos ¦ seconds ¦ secondes ¦ Sekunden
+Se acabó el tiempo: sin resolver ¦ Time’s up: unsolved ¦ Temps écoulé : sans solution ¦ Zeit abgelaufen: ungelöst
+⏩ Pasan los años… ¦ ⏩ The years go by… ¦ ⏩ Les années passent… ¦ ⏩ Die Jahre vergehen …
+👥 Población ¦ 👥 Population ¦ 👥 Population ¦ 👥 Bevölkerung
+👶 Nacimientos ¦ 👶 Births ¦ 👶 Naissances ¦ 👶 Geburten
+🏦 Deuda ¦ 🏦 Debt ¦ 🏦 Dette ¦ 🏦 Schulden
+📰 El Diario de {0} ¦ 📰 The {0} Daily ¦ 📰 Le Journal de {0} ¦ 📰 Die Zeitung {0}
+{0}-{1} · Edición de la ronda {2} · 1 € ¦ {0}-{1} · Edition of round {2} · 1 € ¦ {0}-{1} · Édition du tour {2} · 1 € ¦ {0}–{1} · Ausgabe der Runde {2} · 1 €
+{0} Por qué ha pasado ¦ {0} Why it happened ¦ {0} Pourquoi c’est arrivé ¦ {0} Warum es geschah
+(cambio total: {0}) ¦ (total change: {0}) ¦ (changement total : {0}) ¦ (Änderung insgesamt: {0})
+Seguir ▸ ¦ Go on ▸ ¦ Continuer ▸ ¦ Weiter ▸
+Ha empujado a mejor ¦ Pushed it for the better ¦ A poussé vers le mieux ¦ Trieb es zum Besseren
+Ha empujado a peor ¦ Pushed it for the worse ¦ A poussé vers le pire ¦ Trieb es zum Schlechteren
+{0} Tu decisión da fruto: {1}. Mira su balance. ¦ {0} Your decision bears fruit: {1}. See its results. ¦ {0} Ta décision porte ses fruits : {1}. Regarde son bilan. ¦ {0} Deine Entscheidung trägt Früchte: {1}. Sieh dir die Bilanz an.
+😌 Cuatro años tranquilos en el mundo ¦ 😌 Four quiet years in the world ¦ 😌 Quatre années tranquilles dans le monde ¦ 😌 Vier ruhige Jahre in der Welt
+Sin choques mundiales ni imprevistos. ¦ No world shocks or surprises. ¦ Ni chocs mondiaux ni imprévus. ¦ Keine Weltkrisen oder Überraschungen.
+✅ Como se preveía ¦ ✅ As expected ¦ ✅ Comme prévu ¦ ✅ Wie erwartet
+🚀 Mejor de lo previsto ¦ 🚀 Better than expected ¦ 🚀 Mieux que prévu ¦ 🚀 Besser als erwartet
+❌ Peor de lo previsto ¦ ❌ Worse than expected ¦ ❌ Pire que prévu ¦ ❌ Schlechter als erwartet
+🔍 Oculto ¦ 🔍 Hidden ¦ 🔍 Caché ¦ 🔍 Versteckt
+BALANCE DE TU PROPUESTA · {0} AÑOS DESPUÉS ¦ RESULTS OF YOUR PROPOSAL · {0} YEARS LATER ¦ BILAN DE TA PROPOSITION · {0} ANS APRÈS ¦ BILANZ DEINES VORSCHLAGS · NACH {0} JAHREN
+{0} · votada en {1} ¦ {0} · voted in {1} ¦ {0} · votée en {1} ¦ {0} · gewählt {1}
+Efecto ¦ Effect ¦ Effet ¦ Wirkung
+Previsto ¦ Planned ¦ Prévu ¦ Geplant
+Real ¦ Actual ¦ Réel ¦ Echt
+¿Se cumplió? ¦ Was it met? ¦ Atteint ? ¦ Erfüllt?
+{0} € en total ¦ {0} € in total ¦ {0} € au total ¦ {0} € insgesamt
+(pensión inicial {0} €/mes) ¦ (starting pension {0} €/month) ¦ (retraite de départ {0} €/mois) ¦ (Anfangsrente {0} €/Monat)
+Verde ¦ Green ¦ Vert ¦ Grün
+: es bueno. ¦ : good. ¦ : c’est bon. ¦ : gut.
+Rojo ¦ Red ¦ Rouge ¦ Rot
+: es malo. El signo + o − solo dice si la cifra sube o baja: que suba el déficit es malo y que baje el paro es bueno. ¦ : bad. The + or − sign only says whether the figure rises or falls: a rising deficit is bad and falling unemployment is good. ¦ : c’est mauvais. Le signe + ou − dit seulement si le chiffre monte ou baisse : un déficit qui monte est mauvais, un chômage qui baisse est bon. ¦ : schlecht. Das Zeichen + oder − sagt nur, ob die Zahl steigt oder sinkt: Ein höheres Defizit ist schlecht, weniger Arbeitslose sind gut.
+{0} Balance para las cuentas públicas ¦ {0} Balance for the public accounts ¦ {0} Bilan pour les comptes publics ¦ {0} Bilanz für die Staatskasse
+{0} al año ¦ {0} a year ¦ {0} par an ¦ {0} im Jahr
+Diferencia en el déficit total frente a no haberla votado ¦ Difference in the total deficit compared with not having voted for it ¦ Différence de déficit total par rapport à ne pas l’avoir votée ¦ Unterschied im Gesamtdefizit, verglichen mit ohne deine Stimme
+{0} Tu jubilación ¦ {0} Your retirement ¦ {0} Ta retraite ¦ {0} Deine Rente
+Pensión inicial {0} €/mes · suma de ≈ {1} años cobrando{2} ¦ Starting pension {0} €/month · sum of ≈ {1} years collecting{2} ¦ Retraite de départ {0} €/mois · somme de ≈ {1} ans de retraite{2} ¦ Anfangsrente {0} €/Monat · Summe aus ≈ {1} Jahren Rente{2}
+Veredicto: ¦ Verdict: ¦ Verdict : ¦ Urteil:
+Lección: ¦ Lesson: ¦ Leçon : ¦ Lehre:
+no previsto ¦ not planned ¦ pas prévu ¦ nicht geplant
+➕ No se había previsto ¦ ➕ Not foreseen ¦ ➕ Pas prévu ¦ ➕ Nicht vorhergesehen
+€ en total ¦ € in total ¦ € au total ¦ € insgesamt
+: empieza más alta, pero pierde poder de compra cada año ¦ : it starts higher, but loses buying power every year ¦ : elle commence plus haut, mais perd du pouvoir d’achat chaque année ¦ : startet höher, verliert aber jedes Jahr Kaufkraft
+Cambio de ánimo por esta propuesta ¦ Change in mood because of this proposal ¦ Changement de moral dû à cette proposition ¦ Stimmungsänderung durch diesen Vorschlag
+📋 Ver en «Mis propuestas» ¦ 📋 See in “My proposals” ¦ 📋 Voir dans « Mes propositions » ¦ 📋 Unter „Meine Vorschläge“ ansehen
+🎉 {0} se jubila ¦ 🎉 {0} retires ¦ 🎉 {0} part à la retraite ¦ 🎉 {0} geht in Rente
+Es {0}. Tienes {1} años y tu primera pensión es de ¦ It is {0}. You are {1} and your first pension is ¦ On est en {0}. Tu as {1} ans et ta première retraite est de ¦ Es ist {0}. Du bist {1} Jahre alt, und deine erste Rente beträgt
+{0} € al mes ¦ {0} € a month ¦ {0} € par mois ¦ {0} € im Monat
+Sigues votando ¦ You keep voting ¦ Tu continues à voter ¦ Du stimmst weiter ab
+hasta el final de tu vida, ahora como pensionista. ¦ until the end of your life, now as a pensioner. ¦ jusqu’à la fin de ta vie, maintenant à la retraite. ¦ bis ans Lebensende, jetzt im Ruhestand.
+Tu pensión ya está fijada ¦ Your pension is now fixed ¦ Ta retraite est déjà fixée ¦ Deine Rente steht jetzt fest
+, pero tus votos deciden si sube con los precios. El contador empieza de cero y suma lo que cobras de verdad. ¦ , but your votes decide whether it rises with prices. The counter starts from zero and adds up what you actually collect. ¦ , mais tes votes décident si elle monte avec les prix. Le compteur part de zéro et ajoute ce que tu touches vraiment. ¦ , aber deine Stimmen entscheiden, ob sie mit den Preisen steigt. Der Zähler beginnt bei null und zählt, was du wirklich bekommst.
+Otros la pagan ¦ Others pay for it ¦ D’autres la paient ¦ Andere bezahlen sie
+: el país y la felicidad de los demás cuentan tres cuartos de tu nota. ¦ : the country and other people’s happiness count for three quarters of your score. ¦ : le pays et le bonheur des autres comptent pour trois quarts de ta note. ¦ : Das Land und das Glück der anderen zählen drei Viertel deiner Note.
+Nadie sabe cuándo ¦ Nobody knows when ¦ Personne ne sait quand ¦ Keiner weiß, wann
+acaba la partida. Se espera que vivas hasta los {0}. ¦ the game ends. You are expected to live to {0}. ¦ finit la partie. On s’attend à ce que tu vives jusqu’à {0} ans. ¦ das Spiel endet. Erwartet wird ein Alter von {0}.
+▶️ Seguir viviendo ¦ ▶️ Go on living ¦ ▶️ Continuer à vivre ¦ ▶️ Weiterleben
+Has trabajado {0} años y has ganado ¦ You have worked {0} years and earned ¦ Tu as travaillé {0} ans et gagné ¦ Nach {0} Arbeitsjahren hast du verdient:
+{0} netos ¦ {0} net ¦ {0} net ¦ {0} netto
+Adiós, {0} ¦ Goodbye, {0} ¦ Adieu, {0} ¦ Leb wohl, {0}
+{0}-{1} · Has vivido {2} años.{3} ¦ {0}-{1} · You lived {2} years.{3} ¦ {0}-{1} · Tu as vécu {2} ans.{3} ¦ {0}–{1} · Du wurdest {2} Jahre alt.{3}
+Decisiones ¦ Decisions ¦ Décisions ¦ Entscheidungen
+Cobrados en pensiones ¦ Collected in pensions ¦ Touché en retraite ¦ Rente bekommen
+El país que votaste sigue adelante sin ti. ¦ The country you voted for goes on without you. ¦ Le pays que tu as voté continue sans toi. ¦ Das Land, das du gewählt hast, geht ohne dich weiter.
+{0} Ver mi resultado ¦ {0} See my result ¦ {0} Voir mon résultat ¦ {0} Mein Ergebnis ansehen
+Nora y los tuyos estaban contigo. ¦ Nora and your family were with you. ¦ Nora et les tiens étaient avec toi. ¦ Nora und deine Familie waren bei dir.
+Años jubilada ¦ Years retired ¦ Années de retraite ¦ Jahre in Rente
+Querida {0} de {1}: ¦ Dear {0} of {1}: ¦ Chère personne que j’étais, {0} ({1}) : ¦ Hallo {0} im Jahr {1}:
+gracias. Cobré una buena pensión y dejo un país donde se puede vivir. Las decisiones difíciles merecieron la pena. ¦ thank you. I had a good pension and I leave a country where people can live. The hard decisions were worth it. ¦ merci. J’ai eu une bonne retraite et je laisse un pays où l’on peut vivre. Les décisions difficiles en valaient la peine. ¦ Danke. Ich hatte eine gute Rente und hinterlasse ein Land, in dem man leben kann. Die schweren Entscheidungen haben sich gelohnt.
+no está mal. Dejo las cosas algo mejor de lo que habrían estado. Seguimos aprendiendo. ¦ not bad. I leave things a bit better than they would have been. We keep learning. ¦ pas mal. Je laisse les choses un peu mieux qu’elles ne l’auraient été. On apprend toujours. ¦ Nicht schlecht. Ich hinterlasse alles etwas besser, als es sonst wäre. Wir lernen weiter.
+el país, su gente y mi pensión acabaron peor que si no hubiera hecho nada. Algunas decisiones parecían buenas a corto plazo y se pagaron después. ¦ the country, its people and my pension ended up worse than if I had done nothing. Some decisions looked good in the short run and were paid for later. ¦ le pays, ses gens et ma retraite ont fini plus mal que si je n’avais rien fait. Certaines décisions semblaient bonnes à court terme et se sont payées ensuite. ¦ Dem Land, seinen Menschen und meiner Rente geht es schlechter, als hätte ich nichts getan. Manche Entscheidung schien kurzfristig gut und rächte sich später.
+mi pensión fue buena, pero la pagaron otros. Dejo un país más pobre y más triste. ¦ my pension was good, but others paid for it. I leave a poorer and sadder country. ¦ ma retraite a été bonne, mais d’autres l’ont payée. Je laisse un pays plus pauvre et plus triste. ¦ Meine Rente war gut, aber andere haben sie bezahlt. Ich hinterlasse ein ärmeres und traurigeres Land.
+vivimos contentos y cobré bien, pero la factura se la dejo a los que vienen detrás. ¦ we lived happily and I was paid well, but I leave the bill to those who come next. ¦ on a vécu contents et j’ai bien touché, mais je laisse la facture aux suivants. ¦ Wir lebten zufrieden, und ich bekam gutes Geld, aber die Rechnung hinterlasse ich den Nächsten.
+dejo unas cuentas en orden, pero a costa de mi pensión y del ánimo de la gente. No sé si volvería a hacerlo igual. ¦ I leave the accounts in order, but at the expense of my pension and people’s mood. I don’t know if I would do it the same way again. ¦ je laisse des comptes en ordre, mais aux dépens de ma retraite et du moral des gens. Je ne sais pas si je referais pareil. ¦ Die Kasse stimmt, aber auf Kosten meiner Rente und der Stimmung. Ich weiß nicht, ob ich es wieder so machen würde.
+mi pensión fue más pequeña de lo que me tocaba. A cambio, dejo un país mejor a los que vienen detrás. ¦ my pension was smaller than it should have been. In exchange, I leave a better country to those who come next. ¦ ma retraite a été plus petite que prévu. En échange, je laisse un pays meilleur aux suivants. ¦ Meine Rente war kleiner, als sie sein sollte. Dafür hinterlasse ich den Nächsten ein besseres Land.
+los números salieron bien, pero la gente vivió peor. Un país no es solo una hoja de cálculo. ¦ the numbers worked out, but people lived worse. A country is not just a spreadsheet. ¦ les chiffres étaient bons, mais les gens ont moins bien vécu. Un pays n’est pas qu’un tableau de chiffres. ¦ Die Zahlen stimmten, aber die Menschen lebten schlechter. Ein Land ist nicht nur eine Tabelle.
+quise tener a todos contentos, pero ni las cuentas ni mi pensión aguantaron. ¦ I wanted to keep everyone happy, but neither the accounts nor my pension held up. ¦ j’ai voulu contenter tout le monde, mais ni les comptes ni ma retraite n’ont tenu. ¦ Ich wollte es allen recht machen, aber weder die Kasse noch meine Rente hielten stand.
+Tu primer trabajo, ¦ Your first job, ¦ Ton premier travail, ¦ Dein erster Job,
+Empiezas a votar con ¦ You start voting at ¦ Tu commences à voter à ¦ Du stimmst zum ersten Mal ab, Alter:
+Te jubilas ¦ You retire ¦ Tu pars à la retraite ¦ Du gehst in Rente
+con ¦ on ¦ avec ¦ mit
+€ al mes ¦ € a month ¦ € par mois ¦ € im Monat
+Te despides con ¦ You say goodbye at ¦ Tu fais tes adieux à ¦ Du nimmst Abschied, Alter:
+Gran reforma: ¦ Big reform: ¦ Grande réforme : ¦ Große Reform:
+, en plena crisis ¦ , in the middle of a crisis ¦ , en pleine crise ¦ , mitten in der Krise
+El país quiebra y no paga las pensiones enteras ¦ The country goes bankrupt and does not pay pensions in full ¦ Le pays fait faillite et ne paie plus les retraites entières ¦ Das Land ist pleite und zahlt die Renten nicht voll
+Recortas las pensiones ¦ You cut pensions ¦ Tu baisses les retraites ¦ Du kürzt die Renten
+Subes cotizaciones e impuestos ¦ You raise contributions and taxes ¦ Tu augmentes cotisations et impôts ¦ Du erhöhst Beiträge und Steuern
+Decides aguantar ¦ You decide to hold on ¦ Tu décides de tenir ¦ Du hältst durch
+Deuda a cero: nace el fondo de ahorro ¦ Debt at zero: the savings fund is born ¦ Dette à zéro : le fonds d’épargne naît ¦ Schulden auf null: Der Sparfonds entsteht
+Empiezan los recortes forzosos ¦ Forced cuts begin ¦ Les coupes forcées commencent ¦ Die Zwangskürzungen beginnen
+pts) ¦ pts) ¦ pts) ¦ Pkt.)
+{0} TU POSICIÓN POLÍTICA ¦ {0} YOUR POLITICAL POSITION ¦ {0} TA POSITION POLITIQUE ¦ {0} DEINE POLITISCHE POSITION
+Sin posición clara ¦ No clear position ¦ Pas de position claire ¦ Keine klare Position
+Hacen falta al menos 3 votos a propuestas para saberlo. ¦ At least 3 votes for proposals are needed to know. ¦ Il faut au moins 3 votes pour des propositions pour le savoir. ¦ Dafür braucht es mindestens 3 Stimmen für Vorschläge.
+Entre las opciones que había, coincides en un {0} % ¦ Among the options available, you match {0}% ¦ Parmi les options possibles, tu coïncides à {0} % ¦ Bei den möglichen Optionen stimmst du zu {0} % überein
+Has votado: {0}. No es un consejo de voto. ¦ You voted for: {0}. This is not voting advice. ¦ Tu as voté : {0}. Ce n’est pas un conseil de vote. ¦ Du hast gewählt: {0}. Das ist keine Wahlempfehlung.
+Media de las propuestas que has votado ¦ Average of the proposals you voted for ¦ Moyenne des propositions que tu as votées ¦ Schnitt deiner gewählten Vorschläge
+«No tocar» ¦ “Leave it” ¦ « Ne rien toucher » ¦ „Nicht anrühren“
+transversales ¦ cross-party ¦ transversales ¦ übergreifend
+transversal ¦ cross-party ¦ transversale ¦ übergreifend
+Tu partida: ¦ Your game: ¦ Ta partie : ¦ Dein Spiel:
+· sin hacer nada: ¦ · doing nothing: ¦ · sans rien faire : ¦ · ohne Eingriff:
+puntos de 100 ¦ points out of 100 ¦ points sur 100 ¦ Punkte von 100
+RESULTADO DE LA PARTIDA ¦ GAME RESULT ¦ RÉSULTAT DE LA PARTIE ¦ ERGEBNIS DES SPIELS
+RESULTADO DE LA PARTIDA CORTA ¦ SHORT GAME RESULT ¦ RÉSULTAT DE LA PARTIE COURTE ¦ ERGEBNIS DES KURZEN SPIELS
+La vida de {0} {1} ¦ The life of {0} {1} ¦ La vie de {0} {1} ¦ Das Leben von {0} {1}
+{0}-{1} · {2} años, {3} de ellos {4} ¦ {0}-{1} · {2} years, {3} of them {4} ¦ {0}-{1} · {2} ans, dont {3} : {4} ¦ {0}–{1} · {2} Jahre, davon {3} {4}
+{0} La última carta de tu yo mayor ¦ {0} The last letter from your older self ¦ {0} La dernière lettre de ton toi âgé ¦ {0} Der letzte Brief deines älteren Ichs
+{0} Tu historia ¦ {0} Your story ¦ {0} Ton histoire ¦ {0} Deine Geschichte
+🌍 Ver el país ¦ 🌍 See the country ¦ 🌍 Voir le pays ¦ 🌍 Land ansehen
+🔁 Jugar otra vez ¦ 🔁 Play again ¦ 🔁 Rejouer ¦ 🔁 Noch einmal spielen
+Medalla de ¦ Medal: ¦ Médaille : ¦ Medaille:
+Sin medalla ¦ No medal ¦ Pas de médaille ¦ Keine Medaille
+⚠️ Sin plata ni oro: ¦ ⚠️ No silver or gold: ¦ ⚠️ Ni argent ni or : ¦ ⚠️ Kein Silber oder Gold:
+por debajo de 50 ¦ below 50 ¦ sous 50 ¦ unter 50
+50 = no hacer nada ¦ 50 = doing nothing ¦ 50 = ne rien faire ¦ 50 = ohne Eingriff
+· 🏆 récord: ¦ · 🏆 record: ¦ · 🏆 record : ¦ · 🏆 Rekord:
+Bienestar de tu vida ¦ Wellbeing in your life ¦ Bien-être de ta vie ¦ Wohlbefinden im Leben
+Casa, hijos, caprichos y tranquilidad, de media en toda tu vida. No cuenta para la nota ¦ Home, children, treats and peace of mind, averaged over your whole life. It does not count for the score ¦ Logement, enfants, plaisirs et tranquillité, en moyenne sur toute ta vie. Ne compte pas pour la note ¦ Wohnen, Kinder, Extras und Ruhe, im Schnitt deines Lebens. Zählt nicht für die Note
+Dejas a tus hijos ¦ You leave your children ¦ Tu laisses à tes enfants ¦ Du hinterlässt deinen Kindern
+Dejas en herencia ¦ You leave behind ¦ Tu laisses en héritage ¦ Du vererbst
+· casa ¦ · home ¦ · logement ¦ · Zuhause
+· pisos ¦ · flats ¦ · apparts ¦ · Wohnungen
+. Ya descontado el impuesto de sucesiones: ¦ . Inheritance tax already taken off: ¦ . Droits de succession déjà déduits : ¦ . Erbschaftsteuer schon abgezogen:
+Impuesto de sucesiones ¦ Inheritance tax ¦ Droits de succession ¦ Erbschaftsteuer
+Lo que pagan tus herederos con las leyes que votaste ¦ What your heirs pay under the laws you voted for ¦ Ce que paient tes héritiers avec les lois que tu as votées ¦ Was deine Erben nach deinen Gesetzen zahlen
+Sueldos netos ¦ Net salaries ¦ Salaires nets ¦ Nettolöhne
+Todo lo que ganaste trabajando, ya descontados impuestos y cotizaciones. Sin tus votos: ¦ Everything you earned working, after tax and contributions. Without your votes: ¦ Tout ce que tu as gagné en travaillant, après impôts et cotisations. Sans tes votes : ¦ Alles, was du mit Arbeit verdient hast, nach Steuern und Beiträgen. Ohne deine Stimmen:
+Cobrado en total ¦ Total collected ¦ Touché au total ¦ Insgesamt bekommen
+Suma de todas tus pensiones, en euros de hoy. Sin hacer nada: ¦ Sum of all your pensions, in today’s euros. Doing nothing: ¦ Somme de toutes tes retraites, en euros d’aujourd’hui. Sans rien faire : ¦ Summe all deiner Renten in heutigen Euro. Ohne Eingriff:
+Pensión sin tus votos ¦ Pension without your votes ¦ Retraite sans tes votes ¦ Rente ohne deine Stimmen
+Frente a no hacer nada ¦ Compared with doing nothing ¦ Par rapport à ne rien faire ¦ Verglichen mit Nichtstun
+La diferencia que hicieron tus votos ¦ The difference your votes made ¦ La différence faite par tes votes ¦ Der Unterschied durch deine Stimmen
+Al mes al jubilarte ¦ Per month when you retired ¦ Par mois à ton départ ¦ Im Monat beim Renteneintritt
+% de tu último sueldo ¦ % of your last salary ¦ % de ton dernier salaire ¦ % deines letzten Lohns
+€ de ahorro privado ¦ € from private savings ¦ € d’épargne privée ¦ € aus privatem Erspartem
+Poder de compra al final ¦ Buying power at the end ¦ Pouvoir d’achat à la fin ¦ Kaufkraft am Ende
+Lo que podías comprar al final frente al primer año ¦ What you could buy at the end compared with the first year ¦ Ce que tu pouvais acheter à la fin par rapport à la première année ¦ Was du am Ende kaufen konntest, verglichen mit dem ersten Jahr
+Ánimo medio en toda la partida, de 0 a 100 ¦ Average mood over the whole game, from 0 to 100 ¦ Moral moyen sur toute la partie, de 0 à 100 ¦ Durchschnittsstimmung im ganzen Spiel, 0 bis 100
+Las 3 decisiones que más te ayudaron ¦ The 3 decisions that helped you most ¦ Les 3 décisions qui t’ont le plus aidé ¦ Die 3 Entscheidungen, die dir am meisten halfen
+Las 3 decisiones que más te perjudicaron ¦ The 3 decisions that hurt you most ¦ Les 3 décisions qui t’ont le plus nui ¦ Die 3 Entscheidungen, die dir am meisten schadeten
+Efecto en la nota final y en lo que cobraste ¦ Effect on the final score and on what you collected ¦ Effet sur la note finale et sur ce que tu as touché ¦ Wirkung auf die Endnote und auf deine Rente
+puntos · ¦ points · ¦ points · ¦ Punkte ·
+Ninguna decisión cambió mucho tu nota. ¦ No decision changed your score much. ¦ Aucune décision n’a beaucoup changé ta note. ¦ Keine Entscheidung änderte deine Note stark.
+✅ Conseguido ¦ ✅ Achieved ¦ ✅ Obtenu ¦ ✅ Geschafft
+🔒 Pendiente ¦ 🔒 Pending ¦ 🔒 À obtenir ¦ 🔒 Offen
+{0} Fuentes y modelo ¦ {0} Sources and model ¦ {0} Sources et modèle ¦ {0} Quellen und Modell
+Los datos de partida son reales. Las previsiones oficiales no coinciden entre sí: el juego usa un escenario intermedio. ¦ The starting data are real. Official forecasts do not agree: the game uses a middle scenario. ¦ Les données de départ sont réelles. Les prévisions officielles diffèrent entre elles : le jeu prend un scénario intermédiaire. ¦ Die Startdaten sind echt. Offizielle Prognosen weichen voneinander ab: Das Spiel nutzt ein mittleres Szenario.
+Las cifras son aproximadas ¦ The figures are approximate ¦ Les chiffres sont approximatifs ¦ Die Zahlen sind ungefähr
+: es un modelo educativo, no una previsión. ¦ : it is an educational model, not a forecast. ¦ : c’est un modèle éducatif, pas une prévision. ¦ : Es ist ein Lernmodell, keine Prognose.
+{0} Las propuestas en la vida real ¦ {0} The proposals in real life ¦ {0} Les propositions dans la vraie vie ¦ {0} Die Vorschläge im echten Leben
+Qué se esperaba de cada medida donde ya se probó y qué pasó de verdad. Pone «se buscaba» si no hemos encontrado una previsión con cifras. Un país no es otro: sirve de pista, no de prueba. Debajo, ¦ What was expected of each measure where it was tried and what really happened. It says “aim” if we found no forecast with figures. One country is not another: it is a hint, not proof. Below, ¦ Ce qu’on attendait de chaque mesure là où elle a été essayée et ce qui s’est vraiment passé. On lit « on cherchait » si nous n’avons pas trouvé de prévision chiffrée. Un pays n’est pas un autre : c’est un indice, pas une preuve. Dessous, ¦ Was man von jeder Maßnahme erwartete, wo sie erprobt wurde, und was wirklich geschah. „Ziel“ steht da, wenn wir keine Prognose mit Zahlen fanden. Kein Land ist wie das andere: ein Hinweis, kein Beweis. Darunter:
+lo que no se contó ¦ what went unsaid ¦ ce qu’on n’a pas dit ¦ was nicht gesagt wurde
+La pirámide inicial es una aproximación que respeta los totales oficiales de población. {0} Las propuestas citan su origen real; el perfil político compara tus votos con posiciones políticas, no con partidos reales. ¦ The starting pyramid is an approximation that respects the official population totals. {0} The proposals cite their real origin; the political profile compares your votes with political positions, not with real parties. ¦ La pyramide de départ est une approximation qui respecte les totaux officiels de population. {0} Les propositions citent leur vraie origine ; le profil politique compare tes votes à des positions politiques, pas à de vrais partis. ¦ Die Startpyramide ist eine Näherung mit den offiziellen Bevölkerungszahlen. {0} Die Vorschläge nennen ihre echte Herkunft; das politische Profil vergleicht deine Stimmen mit Richtungen, nicht mit echten Parteien.
+Todos los países empiezan con las mismas propuestas y con un sistema de reparto. Tus impuestos, tu alquiler y tus ayudas siguen las reglas de España, ajustadas al sueldo de cada país, y algunas cifras del presupuesto y de vivienda son aproximadas. Todo se cuenta en euros para poder comparar. ¦ Every country starts with the same proposals and a pay-as-you-go system. Your taxes, rent and support follow Spain’s rules, scaled to each country’s wages, and some budget and housing figures are approximate. Everything is counted in euros so it can be compared. ¦ Tous les pays commencent avec les mêmes propositions et un système par répartition. Tes impôts, ton loyer et tes aides suivent les règles d’Espagne, ajustées au salaire de chaque pays, et certains chiffres du budget et du logement sont approximatifs. Tout est compté en euros pour pouvoir comparer. ¦ Alle Länder starten mit denselben Vorschlägen und einem Umlagesystem. Deine Steuern, Miete und Hilfen folgen den Regeln Spaniens, angepasst an die Löhne des Landes, und manche Zahlen zu Haushalt und Wohnen sind ungefähr. Alles wird in Euro gezählt, um zu vergleichen.
+⏱️ Dilemas sin cuenta atrás (accesibilidad) ¦ ⏱️ Dilemmas with no countdown (accessibility) ¦ ⏱️ Dilemmes sans compte à rebours (accessibilité) ¦ ⏱️ Dilemmas ohne Countdown (Barrierefreiheit)
+🔊 Sonidos ¦ 🔊 Sounds ¦ 🔊 Sons ¦ 🔊 Töne
+Idioma: ¦ Language: ¦ Langue : ¦ Sprache:
+Tema: ¦ Theme: ¦ Thème : ¦ Design:
+🔁 Empezar partida nueva ¦ 🔁 Start a new game ¦ 🔁 Commencer une nouvelle partie ¦ 🔁 Neues Spiel beginnen
+🌗 Automático ¦ 🌗 Automatic ¦ 🌗 Automatique ¦ 🌗 Automatisch
+☀️ Claro ¦ ☀️ Light ¦ ☀️ Clair ¦ ☀️ Hell
+🌙 Oscuro ¦ 🌙 Dark ¦ 🌙 Sombre ¦ 🌙 Dunkel
+Amarillo: tu partida · gris discontinuo: el país sin hacer nada ¦ Yellow: your game · dashed grey: the country doing nothing ¦ Jaune : ta partie · gris pointillé : le pays sans rien faire ¦ Gelb: dein Spiel · grau gestrichelt: das Land ohne Eingriff
+{0} ¿De dónde viene? {1} → {2}: {3} ¦ {0} Where does it come from? {1} → {2}: {3} ¦ {0} D’où ça vient ? {1} → {2} : {3} ¦ {0} Woher kommt es? {1} → {2}: {3}
+Juega una ronda para ver qué lo mueve. ¦ Play a round to see what moves it. ¦ Joue un tour pour voir ce qui le fait bouger. ¦ Spiel eine Runde, um zu sehen, was es bewegt.
+Idioma ¦ Language ¦ Langue ¦ Sprache
+Hasta tu jubilación ¦ Until You Retire ¦ Jusqu’à ta retraite ¦ Bis zu deiner Rente
+¿En qué país quieres jugar? ¦ Which country do you want to play? ¦ Dans quel pays veux-tu jouer ? ¦ Welches Land willst du spielen?
+{0} Jubilación: {1} años ¦ {0} Retirement: {1} ¦ {0} Retraite : {1} ans ¦ {0} Rente: mit {1}
+{0} Paro: {1} % ¦ {0} Unemployment: {1}% ¦ {0} Chômage : {1} % ¦ {0} Arbeitslos: {1} %
+{0} Deuda: {1} % del PIB ¦ {0} Debt: {1}% of GDP ¦ {0} Dette : {1} % du PIB ¦ {0} Schulden: {1} % des BIP
+¿Quién eres? ¦ Who are you? ¦ Qui es-tu ? ¦ Wer bist du?
+Los partidos te preguntan y tú decides. Cada voto cambia el país donde vas a vivir… y la pensión que cobrarás. ¦ The parties ask you and you decide. Every vote changes the country you will live in… and the pension you will collect. ¦ Les partis te consultent et tu décides. Chaque vote change le pays où tu vivras… et la retraite que tu toucheras. ¦ Die Parteien fragen dich, und du entscheidest. Jede Stimme ändert das Land, in dem du lebst … und die Rente, die du bekommst.
+¿Cómo te llamas? ¦ What is your name? ¦ Comment t’appelles-tu ? ¦ Wie heißt du?
+Elige tu personaje ¦ Choose your character ¦ Choisis ton personnage ¦ Wähle deine Figur
+Personaje {0} ¦ Character {0} ¦ Personnage {0} ¦ Figur {0}
+¿Cuándo naciste? ¦ When were you born? ¦ Quand es-tu né·e ? ¦ Wann bist du geboren?
+Tu generación brillará en la pirámide. Jugarás toda tu vida: trabajarás, te jubilarás y seguirás votando hasta el final. ¦ Your generation will shine in the pyramid. You will play your whole life: you will work, retire and keep voting until the end. ¦ Ta génération brillera dans la pyramide. Tu joueras toute ta vie : tu travailleras, partiras à la retraite et voteras jusqu’à la fin. ¦ Deine Generation leuchtet in der Pyramide. Du spielst dein ganzes Leben: arbeiten, in Rente gehen und bis zum Schluss abstimmen.
+¿Cuánto quieres jugar? ¦ How long do you want to play? ¦ Combien veux-tu jouer ? ¦ Wie lange willst du spielen?
+Partida corta ¦ Short game ¦ Partie courte ¦ Kurzes Spiel
+Un voto en cada ronda. Unas 35 decisiones ¦ One vote per round. About 35 decisions ¦ Un vote par tour. Environ 35 décisions ¦ Eine Abstimmung pro Runde. Rund 35 Entscheidungen
+Partida completa ¦ Full game ¦ Partie complète ¦ Ganzes Spiel
+Tres votos en cada ronda. Más de 70 decisiones ¦ Three votes per round. More than 70 decisions ¦ Trois votes par tour. Plus de 70 décisions ¦ Drei Abstimmungen pro Runde. Über 70 Entscheidungen
+Cómo se juega ¦ How to play ¦ Comment jouer ¦ So wird gespielt
+Un dilema ¦ One dilemma ¦ Un dilemme ¦ Ein Dilemma
+cada ronda, con 60 segundos para decidir. ¦ each round, with 60 seconds to decide. ¦ à chaque tour, avec 60 secondes pour décider. ¦ pro Runde, mit 60 Sekunden zum Entscheiden.
+: elige entre las propuestas de cada familia política o «no tocar». ¦ : choose between proposals from each political family or “leave it”. ¦ : choisis entre les propositions de chaque famille politique ou « ne rien toucher ». ¦ : Wähle zwischen Vorschlägen jeder politischen Richtung oder „nicht anrühren“.
+Cuatro años después ¦ Four years later ¦ Quatre ans plus tard ¦ Vier Jahre später
+, el periódico te cuenta qué ha pasado y por qué. ¦ , the newspaper tells you what happened and why. ¦ , le journal te raconte ce qui s’est passé et pourquoi. ¦ : Die Zeitung erzählt dir, was geschah und warum.
+: la mitad es el país que dejas; el resto, tu bolsillo (pensión y sueldo) y la felicidad de los grupos. ¦ : half is the country you leave; the rest, your pocket (pension and salary) and the groups’ happiness. ¦ : la moitié, c’est le pays que tu laisses ; le reste, ta poche (retraite et salaire) et le bonheur des groupes. ¦ : Die Hälfte ist das Land, das du hinterlässt, der Rest dein Geldbeutel (Rente und Lohn) und das Glück der Gruppen.
+Cuida los ánimos ¦ Look after people’s mood ¦ Prends soin du moral ¦ Achte auf die Stimmung
+: si un grupo llega a cero, no podrás votar nada que le perjudique. ¦ : if a group hits zero, you will not be able to vote for anything that harms it. ¦ : si un groupe tombe à zéro, tu ne pourras rien voter qui lui nuise. ¦ : Fällt eine Gruppe auf null, kannst du nichts wählen, was ihr schadet.
+{0}cualquier emoji o número para ver qué significa. ¦ {0}any emoji or number to see what it means. ¦ {0}un emoji ou un chiffre pour voir ce qu’il signifie. ¦ {0}ein Emoji oder eine Zahl, um zu sehen, was es bedeutet.
+Una consulta ¦ One vote ¦ Une consultation ¦ Eine Abstimmung
+Tres consultas ¦ Three votes ¦ Trois consultations ¦ Drei Abstimmungen
+Toca ¦ Tap ¦ Touche ¦ Tippe auf
+Pasa el ratón ¦ Move the mouse ¦ Passe la souris ¦ Fahr mit der Maus
+por ¦ over ¦ sur ¦ über
+▶️ Continuar partida ¦ ▶️ Continue game ¦ ▶️ Continuer la partie ¦ ▶️ Spiel fortsetzen
+◂ Atrás ¦ ◂ Back ¦ ◂ Retour ¦ ◂ Zurück
+Siguiente ▸ ¦ Next ▸ ¦ Suivant ▸ ¦ Weiter ▸
+🚀 Empezar en 2027 ¦ 🚀 Start in 2027 ¦ 🚀 Commencer en 2027 ¦ 🚀 Start im Jahr 2027
+Juega una ronda para ver pasar los años ¦ Play a round to see the years go by ¦ Joue un tour pour voir passer les années ¦ Spiel eine Runde, um die Jahre vergehen zu sehen
+Puedes jugar aquí. Para no perder la partida, mejor abre el juego en tu navegador. ¦ You can play here. To avoid losing your game, it is better to open it in your browser. ¦ Tu peux jouer ici. Pour ne pas perdre ta partie, ouvre plutôt le jeu dans ton navigateur. ¦ Du kannst hier spielen. Damit dein Spiel nicht verloren geht, öffne es besser im Browser.
+📋 Copiar enlace ¦ 📋 Copy link ¦ 📋 Copier le lien ¦ 📋 Link kopieren
+Jugar aquí ¦ Play here ¦ Jouer ici ¦ Hier spielen
+✅ Copiado ¦ ✅ Copied ¦ ✅ Copié ¦ ✅ Kopiert
+Inversión ¦ Investment ¦ Investissement ¦ Investition
+Sueldos altos ¦ High wages ¦ Hauts salaires ¦ Hohe Löhne
+Seg. Social ¦ Soc. Security ¦ Séc. sociale ¦ Sozialkasse
+Mínimas ¦ Minimum ¦ Minimales ¦ Mindestrente
+Déficit ¦ Deficit ¦ Déficit ¦ Defizit
+Poder de compra ¦ Buying power ¦ Pouvoir d’achat ¦ Kaufkraft
+Brecha de género ¦ Gender gap ¦ Écart H/F ¦ Genderlücke
+Pensión nueva ¦ New pension ¦ Nouvelle retraite ¦ Neue Rente
+Nómina ¦ Payslip ¦ Paie ¦ Lohnzettel
+Déficit hoy ¦ Deficit today ¦ Déficit actuel ¦ Defizit heute
+Rentabilidad ¦ Returns ¦ Rendement ¦ Rendite
+Riesgo ¦ Risk ¦ Risque ¦ Risiko
+Producción ¦ Output ¦ Production ¦ Produktion
+Gestión ¦ Management ¦ Gestion ¦ Verwaltung
+Paro joven ¦ Youth jobless ¦ Chômage jeunes ¦ Jugendarbeitsl.
+Productividad ¦ Productivity ¦ Productivité ¦ Produktivität
+Gasto hoy ¦ Spending today ¦ Dépense actuelle ¦ Ausgaben heute
+Formación ¦ Training ¦ Formation ¦ Bildung
+Empleo mayor ¦ Older jobs ¦ Emploi seniors ¦ Jobs Ältere
+Conciliación ¦ Work-life ¦ Conciliation ¦ Vereinbarkeit
+Recurso ¦ Legal appeal ¦ Recours ¦ Klage
+Alquiler social ¦ Social rent ¦ Loyer social ¦ Sozialmiete
+Compra joven ¦ Youth buying ¦ Achat jeunes ¦ Kauf Junge
+Precios ¦ Prices ¦ Prix ¦ Preise
+Oferta ¦ Supply ¦ Offre ¦ Angebot
+Suelo libre ¦ Free land ¦ Terrain libre ¦ Freies Bauland
+Para españoles ¦ For nationals ¦ Pour nationaux ¦ Nur Inländer
+Alquiler ¦ Rent ¦ Loyer ¦ Miete
+Pisos baratos ¦ Cheap flats ¦ Apparts bon marché ¦ Billige Whg.
+Contratos ¦ Contracts ¦ Contrats ¦ Verträge
+Obra nueva ¦ New homes ¦ Logements neufs ¦ Neubau
+Cotizantes ¦ Contributors ¦ Cotisants ¦ Beitragszahler
+Llegadas ¦ Arrivals ¦ Arrivées ¦ Zuzug
+Fuga ¦ Leavers ¦ Départs ¦ Abwanderung
+Títulos ¦ Degrees ¦ Diplômes ¦ Abschlüsse
+Pobreza ¦ Poverty ¦ Pauvreté ¦ Armut
+Ejecución ¦ Delivery ¦ Exécution ¦ Umsetzung
+Gasto futuro ¦ Future spending ¦ Dépense future ¦ Spätere Ausgaben
+Servicios ¦ Services ¦ Services ¦ Dienste
+Reforma constitucional ¦ Constitutional reform ¦ Réforme de la Constitution ¦ Verfassungsreform
+Tu pensión ¦ Your pension ¦ Ta retraite ¦ Deine Rente
+Cuenta propia ¦ Own account ¦ Compte propre ¦ Eigenes Konto
+Déficit transición ¦ Transition deficit ¦ Déficit transition ¦ Übergangsdefizit
+Residuos ¦ Waste ¦ Déchets ¦ Abfall
+Precios hoy ¦ Prices today ¦ Prix actuels ¦ Preise heute
+Daños clima ¦ Climate damage ¦ Dégâts climat ¦ Klimaschäden
+Crecimiento ¦ Growth ¦ Croissance ¦ Wachstum
+Coste hoy ¦ Cost today ¦ Coût actuel ¦ Kosten heute
+Cuota estable ¦ Stable payment ¦ Mensualité stable ¦ Feste Rate
+Margen ¦ Leeway ¦ Marge ¦ Spielraum
+Prima de riesgo ¦ Risk premium ¦ Prime de risque ¦ Risikoaufschlag
+Lista de espera ¦ Waiting list ¦ Liste d’attente ¦ Warteliste
+Cobertura ¦ Coverage ¦ Couverture ¦ Abdeckung
+Cuidadoras ¦ Carers ¦ Aidantes ¦ Pflegende
+Papeleo ¦ Paperwork ¦ Paperasse ¦ Papierkram
+Ingreso hoy ¦ Income today ¦ Recette actuelle ¦ Einnahme heute
+Fraude futuro ¦ Future fraud ¦ Fraude future ¦ Späterer Betrug
+Salarios % PIB ¦ Wages % GDP ¦ Salaires % PIB ¦ Löhne % BIP
+Daños ¦ Damage ¦ Dégâts ¦ Schäden
+Vida ¦ Life ¦ Vie ¦ Leben
+Zonas rurales ¦ Rural areas ¦ Zones rurales ¦ Land
+Rentas altas ¦ High incomes ¦ Hauts revenus ¦ Hohe Einkommen
+Plazas ¦ Places ¦ Places ¦ Plätze
+Sin empleos nuevos ¦ No new jobs ¦ Pas de nouveaux emplois ¦ Keine neuen Jobs
+Empleo ¦ Jobs ¦ Emploi ¦ Jobs
+Prima ¦ Premium ¦ Prime ¦ Aufschlag
+Sanción ¦ Penalty ¦ Sanction ¦ Strafe
+Médicos ¦ Doctors ¦ Médecins ¦ Ärzte
+Ayuda ¦ Support ¦ Aide ¦ Hilfe
+Ánimo joven ¦ Youth mood ¦ Moral jeunes ¦ Stimmung Junge
+Vidas ¦ Lives ¦ Vies ¦ Leben
+Economía ¦ Economy ¦ Économie ¦ Wirtschaft
+Precio comida ¦ Food price ¦ Prix nourriture ¦ Essenspreis
+Agua ¦ Water ¦ Eau ¦ Wasser
+Turismo ¦ Tourism ¦ Tourisme ¦ Tourismus
+Enfermeras ¦ Nurses ¦ Infirmières ¦ Pflegekräfte
+Sueldos ¦ Pay ¦ Salaires ¦ Löhne
+Poco ¦ Little ¦ Peu ¦ Wenig
+Acogida ¦ Reception ¦ Accueil ¦ Aufnahme
+Autónomos ¦ Self-employed ¦ Indépendants ¦ Selbstständige
+Escuelas rurales ¦ Rural schools ¦ Écoles rurales ¦ Dorfschulen
+Taller ¦ Workshop ¦ Atelier ¦ Werkstatt
+Pyme ¦ Small firm ¦ PME ¦ Kleinfirma
+Empresa mediana ¦ Medium company ¦ Entreprise moyenne ¦ Mittlere Firma
+Gran empresa ¦ Large company ¦ Grande entreprise ¦ Großfirma
+Magnate ¦ Tycoon ¦ Magnat ¦ Magnat
+Gigante mundial ¦ World giant ¦ Géant mondial ¦ Weltkonzern
