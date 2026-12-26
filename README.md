@@ -6,7 +6,7 @@ Un juego sobre España, tus votos y tu pensión. Empiezas en 2027, decides cada 
 
 ## ▶️ [Jugar ahora](https://3valtyos.github.io/hasta-tu-jubilacion/)
 
-📺 [YouTube](https://www.youtube.com/@3valtyos) · 🎵 [TikTok](https://www.tiktok.com/@3valtyos) · 💬 [Cuéntame tu idea o un fallo](https://github.com/3valtyos/hasta-tu-jubilacion/issues)
+🎬 [Ver el vídeo](https://youtu.be/4sfiEMsbR_M) · 📺 [YouTube](https://www.youtube.com/@3valtyos) · 🎵 [TikTok](https://www.tiktok.com/@3valtyos) · 💬 [Cuéntame tu idea o un fallo](https://github.com/3valtyos/hasta-tu-jubilacion/issues)
 
 Es gratis y se juega en el navegador del ordenador, sin instalar nada. También puedes descargar esta carpeta y abrir `index.html`.
 

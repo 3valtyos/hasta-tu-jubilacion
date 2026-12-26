@@ -1,6 +1,6 @@
 // Aviso para móviles: el juego está pensado para ordenador
 (() => {
-  const VIDEO = ''; // enlace del vídeo; vacío, el botón no sale
+  const VIDEO = 'https://youtu.be/4sfiEMsbR_M'; // enlace del vídeo; vacío, el botón no sale
   if (Math.min(screen.width, innerWidth) >= 800) return;
   const d = document.createElement('div'), z = +getComputedStyle(document.documentElement).zoom || 1;
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Mejor en el ordenador');
