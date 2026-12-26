@@ -1,7 +1,7 @@
 // Pruebas automáticas del motor. Uso: node test/motor.js
 const fs = require('fs'), vm = require('vm'), path = require('path'), dir = path.join(__dirname, '..');
-const c = vm.createContext({ console }); for (const f of ['data.js', 'engine.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), c);
-const { E, D } = vm.runInContext('({E:Engine,D:DATA})', c);
+const c = vm.createContext({ console }); for (const f of ['data.js', 'inicio.js', 'engine.js', 'paises.js']) vm.runInContext(fs.readFileSync(path.join(dir, f), 'utf8'), c);
+const { E, D, W, I } = vm.runInContext('({E:Engine,D:DATA,W:WORLD,I:globalThis.INICIO})', c);
 let bad = 0; const ok = (n, v, x = '') => { if (!v) bad++; console.log((v ? '✅ ' : '❌ ') + n + (v ? '' : ' ' + x)); };
 const ids = Object.keys(D.OPT).filter(i => D.TOPICS.some(t => (t.o || t.opts).some(o => (o.id || o) === i)));
 const pick = (s, n) => { const L = []; for (let r = 0; r < n; r++) for (let k = 0; k < 3; k++) L.push({ id: ids[Math.floor(E.hash(s, 'prueba', r, k) * ids.length)], year: 2027 + r * 4 }); return L; };
@@ -27,4 +27,7 @@ ok('Toda vida acaba con pensión y sin números rotos', J.every(j => j.total > 0
 ok('El dinero de cada año es un número', J.every(j => j.cash.rows.every(r => Number.isFinite(r.sav) && Number.isFinite(r.K))));
 const Q = [[.45, .4, .15], [.5, .3, .2], [.6, .2, .17, .03]];
 ok('Las probabilidades de las apuestas suman 1', Object.values(E.BETS).every((b, i) => Math.abs(b[1].reduce((s, x) => s + x[0], 0) - 1) < 1e-9 && b[1].every((x, k) => x[0] === Q[i][k])));
+const P = Object.keys(W.C).map(id => { E.setCountry(id, W.C[id], I[id]); const j = E.retirement(cfg(3, pick(3, 18), { until: undefined, now: 2090, known: 2090, me: life })), h = E.run(cfg(3)).H; return [id, j.total > 0 && j.pen > 0 && !nums(j).length && !h.some(x => nums(x).length), Math.abs(h[0].u - W.C[id][2]) < 1.5 && Math.abs(h[0].debt - W.C[id][3]) < 12, [h[0].u, h[0].debt, W.C[id][2], W.C[id][3]].map(x => +x.toFixed(1))]; });
+ok('Los 26 países se juegan enteros sin números rotos', P.length === 26 && P.every(p => p[1]), P.filter(p => !p[1]).map(p => p[0]));
+ok('Cada país empieza con su paro y su deuda', P.every(p => p[2]), JSON.stringify(P.filter(p => !p[2])));
 console.log(bad ? `\n${bad} prueba(s) han fallado` : '\nTodo bien'); process.exitCode = bad ? 1 : 0;
