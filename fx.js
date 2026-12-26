@@ -74,7 +74,7 @@ const SFX = {
 FX.sfx = n => { try { SFX[n] && SFX[n](); } catch (e) {} };
 
 // ---------- Números animados ----------
-const nf = (x, d = 0) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }).format(x);
+const nf = (x, d = 0) => new Intl.NumberFormat({ en: 'en-GB', fr: 'fr-FR', de: 'de-DE' }[window.HTJ_LANG] || 'es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }).format(x);
 FX.fmt = (f, v) => f === 'eur' ? nf(Math.round(v / 1000) * 1000) + ' €' : f === 'y' ? String(Math.round(v)) : f === 'k' ? nf(v / 1000) + ' k' : f === 'pct1' ? nf(v, 1) + '%' : f === 'pct0' ? nf(v) + '%' : f === '2' ? nf(v, 2) : f === '1' ? nf(v, 1) : nf(v);
 FX.last = {};
 FX.count = function (root) {

@@ -2,8 +2,13 @@
 (function () {
 'use strict';
 const D = DATA, E = Engine, Y0 = E.Y0;
+const LANG = window.HTJ_LANG || 'es', LOC = { es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE' }[LANG];
+const LANGS = [['es', 'Español'], ['en', 'English'], ['fr', 'Français'], ['de', 'Deutsch']];
+const TX = s => (window.LBL && window.LBL[s]) || s; // etiquetas que el motor usa como clave: se traducen al pintarlas
+const lo = s => LANG === 'de' ? s : s.toLowerCase(), lo1 = s => LANG === 'de' ? s : s.charAt(0).toLowerCase() + s.slice(1), SAME = 'igual'; // en alemán los nombres van en mayúscula
+const CN = () => WORLD.C[WORLD.me][0];
 const $ = s => document.querySelector(s);
-const nf = (x, d = 0) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }).format(x);
+const nf = (x, d = 0) => new Intl.NumberFormat(LOC, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' }).format(x);
 const sg = (x, d = 1) => (x > 0 ? '+' : x < 0 ? '−' : '') + nf(Math.abs(x), d);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = FX.ic, em = FX.em;
@@ -34,6 +39,11 @@ let G = null, W = null, C = {}, tab = 'pais';
 const ui = { sel: null, pyrYear: null, chart: 'pensiones', timer: null, pop: null, step: 0, name: 'Lucía', av: '👩', birth: 2010, queue: [], seen: {} };
 const fresh = k => { if (ui.seen[k]) return ''; ui.seen[k] = 1; return ' fresh'; };
 
+// ---------- País ----------
+const ISO = { ES: 'ESP', DE: 'DEU', FR: 'FRA', IT: 'ITA', PT: 'PRT', GR: 'GRC', GB: 'GBR', SE: 'SWE', DK: 'DNK', NL: 'NLD', PL: 'POL', FI: 'FIN', NO: 'NOR', CH: 'CHE', US: 'USA', CA: 'CAN', MX: 'MEX', CL: 'CHL', BR: 'BRA', MA: 'MAR', CN: 'CHN', IN: 'IND', JP: 'JPN', KR: 'KOR', AU: 'AUS', TR: 'TUR' };
+function useCountry(id) { if (!WORLD.C[id]) id = 'ESP'; WORLD.me = id; E.setCountry(id, WORLD.C[id], window.INICIO[id]); C = {}; const def = D.local(E.cty(), x => nf(x, x % 1 ? 1 : 0)); if (!ui.named) ui.name = def; ui.cty = id; }
+function setLang(l) { if (l === LANG) return; try { localStorage.setItem('htj-idioma', l); } catch (e) {} try { sessionStorage.setItem('htj-pais', ui.cty); } catch (e) {} location.hash = 'lang=' + l; location.reload(); }
+
 // ---------- Guardado ----------
 function save() { try { localStorage.setItem(SAVE, JSON.stringify(G)); } catch (e) {} }
 function load() { try { const s = JSON.parse(localStorage.getItem(SAVE)); if (s && s.v === 2) { if (s.gf == null) s.gf = s.year; if (!s.retired && (s.phase === 'end' || s.phase === 'over')) { s.phase = 'retire'; s.recorded = 0; s.confetti = 0; } return s; } } catch (e) {} return null; }
@@ -41,7 +51,7 @@ function bestGet() { try { return JSON.parse(localStorage.getItem(BEST)) || {}; 
 function bestSet(b) { try { localStorage.setItem(BEST, JSON.stringify(b)); } catch (e) {} }
 
 // ---------- Simulación (con caché por estado) ----------
-function key() { return G.seed + '|' + G.year + '|' + G.decisions.length + '|' + (G.dead ? 1 : 0) + '|' + (G.me ? JSON.stringify(G.me) : '') + '|' + (G.budget || []).map(b => b.year + JSON.stringify(b.b)).join(); }
+function key() { return (G.cty || 'ESP') + G.seed + '|' + G.year + '|' + G.decisions.length + '|' + (G.dead ? 1 : 0) + '|' + (G.me ? JSON.stringify(G.me) : '') + '|' + (G.budget || []).map(b => b.year + JSON.stringify(b.b)).join(); }
 const luck = () => 0.14 + 0.7 * E.hash(G.seed, 'vida'); // suerte vital: la misma en tu partida y en la de referencia
 const mkDec = (id, x) => Object.assign({ id, year: G.year }, G.retired ? { post: 1 } : null, x);
 const nextYear = () => { const r = jubNow().Y; return G.retired ? G.year + 4 : Math.min(G.year + 4, Math.max(r, G.year + 1)); };
@@ -70,22 +80,22 @@ const MET = {
   moodY: { n: 'Ánimo de los jóvenes', ic: 'backpack', a: 'Cómo se sienten las personas de 16 a 29', u: '', d: 1, sc: 0.8, g: 1 },
   hucha: { n: 'Hucha de las pensiones', ic: 'piggy-bank', a: 'Ahorro para pagar pensiones en años malos (miles de millones)', u: ' mil M€', d: 1, sc: 1.5, g: 1, abs: d => sgM(d * 1000) },
   waitlist: { n: 'Lista de espera de dependencia', ic: 'hand-heart', a: 'Mayores que esperan ayuda o plaza en residencia', u: ' personas', d: 0, sc: 4000, g: -1, pp: 1 },
-  falta: { n: 'Viviendas que faltan', ic: 'house', a: 'Hogares que necesitan casa menos casas para vivir. Con más de un millón, los jóvenes no pueden independizarse y nacen menos niños', u: ' viviendas', d: 0, sc: 100000, g: -1, pp: 1 },
+  falta: { n: 'Viviendas que faltan', ic: 'house', a: 'Hogares que necesitan casa menos casas para vivir. Cuantas más faltan, más les cuesta a los jóvenes independizarse, y nacen menos niños', u: ' viviendas', d: 0, sc: 100000, g: -1, pp: 1 },
   infl: { n: 'Inflación', ic: 'shopping-cart', a: 'Cuánto suben los precios en un año', u: ' pts', d: 2, sc: 0.08, g: -1 },
   E: { n: 'Personas trabajando', ic: 'briefcase', a: 'Ocupados que cotizan', u: ' personas', d: 0, sc: 25000, g: 1, pp: 1 },
   gini: { n: 'Desigualdad (Gini)', ic: 'scales', a: 'De 0 (todos igual) a 1 (uno lo tiene todo)', u: '', d: 3, sc: 0.002, g: -1 },
   shadow: { n: 'Economía sumergida', ic: 'mask', a: 'Trabajo y ventas que no se declaran', u: ' pts del PIB', d: 2, sc: 0.15, g: -1 },
   poverty: { n: 'Pobreza en la vejez', ic: 'person-simple-cane', a: 'Mayores por debajo del umbral de pobreza', u: ' pts', d: 2, sc: 0.2, g: -1 },
   afil: { n: 'Afiliados por pensionista', ic: 'users-three', a: 'Cuántas personas cotizan por cada pensión. Por debajo de 2, el sistema sufre', u: '', d: 2, sc: 0.02, g: 1 },
-  tot: { n: 'Población', ic: 'users-three', a: 'Personas que viven en España', u: ' personas', d: 0, sc: 60000, g: 0, pp: 1 },
+  tot: { n: 'Población', ic: 'users-three', a: 'Personas que viven en el país', u: ' personas', d: 0, sc: 60000, g: 0, pp: 1 },
 };
 function fmtDelta(k, d) { const m = MET[k]; return m.pp ? sgP(d) + m.u : sg(d, m.d) + m.u; }
 const metTip = (k, val) => `${tip(MET[k].n, MET[k].a, val)} data-k="${k}" data-e="${FX.EMO[MET[k].ic] || ''}"`;
 
 // ---------- Inicio de partida ----------
 function newGame() {
-  const seed = Math.floor(Math.random() * 1e9);
-  G = { v: 2, gf: 0, seed, name: ui.name || 'Lucía', av: ui.av, birth: ui.birth, quick: ui.quick ? 1 : 0, year: Y0, round: 1, decisions: [], budget: [], votes: [], rt: [], ti: 0, dil: null, phase: 'dilemma',
+  const seed = Math.floor(Math.random() * 1e9); useCountry(ui.cty);
+  G = { v: 2, gf: 0, cty: ui.cty, seed, name: ui.name || 'Lucía', av: ui.av, birth: ui.birth, quick: ui.quick ? 1 : 0, year: Y0, round: 1, decisions: [], budget: [], votes: [], rt: [], ti: 0, dil: null, phase: 'dilemma',
     chat: [], chatSeen: 0, done: {}, choice: {}, dyear: {}, used: {}, balances: [], disc: {}, ach: {}, timerOff: false, news: null, seenTips: {}, lock: {}, retired: 0, dead: 0, me: [] };
   W = E.buildWorld(seed, D); C = {}; FX.last = {};
   G.chat.push({ y: Y0, c: 'C', t: 'La compra sube más que mi pensión, hija.' }, { y: Y0, c: 'L', t: 'Abuela, este año los partidos nos preguntan a nosotros.' });
@@ -151,7 +161,7 @@ const COSTLY = 0.1; // puntos de PIB al año
 const costOf = oid => { const m = cache('cost', () => ({})); if (!(oid in m)) m[oid] = E.costOf(base({ decisions: G.decisions }), oid, G.year, G.retired); return m[oid]; };
 const inRescue = () => !!hNow().resc;
 const rescued = oid => inRescue() && !oid.startsWith('N:') && costOf(oid) > COSTLY;
-function denyRescue(el) { FX.sfx('alarm'); if (el) FX.shake(el); FX.toast(em('🚨') + ' País rescatado: no puedes aprobar nada que cueste dinero hasta que la deuda baje del ' + E.RESC_OFF + ' %'); }
+function denyRescue(el) { FX.sfx('alarm'); if (el) FX.shake(el); FX.toast(em('🚨') + ' País rescatado: no puedes aprobar nada que cueste dinero hasta que la deuda baje del ' + nf(E.RESC_OFF) + ' %'); }
 function denied(el, gs) {
   FX.sfx('alarm'); if (el) FX.shake(el);
   FX.toast(em('🔒') + ' ' + esc(cap(listTxt(gs.map(g => g.los)))) + ' no aguantan más: no puedes votar algo que les perjudique');
@@ -196,7 +206,7 @@ const thumb = (v, g) => { const t = toneOf(v, v, g); return t ? ' <span role="im
 const rangeCol = (k, lo, hi, h) => toned(rangeTxt(k, lo, hi, h), lo, hi, MET[k].g);
 
 // ---------- Votar ----------
-function chatPush(c, t, y) { G.chat.push({ y: y || G.year, c, t }); }
+function chatPush(c, t, y) { G.chat.push({ y: y || G.year, c, t: D.names(t, E.cty()) }); }
 // Frases disponibles según quién vive y en qué etapa de la vida estás
 function chatPool(k, L, y) {
   const a = y - G.birth, st = a >= (G.retired ? 0 : 200) ? 'L67' : a >= 30 ? 'L30' : 'L';
@@ -218,7 +228,7 @@ function select(oid) {
   document.querySelectorAll('.opt').forEach(el => el.setAttribute('aria-checked', el.dataset.sel === oid));
   const v = $('[data-act=vote]'); if (v) v.disabled = false; const vp = $('.vprev'); if (vp) { vp.disabled = false; vp.innerHTML = prevBtn(); }
   renderAside();
-  { const T = x => x.textContent.replace(/\s+/g, ' ').trim(), c = $('#aside .prev'); if (c) FX.say([T(c.querySelector('h2')).replace(/^[^\p{L}]+/u, ''), ...[...c.querySelectorAll('.prow')].map(r => { const s = [...r.children].filter(e => e.getAttribute('aria-hidden') !== 'true').map(T).filter(Boolean); return s[0] + ': ' + (s[1] === s[2] || s[2] === 'igual' ? 'sigue en ' + s[1] : 'de ' + s[1] + ' a ' + s[2]); })].join('. ')); }
+  { const T = x => x.textContent.replace(/\s+/g, ' ').trim(), c = $('#aside .prev'); if (c) FX.say([T(c.querySelector('h2')).replace(/^[^\p{L}]+/u, ''), ...[...c.querySelectorAll('.prow')].map(r => { const s = [...r.children].filter(e => e.getAttribute('aria-hidden') !== 'true').map(T).filter(Boolean); return s[0] + ': ' + (s[1] === s[2] || s[2] === SAME ? 'sigue en ' + s[1] : s[1] + ' → ' + s[2]); })].join('. ')); }
 }
 function voteClick() {
   if (!ui.sel || ui.voting) return;
@@ -307,7 +317,7 @@ function crisisKind() {
   const y0 = G.travelFrom || Y0, a = hAt(y0), b = hAt(G.year); let res = 0; for (let y = y0 + 1; y <= G.year; y++) if (hAt(y).resc) res = 1;
   if (b.defN > a.defN) return 'impago';
   if (res && !a.resc && !(last && G.year - last.y < 12)) return 'rescate';
-  if (b.penGap > GAP_CRI && b.debt > 130 && !L.length) return 'agujero';
+  if (b.penGap > GAP_CRI && b.debt > E.CUTS_ON + 5 && !L.length) return 'agujero';
   return null;
 }
 function criHelp(id) { // cuánto mejora (+) las cuentas al año, en puntos de PIB: a los 4 y a los 30 años, sin mezclar recortes forzosos
@@ -321,16 +331,16 @@ function criWhy(o) {
 }
 function crisisHTML(h) {
   const k = G.crisis.at(-1).k, falta = M_(h.penGap, h);
-  const T = { impago: ['💥', 'No hay dinero para las pensiones', `España ha quebrado. Durante cinco años solo se paga una parte de cada pensión: el primer año, el 75 %. Quien presta el dinero exige cambios, guste o no.${G.retired ? ' La tuya también.' : ''}`],
-    rescate: ['🚨', 'España, rescatada', `Nadie presta más sin condiciones. Las pensiones cuestan al año ${falta} más de lo que se cotiza. Si no cambia nada, el siguiente paso es dejar de pagarlas enteras.`],
+  const T = { impago: ['💥', 'No hay dinero para las pensiones', `El país ha quebrado. Durante cinco años solo se paga una parte de cada pensión: el primer año, el 75 %. Quien presta el dinero exige cambios, guste o no.${G.retired ? ' La tuya también.' : ''}`],
+    rescate: ['🚨', 'El país, rescatado', `Nadie presta más sin condiciones. Las pensiones cuestan al año ${falta} más de lo que se cotiza. Si no cambia nada, el siguiente paso es dejar de pagarlas enteras.`],
     agujero: ['⚠️', 'Las pensiones no cuadran', `Cada año faltan ${falta} para pagarlas y la deuda ya es del ${nf(h.debt)} % del PIB. Aún se puede elegir sin prisas.`] }[k];
   const opt = o => { const r = criHelp(o.id), why = criWhy(o), tag = r[0] > 0.3 ? ['g', '⚡ Ayuda ya'] : r[0] < -0.3 ? ['r', '⏳ Primero empeora las cuentas'] : ['a', '⏳ Tarda décadas en ayudar'];
     const v = x => `<b class="${Math.abs(x) < 0.05 ? '' : x > 0 ? 'up' : 'dn'}">${sg(x, 1)}</b>`;
-    return `<button class="dopt cri${why ? ' locked' : ''}" ${why ? 'aria-disabled="true"' : ''} data-cri="${o.id}"><span class="crt"><span>${em(o.em)} ${o.mod ? 'Pasar a ' + o.ti.toLowerCase() + ' (' + o.pa + ')' : o.ti}</span><i class="ctag ${tag[0]}">${tag[1]}</i></span><small>${o.cri ? o.x : o.ch.slice(0, 1).map(t => t.slice(2)).join('') + '. Pulsa para ver el detalle.'}</small><small class="cnum">Cuentas del país al año: ${v(r[0])} en 4 años · ${v(r[1])} en 30 años</small>${why ? `<span class="lockt">${em('🔒')} ${why}</span>` : forced() && blockers(o).length ? `<span class="lockt">${em('⚠️')} Enfada a ${listTxt(blockers(o).map(g => g.los))}, que ya no pueden más</span>` : ''}</button>`; };
+    return `<button class="dopt cri${why ? ' locked' : ''}" ${why ? 'aria-disabled="true"' : ''} data-cri="${o.id}"><span class="crt"><span>${em(o.em)} ${o.mod ? 'Pasar a ' + lo(o.ti) + ' (' + o.pa + ')' : o.ti}</span><i class="ctag ${tag[0]}">${tag[1]}</i></span><small>${o.cri ? o.x : o.ch.slice(0, 1).map(t => t.slice(2)).join('') + '. Pulsa para ver el detalle.'}</small><small class="cnum">Cuentas del país al año: ${v(r[0])} en 4 años · ${v(r[1])} en 30 años</small>${why ? `<span class="lockt">${em('🔒')} ${why}</span>` : forced() && blockers(o).length ? `<span class="lockt">${em('⚠️')} Enfada a ${listTxt(blockers(o).map(g => g.los))}, que ya no pueden más</span>` : ''}</button>`; };
   return `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="ct"><div class="modal crm" style="--c:var(--mal)"><small class="b" style="color:var(--mal);font-size:15px">${em('🏛️')} MESA DE CRISIS · ${G.year}</small>
    <h1 id="ct" style="font-size:34px;margin-top:6px">${em(T[0])} ${T[1]}</h1><p style="font-size:18px;margin:8px 0 14px">${T[2]}</p>
    <div class="crg"><div><h2>Tapar el agujero</h2>${D.CRISIS.map(opt).join('')}${k === 'impago' ? '<p class="b" style="margin:4px 0 0">Esta vez no se puede esperar: hay que elegir algo.</p>' : `<button class="dopt cri" data-cri="nada"><span class="crt"><span>${em('⏸️')} Aguantar sin tocar nada</span></span><small>Nadie se enfada hoy. El agujero sigue ahí.</small></button>`}</div>
-   <div><h2>Cambiar de modelo</h2>${modNow() ? `<p>Ya cambiaste en ${modNow().year} a ${modCur().ti.toLowerCase()}. Solo se puede una vez.</p>` : D.MODELS.filter(m => m.ef).map(opt).join('')}</div></div>
+   <div><h2>Cambiar de modelo</h2>${modNow() ? `<p>Ya cambiaste en ${modNow().year} a ${lo(modCur().ti)}. Solo se puede una vez.</p>` : D.MODELS.filter(m => m.ef).map(opt).join('')}</div></div>
    <p class="small muted" style="margin-bottom:0">En puntos del PIB: con + mejoran las cuentas y con − empeoran. Es una estimación del juego.</p></div></div>`;
 }
 function crisisPick(id, el) {
@@ -342,7 +352,7 @@ function crisisPick(id, el) {
 function crisisEnd() { ui.modal = null; ui.ms = null; save(); nextBalance(); }
 
 // ---------- Causas («¿Por qué ha pasado?») por contrafactuales ----------
-const TREND = { penGap: 'Se jubilan los baby boomers', deficit: 'Envejecimiento e intereses', debt: 'Intereses y déficit de fondo', u: 'Tendencia de fondo', births: 'Tendencia: inmigrantes jóvenes y fecundidad', clima: 'La gente se acostumbra', infl: 'Objetivo del BCE', hucha: 'Recargo MEI ya previsto', waitlist: 'Más mayores de 80', falta: 'Nuevos hogares y obra nueva habitual', tot: 'Saldo natural y migración', afil: 'Envejecimiento' };
+const TREND = { penGap: 'Se jubilan los baby boomers', deficit: 'Envejecimiento e intereses', debt: 'Intereses y déficit de fondo', u: 'Tendencia de fondo', births: 'Tendencia: inmigrantes jóvenes y fecundidad', clima: 'La gente se acostumbra', infl: 'Objetivo del banco central', hucha: 'Recargo ya previsto en las nóminas', waitlist: 'Más mayores de 80', falta: 'Nuevos hogares y obra nueva habitual', tot: 'Saldo natural y migración', afil: 'Envejecimiento' };
 function decLabel(d) { if (d.id === 'presu') return 'Tu presupuesto'; const o = D.OPT[d.id]; return o ? o.ti + ' (' + d.year + ')' : d.id; }
 function decIcon(d) { if (d.id === 'presu') return 'coins'; const o = D.OPT[d.id]; if (o.mod || o.cri) return 'bank'; if (o.dil) return D.DILEMMAS.find(x => x.id === o.dil).ic; return D.CATS[D.TOPIC[o.topic].cat][1]; }
 function causesAll() {
@@ -391,14 +401,14 @@ const HEADS = {
   infl: [['Los precios se disparan: inflación del {n} %', 'Llenar la cesta cuesta más: los precios suben un {n} %', 'El dinero vale menos: inflación del {n} %', 'La compra, por las nubes: precios un {n} % más altos', 'Subida de precios del {n} %: toca apretarse el cinturón'],
     ['Los precios se calman: {n} %', 'Respiro en la compra: los precios suben un {n} %', 'La inflación se queda en el {n} %', 'Ir a la compra ya no asusta: inflación del {n} %', 'Precios tranquilos: suben un {n} %']],
   baja: [['Los precios bajan un {n} %', 'Comprar sale más barato: precios un {n} % más bajos'], ['Los precios bajan un {n} %', 'Comprar sale más barato: precios un {n} % más bajos']],
-  debt: [['La deuda alcanza el {n} % del PIB', 'España debe más: el {n} % de lo que produce', 'Crece la factura para los nietos: deuda del {n} %', 'El país vive de prestado: deuda del {n} % del PIB', 'Más deuda y más intereses: ya es el {n} % del PIB'],
-    ['La deuda baja al {n} % del PIB', 'España debe menos: el {n} % de lo que produce', 'El país se quita peso: deuda del {n} %', 'Cuentas más ligeras: la deuda cae al {n} % del PIB', 'Menos deuda y menos intereses: {n} % del PIB']],
+  debt: [['La deuda alcanza el {n} % del PIB', 'El país debe más: el {n} % de lo que produce', 'Crece la factura para los nietos: deuda del {n} %', 'El país vive de prestado: deuda del {n} % del PIB', 'Más deuda y más intereses: ya es el {n} % del PIB'],
+    ['La deuda baja al {n} % del PIB', 'El país debe menos: el {n} % de lo que produce', 'El país se quita peso: deuda del {n} %', 'Cuentas más ligeras: la deuda cae al {n} % del PIB', 'Menos deuda y menos intereses: {n} % del PIB']],
   births: [['Nacen {n} mil bebés: más que hace cuatro años', 'Vuelven los carritos a los parques: {n} mil bebés', 'Más cunas ocupadas: {n} mil nacimientos', 'Las guarderías se llenan: nacen {n} mil bebés', 'Suben los nacimientos: ya son {n} mil al año'],
     ['Nacen {n} mil bebés: menos que hace cuatro años', 'Cada vez menos cunas: {n} mil nacimientos', 'Sobran pupitres: solo nacen {n} mil bebés', 'Bajan los nacimientos: ya son {n} mil al año', 'Los columpios se vacían: {n} mil bebés']],
   penGap: [['El agujero de las pensiones crece a {n} puntos', 'Pagar las pensiones cuesta más: faltan {n} puntos del PIB', 'Las cotizaciones no llegan: faltan {n} puntos para las pensiones', 'La caja de las pensiones se vacía antes: faltan {n} puntos', 'Más jubilados que pagar: el agujero es de {n} puntos'],
     ['El agujero de las pensiones baja a {n} puntos', 'Las pensiones respiran: faltan {n} puntos del PIB', 'La caja de las pensiones cuadra mejor: faltan {n} puntos', 'Se encoge el agujero de las pensiones: {n} puntos', 'Pagar las pensiones aprieta menos: faltan {n} puntos']],
   penSur: [['Las pensiones se pagan solas: sobran {n} puntos del PIB', 'La caja de las pensiones, en positivo: sobran {n} puntos'], ['Las pensiones se pagan solas: sobran {n} puntos del PIB', 'La caja de las pensiones, en positivo: sobran {n} puntos']],
-  clima: [['Mejora el ánimo del país: clima social {n}', 'La gente está más contenta: clima social {n}', 'Vuelve la calma a las calles: clima social {n}', 'España sonríe un poco más: clima social {n}', 'Menos enfados y más planes: clima social {n}'],
+  clima: [['Mejora el ánimo del país: clima social {n}', 'La gente está más contenta: clima social {n}', 'Vuelve la calma a las calles: clima social {n}', 'El país sonríe un poco más: clima social {n}', 'Menos enfados y más planes: clima social {n}'],
     ['Cae el ánimo del país: clima social {n}', 'Crece el malestar: clima social {n}', 'La gente se cansa: clima social {n}', 'Malas caras en el país: clima social {n}', 'Se apaga el buen humor: clima social {n}']],
   protesta: [['Protestas en las calles: clima social de {n}', 'La calle estalla: clima social de {n}', 'Pancartas y huelgas: clima social de {n}', 'El país protesta: clima social de {n}'], ['Protestas en las calles: clima social de {n}', 'La calle estalla: clima social de {n}', 'Pancartas y huelgas: clima social de {n}', 'El país protesta: clima social de {n}']],
   falta: [['Faltan ya {n} viviendas', 'Buscar piso, misión imposible: faltan {n} casas', 'Más hogares que casas: faltan {n}', 'Los jóvenes no encuentran piso: faltan {n} viviendas', 'La vivienda no da abasto: faltan {n} casas'],
@@ -433,26 +443,26 @@ function buildNews(y0, y1) {
   const sec = [];
   const rw = roundWorld(y0 + 1, y1);
   for (const s of [...new Set(rw.s)]) sec.push({ ic: D.SHM[s].ic, t: D.SHM[s].t, s: 'Mundo · ' + D.SHM[s].like, bad: 1 });
-  for (const e of [...new Set(rw.e)]) sec.push({ ic: D.EVM[e].ic, t: D.EVM[e].t, s: 'Imprevisto en España' });
+  for (const e of [...new Set(rw.e)]) sec.push({ ic: D.EVM[e].ic, t: D.EVM[e].t, s: 'Imprevisto en el país' });
   const eff = runNow().eff;
   for (const e of eff) e.hidden.forEach((hh, i) => {
     if (!hh.on) return; const dk = e.dec.id + '@' + e.dec.year + '#' + i;
     const yd = e.dec.year + (hh.h.lag || 1) + 1 + Math.floor(E.hash(G.seed, 'disc', dk) * 3);
-    if (yd <= y1 && !G.disc[dk]) { G.disc[dk] = y1; sec.push({ ic: 'magnifying-glass', t: 'Sorpresa: ' + hh.h.t.charAt(0).toLowerCase() + hh.h.t.slice(1), s: (hh.h.s === '+' ? 'Efecto oculto positivo' : 'Efecto oculto negativo') + ' · ' + e.opt.ti + ' (' + e.dec.year + ')', good: hh.h.s === '+' }); }
+    if (yd <= y1 && !G.disc[dk]) { G.disc[dk] = y1; sec.push({ ic: 'magnifying-glass', t: 'Sorpresa: ' + lo1(hh.h.t), s: (hh.h.s === '+' ? 'Efecto oculto positivo' : 'Efecto oculto negativo') + ' · ' + e.opt.ti + ' (' + e.dec.year + ')', good: hh.h.s === '+' }); }
   });
   for (const e of eff) {
-    if (e.annulled && e.annulled > y0 && e.annulled <= y1) sec.push({ ic: 'gavel', t: 'Los tribunales anulan «' + e.opt.ti + '»', s: 'Recurso ante el Constitucional o el TJUE' });
+    if (e.annulled && e.annulled > y0 && e.annulled <= y1) sec.push({ ic: 'gavel', t: 'Los tribunales anulan «' + e.opt.ti + '»', s: 'Un tribunal ha dado la razón al recurso' });
     const tp = (e.opt.ex || ['n'])[0];
     if (tp !== 'n' && e.dec.year === y0 && e.ex != null) sec.push({ ic: 'hammer', t: e.ex < 0.65 ? `«${e.opt.ti}»: ejecutada solo al ${nf(e.ex * 100)} %` : e.ex > 0.9 ? `«${e.opt.ti}» avanza mejor de lo previsto` : `«${e.opt.ti}» avanza al ${nf(e.ex * 100)} %`, s: 'Obras y planes en marcha' + (e.delay ? ' · ' + e.delay + ' año(s) de retraso' : '') });
   }
   if (b.aust > 0.5) sec.unshift({ ic: 'warning', t: 'Crisis de deuda: recortes forzosos en todo', s: `${nf(b.aust, 1)} puntos del PIB menos en sanidad, educación, obras y pensiones`, bad: 1 });
-  if (b.resc && !a.resc) sec.unshift({ ic: 'warning', t: '🚨 Europa rescata a España', s: 'Se anulan las subidas de gasto y no puedes aprobar nada que cueste dinero', bad: 1 });
-  if (!b.resc && a.resc) sec.unshift({ ic: 'star', t: 'España sale del rescate', s: 'Vuelves a decidir en qué se gasta', good: 1 });
-  if (b.fund > 0.5 && !(a.fund > 0.5)) sec.unshift({ ic: 'star', t: '🌱 Deuda a cero: España empieza a ahorrar', s: 'Lo que sobre va a un fondo que ayuda a pagar las pensiones', good: 1 });
+  if (b.resc && !a.resc) sec.unshift({ ic: 'warning', t: '🚨 El país pide un rescate', s: 'Se anulan las subidas de gasto y no puedes aprobar nada que cueste dinero', bad: 1 });
+  if (!b.resc && a.resc) sec.unshift({ ic: 'star', t: 'El país sale del rescate', s: 'Vuelves a decidir en qué se gasta', good: 1 });
+  if (b.fund > 0.5 && !(a.fund > 0.5)) sec.unshift({ ic: 'star', t: '🌱 Deuda a cero: el país empieza a ahorrar', s: 'Lo que sobre va a un fondo que ayuda a pagar las pensiones', good: 1 });
   if (a.fund > 0.5 && !(b.fund > 0.5)) sec.unshift({ ic: 'warning', t: 'Se acaba el fondo de ahorro', s: 'A partir de ahora, lo que falte será deuda', bad: 1 });
   if (b.penGap > GAP_WARN && !runNow().H.some(h => h.y <= y0 && h.penGap > GAP_WARN) && !modNow()) sec.unshift({ ic: 'warning', t: 'Las pensiones no cuadran: faltan ' + M_(b.penGap, b) + ' al año', s: 'Todos los partidos hablan ya de una gran reforma. Está en Presupuesto', bad: 1 });
-  if (b.defN > a.defN) sec.unshift({ ic: 'warning', t: '💥 España quiebra y no puede pagar las pensiones enteras', s: 'El primer año se cobra el 75 %. Tarda cinco años en volver a la normalidad', bad: 1 });
-  else if (b.deficit > 3) sec.push({ ic: 'star', t: 'Bruselas avisa: el déficit supera el 3 %', s: `Déficit del ${nf(b.deficit, 1)} % del PIB` });
+  if (b.defN > a.defN) sec.unshift({ ic: 'warning', t: '💥 El país quiebra y no puede pagar las pensiones enteras', s: 'El primer año se cobra el 75 %. Tarda cinco años en volver a la normalidad', bad: 1 });
+  else if (b.deficit > 3) sec.push({ ic: 'star', t: 'Los acreedores avisan: el déficit supera el 3 %', s: `Déficit del ${nf(b.deficit, 1)} % del PIB` });
   const harvest = G.balances.filter(x => x.due > y0 && x.due <= y1).map(x => D.OPT[x.id].ti + ' (' + x.year + ')');
   const mx = Math.max(...ex.parts.map(p => Math.abs(p.v)), 1e-9);
   return { y0, y1, k, e: cand[0][3], head: cand[0][2](), why: ex.parts.slice(0, 4).map(p => ({ ic: p.ic, l: p.l, v: partTxt(k, p), w: Math.abs(p.v) / mx * 100, good: p.v * (MET[k].g || 1) > 0 })), total: fmtDelta(k, ex.total), tone: toneOf(ex.total, ex.total, MET[k].g), sec: sec.slice(0, 6), harvest, crisis: b.aust > 0.5 || b.clima < 40 };
@@ -500,15 +510,15 @@ function buildChat(y0, y1) {
   const sit = [];
   const inflAvg = [1, 2, 3, 4].map(k => hAt(y0 + k).infl).reduce((s, x) => s + x, 0) / 4;
   const realP = [1, 2, 3, 4].map(k => hAt(y0 + k).rv).reduce((s, x) => s * x, 1);
-  for (const c of ['C', 'J', 'E', 'A']) { const dy = deathYear(c); if (y1 >= dy && y0 < dy) { const who = c === 'C' ? 'la abuela Carmen' : c === 'J' ? 'papá' : c === 'E' ? 'mamá' : 'Amina'; const by = (c === 'A' ? ['N', 'L'] : ['E', 'J', 'A', 'L']).find(x => x !== c && speaks(x, dy)); chatPush(by, `Hoy nos ha dejado ${by === 'A' && c !== 'C' ? D.CHARS[c].n : who}. Se fue tranquilo, rodeado de los suyos. 🕊️`.replace('tranquilo', c === 'J' ? 'tranquilo' : 'tranquila').replace('rodeado', c === 'J' ? 'rodeado' : 'rodeada'), dy); if (by !== 'L') chatPush('L', `Te echaremos de menos. Gracias por todo. ❤️`, dy); } }
+  for (const c of ['C', 'J', 'E', 'A']) { const dy = deathYear(c); if (y1 >= dy && y0 < dy) { const who = c === 'C' ? (LANG === 'es' ? 'la ' + D.CHARS.C.n.replace(/^A/, 'a') : D.CHARS.C.n) : c === 'J' ? 'papá' : c === 'E' ? 'mamá' : D.CHARS.A.n; const by = (c === 'A' ? ['N', 'L'] : ['E', 'J', 'A', 'L']).find(x => x !== c && speaks(x, dy)); chatPush(by, `Hoy nos ha dejado ${by === 'A' && c !== 'C' ? D.CHARS[c].n : who}. Se fue tranquilo, rodeado de los suyos. 🕊️`.replace('tranquilo', c === 'J' ? 'tranquilo' : 'tranquila').replace('rodeado', c === 'J' ? 'rodeado' : 'rodeada'), dy); if (by !== 'L') chatPush('L', `Te echaremos de menos. Gracias por todo. ❤️`, dy); } }
   if (b.aust > 0.5) sit.push('deuda_alta');
   if (inflAvg > 3.4) sit.push('inflacion');
   if (b.u - a.u > 0.5) sit.push('paro_sube'); else if (a.u - b.u > 0.6) sit.push('paro_baja');
   if (realP < 0.98) sit.push('pension_pierde'); else if (inflAvg > 2.6) sit.push('pension_gana');
   if (b.clima < 45) sit.push('protestas');
-  if (b.waitlist > 380000) sit.push('lista_espera');
+  if (b.waitlist > 380000 * E.cty().N) sit.push('lista_espera');
   if (b.emig > 0) sit.push('emigra');
-  if (b.debt > 130 && !sit.includes('deuda_alta')) sit.push('deuda_alta');
+  if (b.debt > E.CUTS_ON + 5 && !sit.includes('deuda_alta')) sit.push('deuda_alta');
   const ag = y1 - G.birth; if (ag >= 30 && ag < 34 && !G.kids) { G.kids = 1; sit.unshift('hijos'); }
   if (!sit.length) sit.push('bien');
   let n = 0;
@@ -520,7 +530,7 @@ const moodCol = m => m >= 58 ? 'var(--bien)' : m >= 45 ? 'var(--aviso)' : 'var(-
 function situation(c, y) {
   const a = age(c, y);
   if (c === 'L') return gen(G.dead ? 'jubilada' : y >= jubNow().Y ? 'jubilada' : G.me ? lifeSit(y) : a < 18 ? 'estudia bachillerato' : a < 22 ? 'estudia una carrera' : a < 26 ? 'primer empleo' : y < jubNow().Y - 3 ? 'trabajando' : 'a punto de jubilarse');
-  if (c === 'N') return (G.noraMine ? 'tu hija' : 'sobrina de Amina') + (a < 3 ? ', un bebé' : a < 18 ? ', va al colegio' : a < 23 ? ', en la universidad' : a < 67 ? ', trabajando' : ', jubilada');
+  if (c === 'N') return (G.noraMine ? 'tu hija' : D.names('sobrina de Amina', E.cty())) + (a < 3 ? ', un bebé' : a < 18 ? ', va al colegio' : a < 23 ? ', en la universidad' : a < 67 ? ', trabajando' : ', jubilada');
   if (c === 'J') return a < 67 ? 'autónomo, clientes en la industria' : 'jubilado, pensión de autónomo';
   if (c === 'E') return a < 66 ? 'enfermera de noche' : 'jubilada, enfermera';
   if (c === 'A') return a >= 67 ? 'jubilada, fue enfermera' : y < 2030 ? 'cuidadora, título en trámite' : 'enfermera, título homologado';
@@ -545,7 +555,7 @@ function profile() {
 const topK = () => { const c = jubNow().cash, k = hNow().wage / E.W26; return c ? Math.max(0, ...c.rows.filter(r => r.y < G.year).map(r => r.K)) / k : 0; };
 function achCheck(final) {
   const h = hNow(), r = refH(G.year); const got = [];
-  const cond = { piramide: h.births > r.births * 1.03, hucha: h.hucha > 60, empleo: h.u < 6, nadie: final && Math.min(h.moodP, h.moodW, h.moodY) > 55, deuda: h.debt < 90, fondo: h.fund > 25, escudo: h.dep.every(d => d < 0.8), milmill: topK() >= 1e9, musk: topK() >= 8.8e11 };
+  const cond = { piramide: h.births > r.births * 1.03, hucha: h.hucha > 60 * E.cty().N, empleo: h.u < 6, nadie: final && Math.min(h.moodP, h.moodW, h.moodY) > 55, deuda: h.debt < 90, fondo: h.fund > 25, escudo: h.dep.every(d => d < 0.8), milmill: topK() >= 1e9, musk: topK() >= 8.8e11 };
   for (const a of D.ACH) if (cond[a.id] && !G.ach[a.id]) { G.ach[a.id] = 1; got.push(a); }
   got.forEach((a, i) => setTimeout(() => FX.toast(em('🏆') + ' Logro desbloqueado: ' + esc(a.t), 'gold', 'fanfare'), 600 + i * 900));
   if (got.some(a => a.id === 'musk')) setTimeout(() => FX.rain(['🚀', '💶', '👑', '🎉'], 90), 900);
@@ -607,7 +617,7 @@ const FIG = {
   deuda: [eM, 'de deuda', F12], pib: [eM, 'de riqueza al año', 'Lo que produce el país (PIB). ' + Y12], oculta: [eM, 'sin declarar al año', Y12], hucha: [eM, 'en la hucha', F12], danos: [eM, 'en daños al año', Y12],
   parados: [pN, 'parados', Y12], ocup: [pN, 'trabajando', Y12], pobres: [pN, 'mayores pobres', Y12], bebes: [pN, 'bebés al año', Y12], espera: [pN, 'en lista de espera', 'Mayores que esperan ayuda. ' + Y12], casas: [pN, 'casas para vivir', F12], obra: [pN, 'casas nuevas al año', Y12], altosC: [eM, 'a cargo de sueldos altos', Y12], altosT: [eM, 'a cargo de rentas altas', Y12], cotizE: [eM, 'en cotizaciones al año', Y12], servG: [eM, 'para servicios al año', Y12], cuidan: [pN, 'dejan su empleo para cuidar', Y12],
   hogar: [v => sg(v, 0) + ' €', 'al año por hogar', 'Reparto de la rebaja entre todas las casas habitadas. ' + Y12], depE4: [v => sg(v, 0) + ' %', 'energía de fuera', Y4], vidas: [pN, 'vidas', 'Muertes evitadas o de más este año'], pibY: [eM, 'de riqueza este año', 'Lo que produce el país (PIB)'],
-  ayudaY: [eM, 'para los despedidos al año', 'Durante 3 años'], bono: [pN, 'jóvenes lo cobran', 'Lo que da de sí el dinero: 250 € al mes, 12 meses'], multa: [eM, 'de sanción', 'Una sola vez. Va a la deuda'], acoge: [pN, 'acogidos', 'Este año, frente a lo normal'], cotizY: [eM, 'en cotizaciones al año', 'El año que viene, contando también que cambia lo que se declara'], auton: [v => sg(Math.round(v / 10) * 10, 0) + ' €', 'al año por autónomo', 'Reparto entre unos 3,4 millones de autónomos'],
+  ayudaY: [eM, 'para los despedidos al año', 'Durante 3 años'], bono: [pN, 'jóvenes lo cobran', 'Lo que da de sí el dinero: 250 € al mes, 12 meses'], multa: [eM, 'de sanción', 'Una sola vez. Va a la deuda'], acoge: [pN, 'acogidos', 'Este año, frente a lo normal'], cotizY: [eM, 'en cotizaciones al año', 'El año que viene, contando también que cambia lo que se declara'], auton: [v => sg(Math.round(v / 10) * 10, 0) + ' €', 'al año por autónomo', 'Reparto entre todos los autónomos'],
   falta: [pN, 'casas que faltan', F12], llegadas: [pN, 'llegadas al año', Y12], fuga: [pN, 'se marchan al año', Y12], rural: [pN, 'vecinos en pueblos', F12],
   animoP: [pt(), 'ánimo jubilados', 'Puntos sobre 100. ' + Y4], animoW: [pt(), 'ánimo trabajadores', 'Puntos sobre 100. ' + Y4], animoY: [pt(), 'ánimo jóvenes', 'Puntos sobre 100. ' + Y4], clima: [pt(), 'clima social', 'Puntos sobre 100. ' + Y4],
   gini: [pt(' %'), 'desigualdad', Y12], precios: [pt(' %'), 'precios', Y4], gestion: [pt(' %'), 'buena gestión', F12], servicios: [pt(), 'servicios públicos', 'Puntos. ' + Y12], prima: [v => sg(v, 2) + ' pts', 'interés de la deuda', Y12],
@@ -624,7 +634,7 @@ function chipNum(c, x) {
 const chipFix = (c, [t, n, d]) => `<span class="fig" ${tip(t + ' ' + n, d, c[3] ? 'Mejora' : 'Empeora')} data-e="${FX.EMO[c[0]] || ''}">${ic(c[0])} <span><b class="${c[3] ? 'up' : 'dn'}">${t}</b> <small>${n}</small></span></span>`;
 function chipEf(c) {
   const good = c[3] === 1; const col = c[1] === '=' ? 'muted' : good ? 'up' : 'dn';
-  return `<span ${tip(c[2], c[1] === '=' ? 'Sin cambios' : (c[1] === '▲' ? 'Sube' : 'Baja') + ' · ' + (good ? 'bueno para el país según esta propuesta' : 'tiene un coste'), '')} data-e="${FX.EMO[c[0]] || ''}">${ic(c[0])} <b class="${col}">${c[1]}</b> ${esc(c[2])}</span>`;
+  return `<span ${tip(TX(c[2]), c[1] === '=' ? 'Sin cambios' : (c[1] === '▲' ? 'Sube' : 'Baja') + ' · ' + (good ? 'bueno para el país según esta propuesta' : 'tiene un coste'), '')} data-e="${FX.EMO[c[0]] || ''}">${ic(c[0])} <b class="${col}">${c[1]}</b> ${esc(TX(c[2]))}</span>`;
 }
 function msgHTML(m, i, isNew) {
   const ch = D.CHARS[m.c]; const nm = m.c === 'L' ? esc(G.name) + ' (tú)' : ch.n;
@@ -666,7 +676,7 @@ function render() {
 function paint() {
   hideTip(); closePop();
   const pg = G && [tab, G.year, G.ti, G.rt.join()].join('|'), oy = FX.mob && $('#app') && ui.pg === pg ? $('#app').scrollTop : 0; ui.pg = pg;
-  if (!G) { $('#root').innerHTML = startHTML(); $('#layer').innerHTML = ''; return; }
+  if (!G) { $('#root').innerHTML = startHTML(); $('#layer').innerHTML = ui.modal === 'jug' ? jugHTML() : ''; return; }
   const unread = G.chat.length - (G.chatSeen || 0);
   const h = hNow();
   const badge = t => t === 'decidir' && G.phase === 'topics' ? G.rt.length - G.ti : t === 'decidir' && G.phase === 'dilemma' ? '!' : t === 'vida' ? (spNudge() ? '!' : 0) : t === 'familia' && unread > 0 && tab !== 'familia' ? (unread > 9 ? '9+' : unread) : 0;
@@ -726,11 +736,11 @@ const SCN = {
 const ptCol = p => p >= 56 ? 'var(--bien)' : p >= 45 ? 'var(--aviso)' : 'var(--mal)';
 function medalBar(s) {
   const lo = 25, hi = 85; const p = v => (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * 100; const next = MEDALS.find(m => s.n < m[0]);
-  return `<div class="nota" ${tip('Tu nota', 'El país pesa la mitad; tu pensión y la felicidad, un cuarto cada una. 50 es la España que no hace nada', s.n + ' de 100')}><b>🏅 Nota</b><b class="f"><span data-cnt="nota" data-v="${s.n}" data-f="0">${s.n}</span><small>/100</small></b></div>
+  return `<div class="nota" ${tip('Tu nota', 'El país pesa la mitad; tu pensión y la felicidad, un cuarto cada una. 50 es el país sin tus votos', s.n + ' de 100')}><b>🏅 Nota</b><b class="f"><span data-cnt="nota" data-v="${s.n}" data-f="0">${s.n}</span><small>/100</small></b></div>
    <div class="mbar" ${tip('Camino a la medalla', MEDTXT, 'Nota ' + s.n)}>
    <div class="fill" style="width:${p(s.n)}%"></div><i class="zero" style="left:${p(50)}%"></i>
    ${MEDALS.map((m, i) => `<span class="m ${s.medal > i ? 'got' : ''}" style="left:${p(m[0])}%">${em(m[1])}</span>`).join('')}</div>
-   <p style="margin:6px 0 0;color:#C9CEDD;font-weight:700">${s.low.length && s.n >= 64 ? `⚠️ Para plata u oro, sube <b style="color:#fff">${listTxt(s.low.map(k => PIL.find(x => x[0] === k)[2].toLowerCase()))}</b> a 50` : next ? `Te falt${next[0] - s.n === 1 ? (G.dead ? 'ó' : 'a') : G.dead ? 'aron' : 'an'} <b style="color:#fff">${next[0] - s.n} punto${next[0] - s.n === 1 ? '' : 's'}</b> para ${next[1]} ${next[2]}` : s.medal === 4 ? '💎 ¡Nivel diamante!' : '¡Nivel oro! 💎 con 80 y sin que ningún grupo salga perdiendo'}</p>
+   <p style="margin:6px 0 0;color:#C9CEDD;font-weight:700">${s.low.length && s.n >= 64 ? `⚠️ Para plata u oro, sube <b style="color:#fff">${listTxt(s.low.map(k => lo(PIL.find(x => x[0] === k)[2])))}</b> a 50` : next ? `${next[0] - s.n === 1 ? (G.dead ? 'Te faltó' : 'Te falta') : G.dead ? 'Te faltaron' : 'Te faltan'} <b style="color:#fff">${next[0] - s.n} punto${next[0] - s.n === 1 ? '' : 's'}</b> para ${next[1]} ${next[2]}` : s.medal === 4 ? '💎 ¡Nivel diamante!' : '¡Nivel oro! 💎 con 80 y sin que ningún grupo salga perdiendo'}</p>
    <div class="minis pil">${PIL.map(x => `<div ${tip(x[2], x[3], nf(s[x[0]]) + ' de 100' + (x[0] === 'pais' ? ' · ' + s.country.map(c => SCN[c.k][0] + nf(c.p)).join(' ') : x[0] === 'feliz' ? ' · ' + s.mood.map(c => SCN[c.k][0] + nf(c.p)).join(' ') : ''))}>${em(x[1])}<b data-cnt="p_${x[0]}" data-v="${s[x[0]]}" data-f="0">${nf(s[x[0]])}</b><i style="width:${s[x[0]]}%;background:${ptCol(s[x[0]])}"></i><span>${x[2]}</span></div>`).join('')}</div>`;
 }
 function meCard(h) {
@@ -752,13 +762,13 @@ function alerts(h) {
   if (h.both > 0.5) A.push(['😠', 'Pagan más impuestos y reciben menos', 'bad', null, 'presu']);
   if (h.cut > 2.5) A.push(['📢', h.cutRich > 0.3 ? 'Protestas: el país ahorra y sigue recortando' : `Protestas: tus recortes suman ${nf(h.cut, 1)} pts del PIB`, 'bad', null, 'presu']);
   if (h.aust > 0.5) A.push(['✂️', `Recortes forzosos: ${nf(h.aust, 1)} pts del PIB`, 'bad', null, 'presu']);
-  else if (h.debt > 110) A.push(['🏦', `Deuda del ${nf(h.debt)} %: con 125 % llegan recortes`, '', null, 'presu']);
+  else if (h.debt > E.CUTS_ON - 15) A.push(['🏦', `Deuda del ${nf(h.debt)} %: con ${nf(E.CUTS_ON)} % llegan recortes`, '', null, 'presu']);
   for (const s of [...new Set(roundWorld(G.year - 3, G.year).s)]) A.push([FX.EMO[D.SHM[s].ic] || '🌍', D.SHM[s].t, '', null, 'mundo']);
   if (h.clima < 45) A.push([FX.mood(h.clima), `Clima social ${nf(h.clima)}: ${h.clima < 30 ? 'estallido social' : h.clima < 40 ? 'huelgas' : 'protestas'}`, h.clima < 40 ? 'bad' : '', 'clima']);
-  if (h.falta > 1.5e6) A.push(['🏠', `Faltan ${nf(h.falta / 1e6, 1)} millones de viviendas`, '', 'falta']);
-  if (h.waitlist > 300000) A.push(['🤲', `Lista de espera de dependencia: ${nf(h.waitlist / 1000)} mil`, '', 'waitlist']);
-  if (h.deficit > 3) A.push(['⭐', `Bruselas vigila: déficit del ${nf(h.deficit, 1)} %`, '', 'deficit']);
-  const due = G.balances.filter(b => b.due > G.year && b.due <= G.year + 4).length; if (due) A.push(['📋', `Balance de ${due} propuesta${due > 1 ? 's' : ''} en la próxima ronda`, 'good', null, 'graficos']);
+  if (h.falta > 1.5e6 * E.cty().N) A.push(['🏠', `Faltan ${nf(h.falta / 1e6, 1)} millones de viviendas`, '', 'falta']);
+  if (h.waitlist > 300000 * E.cty().N) A.push(['🤲', `Lista de espera de dependencia: ${nf(h.waitlist / 1000)} mil`, '', 'waitlist']);
+  if (h.deficit > 3) A.push(['⭐', `Los acreedores vigilan: déficit del ${nf(h.deficit, 1)} %`, '', 'deficit']);
+  const due = G.balances.filter(b => b.due > G.year && b.due <= G.year + 4).length; if (due) A.push(['📋', `Balance de ${due} ${due > 1 ? 'propuestas' : 'propuesta'} en la próxima ronda`, 'good', null, 'graficos']);
   return A.slice(0, 4);
 }
 function asideHTML(h) {
@@ -823,7 +833,7 @@ function lifeDelta(p, pop) {
   const cr = (x, q) => x.cash && x.cash.rows.find(r => r.y === q), hb = cr(j, y), hd = hb ? [p.jl, p.jh].map(x => Math.round(((cr(x, y) || hb).hc - hb.hc) / 12)).sort((m, n) => m - n) : [0, 0];
   if (!pop && Math.max(Math.abs(hd[0]), Math.abs(hd[1])) >= 3) hs = `<div class="prow" ${tip('Tu casa en ' + y, 'Lo que pagas al mes por ella', mes(hb.hc) + ' sin esta propuesta')}>${em('🏠')}<span class="b">Tu casa</span><span class="muted">${mes(hb.hc)}</span><span></span><b class="${hd[0] + hd[1] < 0 ? 'up' : 'dn'}">${hd[0] === hd[1] ? sg(hd[0], 0) : sg(hd[0], 0) + ' a ' + sg(hd[1], 0)} €</b></div>`;
   if (pop) return `<span>${em('👛')} Tu sueldo neto: ${z ? 'no cambia' : toned(t + ' €/mes', d[0], d[1])} · en ${y}</span>`;
-  return `<div class="prow" ${tip('Tu sueldo neto en ' + y, 'Lo que te llegaría al banco cada mes, después de impuestos y cotizaciones', mes(b.net) + ' sin esta propuesta')}>${em('👛')}<span class="b">Tu sueldo${y !== p.y4 ? ' en ' + y : ''}</span><span class="muted">${mes(b.net)}</span><span></span><b class="${z ? '' : d[0] + d[1] > 0 ? 'up' : 'dn'}">${z ? 'igual' : t + ' €'}</b></div>${hs}`;
+  return `<div class="prow" ${tip('Tu sueldo neto en ' + y, 'Lo que te llegaría al banco cada mes, después de impuestos y cotizaciones', mes(b.net) + ' sin esta propuesta')}>${em('👛')}<span class="b">Tu sueldo${y !== p.y4 ? ' en ' + y : ''}</span><span class="muted">${mes(b.net)}</span><span></span><b class="${z ? '' : d[0] + d[1] > 0 ? 'up' : 'dn'}">${z ? SAME : t + ' €'}</b></div>${hs}`;
 }
 function lifeNews(y0, y1) {
   const l = jubNow().life; if (!l) return null;
@@ -889,7 +899,7 @@ function cashHTML(j, r) {
   const L = (e, t, a, b, s, d) => { const x = Math.round((a - b) / 12), g = s ? -x : x; return `<div class="lrow" ${tip(t, d, '')}>${em(e)}<span>${t}</span><b>${s}${mes(a)}</b><small class="${!x ? 'muted' : g > 0 ? 'up' : 'dn'}">${!x ? '=' : sg(x, 0) + ' €'}</small></div>`; };
   const inc = lifeRow(j, G.year), I = inc ? inc.net : c.inc, zi = lifeRow(r, G.year), Z = zi ? zi.net : z.inc, sum = x => x.gen + x.hc + x.kc + x.carC + x.domC + x.segC + x.cc - x.fl - x.div, left = (inc ? c.self ? I * 0.9 : I : c.inc) - sum(c), zl = (zi ? z.self ? Z * 0.9 : Z : z.inc) - sum(z);
   return `<section class="card"><div class="row sb"><h2>${em('🧮')} Tu mes: lo que entra y lo que sale</h2><small class="muted b">a la derecha, lo que cambian tus votos</small></div>
-   ${L('👛', G.retired ? 'Pensión neta' : 'Sueldo neto', I, Z, '', 'Repartido en 12 meses')}${L(STYN[c.st][0], 'Gastos del día a día', c.gen, z.gen, '−', 'Comida, ropa, transporte y ocio. Ritmo: ' + STYN[c.st][1].toLowerCase() + (c.st !== c.style ? ', porque estás en números rojos' : ''))}${L(HOMEN[c.home][0], (c.hip ? 'Hipoteca y recibos: quedan ' + mhip(c.hm) : HOMEN[c.home][1]), c.hc, z.hc, '−', c.home === 'fam' ? 'Lo que aportas en casa' : E.HOME[c.home].own ? 'Tu mitad de la hipoteca, luz, comunidad e impuestos' : 'Tu parte del alquiler y los recibos')}${c.small ? L('👶', c.small === 1 ? 'Un hijo' : c.small + ' hijos', c.kc, z.kc, '−', 'Tu mitad de lo que cuesta criarlos, hasta los 22 años') : ''}${c.car ? L(c.car === 1 ? '🚗' : '🔌', c.car === 1 ? 'Coche de gasolina' : 'Coche eléctrico', c.carC, z.carC, '−', 'Seguro, taller y ' + (c.car === 1 ? 'gasolina' : 'luz') + '. Sube y baja con la energía') : ''}${c.dom ? L('🧹', 'Servicio doméstico', c.domC, z.domC, '−', 'Tu mitad. Cambia con el salario mínimo') : ''}${c.seg ? L('🩺', 'Seguro médico', c.segC, z.segC, '−', 'Más caro con la edad') : ''}${c.cc || z.cc ? L('🤲', c.need === 'tu' ? 'Tus cuidados' : 'Cuidados de tus padres', c.cc, z.cc, '−', c.plaza ? 'Con plaza pública: pagas una parte' : 'Sin plaza pública: pagas la residencia') : ''}${c.nf2 ? L('🏘️', (c.nf2 === 1 ? 'Piso alquilado' : c.nf2 + ' pisos alquilados') + (c.fm.length ? ': quedan ' + c.fm.map(n => nf(n)).join(' y ') + ' meses de hipoteca' : ''), c.fl, z.fl, '', 'Lo que te pagan menos hipoteca y gastos') : ''}${c.div || z.div ? L('🏭', 'Tu empresa te paga', c.div, z.div, '', 'Un 2 % de lo que vale, cada año') : ''}
+   ${L('👛', G.retired ? 'Pensión neta' : 'Sueldo neto', I, Z, '', 'Repartido en 12 meses')}${L(STYN[c.st][0], 'Gastos del día a día', c.gen, z.gen, '−', 'Comida, ropa, transporte y ocio. Ritmo: ' + lo(STYN[c.st][1]) + (c.st !== c.style ? ', porque estás en números rojos' : ''))}${L(HOMEN[c.home][0], (c.hip ? 'Hipoteca y recibos: quedan ' + mhip(c.hm) : HOMEN[c.home][1]), c.hc, z.hc, '−', c.home === 'fam' ? 'Lo que aportas en casa' : E.HOME[c.home].own ? 'Tu mitad de la hipoteca, luz, comunidad e impuestos' : 'Tu parte del alquiler y los recibos')}${c.small ? L('👶', c.small === 1 ? 'Un hijo' : c.small + ' hijos', c.kc, z.kc, '−', 'Tu mitad de lo que cuesta criarlos, hasta los 22 años') : ''}${c.car ? L(c.car === 1 ? '🚗' : '🔌', c.car === 1 ? 'Coche de gasolina' : 'Coche eléctrico', c.carC, z.carC, '−', 'Seguro, taller y ' + (c.car === 1 ? 'gasolina' : 'luz') + '. Sube y baja con la energía') : ''}${c.dom ? L('🧹', 'Servicio doméstico', c.domC, z.domC, '−', 'Tu mitad. Cambia con el salario mínimo') : ''}${c.seg ? L('🩺', 'Seguro médico', c.segC, z.segC, '−', 'Más caro con la edad') : ''}${c.cc || z.cc ? L('🤲', c.need === 'tu' ? 'Tus cuidados' : 'Cuidados de tus padres', c.cc, z.cc, '−', c.plaza ? 'Con plaza pública: pagas una parte' : 'Sin plaza pública: pagas la residencia') : ''}${c.nf2 ? L('🏘️', (c.nf2 === 1 ? 'Piso alquilado' : c.nf2 + ' pisos alquilados') + (c.fm.length ? ': quedan ' + c.fm.map(n => nf(n)).join(' y ') + ' meses de hipoteca' : ''), c.fl, z.fl, '', 'Lo que te pagan menos hipoteca y gastos') : ''}${c.div || z.div ? L('🏭', 'Tu empresa te paga', c.div, z.div, '', 'Un 2 % de lo que vale, cada año') : ''}
    ${c.self ? `<div class="alert">${em('🤲')} Tus padres necesitan ayuda y no hay plaza pública. Los cuidas tú: trabajas menos y ganas un 10 % menos.</div>` : c.need === 'tu' && !c.plaza && !c.cui ? `<div class="alert bad">${em('🤲')} Necesitas cuidados y estás en lista de espera.</div>` : ''}
    <div class="lrow tot">${em(left >= 0 ? '🐷' : '🆘')}<span>${left >= 0 ? 'Te sobra' : 'Te falta'}</span><b style="${left < 0 ? 'color:var(--mal)' : ''}">${mes(Math.abs(left))}</b><small class="${Math.abs(left - zl) < 6 ? 'muted' : left > zl ? 'up' : 'dn'}">${Math.abs(left - zl) < 6 ? '=' : sg(Math.round((left - zl) / 12), 0) + ' €'}</small></div>
    ${j.cash.sav < 0 ? `<div class="alert bad">${em('🆘')} Debes ${eur(-j.cash.sav)}. Vives con lo justo y pagas un 7 % de intereses. Si la deuda crece, tendrás que irte a algo más barato.</div>` : ''}</section>`;
@@ -906,14 +916,14 @@ function rentaHTML(j, r) { // la declaración del último año
    ${has && can ? `<div class="lch sp" style="margin-top:12px">${[[0, '✅', 'Declararlo todo', 'Duermes tranquilo'], [1, '🙈', 'Ocultar una parte', 'Pagas menos. Cada año hay un ' + nf(c.pi * 100) + ' % de riesgo de inspección, y la multa es el doble']].map(o => { const on = c.fis === o[0] && !ev, p = ev && ev.v === o[0]; return `<button data-sp="${p ? 'fis:undo' : 'fis:' + o[0]}" class="${on ? 'on' : p ? 'pend' : ''}" ${on ? 'disabled' : ''}>${em(o[1])}<b>${o[2]}</b><small>${o[3]}</small><i>${on ? 'Ahora' : p ? 'Desde ' + (G.year + 1) + ' · deshacer' : ''}</i></button>`; }).join('')}</div>` : ''}</section>`;
 }
 const BETN = { ext: ['🌍', 'Salir a otros países', 'Abres en medio mundo'], ia: ['🤖', 'Apostar por robots e inteligencia artificial', 'O te comes el mercado o te come él'], coh: ['🚀', 'Fabricar cohetes', 'Una locura. Es el camino a lo más alto'] };
-const rich = (K, k) => { if (K < 1e5 * k) return ''; const f = v => { const r = v * k / K; return r <= 1 ? '✅ superado' : 'te falta multiplicarla por ' + nf(r, r < 10 ? 1 : 0); }; return `<p class="small muted b" style="margin:10px 0 0">${em('👑')} Amancio Ortega, el más rico de España (en ${G.year} serían ${eur(1.252e11 * k)}): ${f(1.252e11)}<br>${em('🚀')} Elon Musk, el más rico del mundo (en ${G.year} serían ${eur(8.8e11 * k)}): ${f(8.8e11)}</p>`; };
+const rich = (K, k) => { if (K < 1e5 * k) return ''; const f = v => { const r = v * k / K; return r <= 1 ? '✅ superado' : 'te falta multiplicarla por ' + nf(r, r < 10 ? 1 : 0); }; return `<p class="small muted b" style="margin:10px 0 0">${em('👑')} ${E.cty().es ? 'Amancio Ortega, el más rico de España' : 'La mayor fortuna de España, como referencia'} (en ${G.year} serían ${eur(1.252e11 * k)}): ${f(1.252e11)}<br>${em('🚀')} Elon Musk, el más rico del mundo (en ${G.year} serían ${eur(8.8e11 * k)}): ${f(8.8e11)}</p>`; };
 const betSay = b => (b.m < 1 ? 'tu apuesta de ' : '¡aciertas con ') + { ext: 'salir a otros países', ia: 'los robots', coh: 'los cohetes' }[b.v] + (b.m < 1 ? ' fracasa y la empresa pierde un ' + nf((1 - b.m) * 100) + ' %' : ' y la empresa se multiplica por ' + nf(b.m, b.m % 1 ? 1 : 0) + '!');
 const betOpen = () => (G.me || []).find(e => e.k === 'bet' && e.y < G.year && e.y + 3 >= G.year); // aún sin resultado
 function stageHTML(j, I) {
   const c = I.c, K = j.cash.K, x = K / I.k, st = E.stageOf(x), i = E.STAGE.indexOf(st), nx = E.STAGE[i + 1], gp = j.cash.last ? j.cash.last.g : 0;
-  return `<div class="mag"><span class="em">${st[1]}</span><div><small>Nivel de tu empresa</small><b>${st[2]}</b><div class="magb"><i style="width:${nx ? Math.max(3, Math.min(100, (Math.log10(Math.max(1e3, x)) - Math.log10(Math.max(1e3, st[0]))) / (Math.log10(nx[0]) - Math.log10(Math.max(1e3, st[0]))) * 100)) : 100}%"></i></div><small>${nx ? 'Siguiente: ' + nx[2] + ', con ' + eur(nx[0] * I.k) : 'No hay nadie por encima'}</small></div><div><b>${eur(K)}</b><small class="${gp >= 0 ? 'up' : 'dn'}">${K ? 'Último año: ' + sg(gp * 100, 0) + ' %' : 'Empieza este año'}</small></div></div><p class="small muted b" style="margin:10px 0 0">${em('💶')} Has metido ${eur(j.cash.kin)} y ahora vale ${eur(K)}: ${toned((K >= j.cash.kin ? '+' : '−') + eur(Math.abs(K - j.cash.kin)), K - j.cash.kin, K - j.cash.kin)}. ${I.row && I.row.job === 'aut' ? 'La llevas tú.' : 'La lleva un encargado: crece 3 puntos menos al año que si la llevaras tú.'}</p>${rich(K, I.k)}`;
+  return `<div class="mag"><span class="em">${st[1]}</span><div><small>Nivel de tu empresa</small><b>${TX(st[2])}</b><div class="magb"><i style="width:${nx ? Math.max(3, Math.min(100, (Math.log10(Math.max(1e3, x)) - Math.log10(Math.max(1e3, st[0]))) / (Math.log10(nx[0]) - Math.log10(Math.max(1e3, st[0]))) * 100)) : 100}%"></i></div><small>${nx ? 'Siguiente: ' + TX(nx[2]) + ', con ' + eur(nx[0] * I.k) : 'No hay nadie por encima'}</small></div><div><b>${eur(K)}</b><small class="${gp >= 0 ? 'up' : 'dn'}">${K ? 'Último año: ' + sg(gp * 100, 0) + ' %' : 'Empieza este año'}</small></div></div><p class="small muted b" style="margin:10px 0 0">${em('💶')} Has metido ${eur(j.cash.kin)} y ahora vale ${eur(K)}: ${toned((K >= j.cash.kin ? '+' : '−') + eur(Math.abs(K - j.cash.kin)), K - j.cash.kin, K - j.cash.kin)}. ${I.row && I.row.job === 'aut' ? 'La llevas tú.' : 'La lleva un encargado: crece 3 puntos menos al año que si la llevaras tú.'}</p>${rich(K, I.k)}`;
 }
-const INVN = [['🏦', 'la cuenta del banco'], ['🧺', 'el fondo tranquilo'], ['📈', 'la bolsa'], ['🎰', 'criptomonedas'], ['🧾', 'Letras del Tesoro'], ['🏛️', 'deuda de España'], ['🐂', 'el Ibex 35'], ['🗽', 'el S&amp;P 500'], ['🪙', 'bitcoin']];
+const INVN = [['🏦', 'la cuenta del banco'], ['🧺', 'el fondo tranquilo'], ['📈', 'la bolsa'], ['🎰', 'criptomonedas'], ['🧾', 'deuda a un año'], ['🏛️', 'deuda del país'], ['🐂', 'la bolsa del país'], ['🗽', 'el S&amp;P 500'], ['🪙', 'bitcoin']];
 const IVS = [1, 2, 3, 4, 5, 6, 7, 8];
 function invRes(rows, from = 0) { // qué han hecho tus ahorros, año a año, desde que están donde están ahora (o desde un año)
   const P = rows.filter(r => r.y < G.year), L = P.at(-1); if (!L || !L.inv) return null; const out = [];
@@ -925,7 +935,7 @@ function potRows(rows, t, from = 0) { // años que llevas en una inversión con 
 }
 function invHTML(j, B) {
   const cl = v => v > 0 ? 'up' : v < 0 ? 'dn' : '', pc = v => sg(v * 100, 0) + ' %', E_ = v => (v > 0 ? '+' : v < 0 ? '−' : '') + eur(Math.abs(v)), O = invRes(j.cash.rows), l = j.cash.last;
-  const box = (t, L, put, val, btn) => { const N = INVN[t], z = L.at(-1), d = val - put; return `<div class="invr"><div class="row sb"><b>${em(N[0])} Tu dinero en ${N[1]}</b><span>desde ${L.length ? L[0].y : G.year}</span></div>
+  const box = (t, L, put, val, btn) => { const N = INVN[t], z = L.at(-1), d = val - put; return `<div class="invr"><div class="row sb"><b>${em(N[0])} Tu dinero en ${N[1]}</b><span>desde el año ${L.length ? L[0].y : G.year}</span></div>
    <div class="ir2 ir3"><div><small>Has invertido</small><b>${eur(put)}</b></div><div><small>Ahora vale</small><b>${eur(val)}</b></div><div><small>${d < 0 ? 'Pierdes' : 'Ganas'}</small><b class="${cl(d)}">${E_(d)}</b><span class="${cl(d)}">${put > 0 ? pc(d / put) : ''}</span></div></div>
    ${z ? `<div class="iry">${L.slice(-10).map(x => `<span class="${cl(x.r)}" ${tip('Año ' + x.y, 'Lo que hizo tu inversión ese año', E_(x.e))}><small>${x.y}</small><b>${pc(x.r)}</b></span>`).join('')}</div>` : ''}<div class="lch sp" style="margin-top:12px">${btn}</div></div>`; };
   let o = ''; if (l && l.inv && O) { const v = Math.max(0, j.cash.sav - j.cash.pt.reduce((x, y) => x + y, 0)); o += box(l.inv, O.L, Math.max(0, v - O.e), v, B('inv:0:1', '🚪', 'Salir de la inversión', 'Todo vuelve a tu cuenta del banco', { p: 'Sacas ' + eur(v), pd: 'Sacado hoy' })); }
@@ -949,7 +959,7 @@ function spendHTML(j, q) {
   const sty = Object.keys(STYN).map(v => B('life:' + v, STYN[v][0], STYN[v][1], STYN[v][2], { sel: c.style === v, p: mes(9390 * I.k * E.STYLE[v] * (c.home === 'fam' ? 0.55 : 1)) + '/mes' }));
   const on = E.lawOn(j.run.eff, G.year), Y = E.yearly(hNow(), on, I.a), FQ = E.flatQuote(hNow(), on), kids = j.cash.kids.map(b => G.year - b);
   const need = x => I.sav < x * I.k ? 'Te faltan ' + eur(x * I.k - I.sav) : '';
-  const oth = [], old = c.inv && !(evNow('inv') || {}).c, inv = []; const IVT = [[4, '🧾', 'Letras del Tesoro', 'Prestas dinero a España durante un año. Es lo más tranquilo, pero apenas gana a la subida de precios', 'De 1976 a 2025 rindieron un <b>+1 % al año</b>. Entre 2006 y 2025, un −1 %'], [5, '🏛️', 'Deuda de España', 'Bonos a 10 años. Si tus votos endeudan más al país y suben los intereses, tus bonos bajan; los años siguientes pagan más', 'De 1976 a 2025 rindió un <b>+2,6 % al año</b>. Entre 2006 y 2025, un +1,3 %'], [6, '🐂', 'Ibex 35', 'Las 35 empresas más grandes de la bolsa española', 'De 1976 a 2025 la bolsa española rindió un <b>+4,9 % al año</b>. En 2008 perdió un 36,5 % y en 2025 ganó casi un 50 % (sin quitar la inflación)'], [7, '🗽', 'S&amp;P 500', 'Las 500 empresas más grandes de Estados Unidos', 'De 1900 a 2025 la bolsa de EE. UU. rindió un <b>+6,6 % al año</b>. En 2008 perdió un 36,6 % y en 2024 ganó un 24,9 % (sin quitar la inflación)'], [8, '🪙', 'Bitcoin', 'No hay nada detrás que dé beneficios: vale lo que otros quieran pagar', 'En 2018 perdió un 73,5 %, en 2020 ganó un <b>305 %</b>, en 2022 perdió un 64,4 % y en 2026 llevaba un −49,4 % (15 de diciembre). Nadie sabe qué hará: en el juego, a la larga ganas la mitad de las veces']], ivt = ui.ivt || 4, IV = IVT.find(x => x[0] === ivt), ivE = evNow('i' + ivt), ivA = [];
+  const oth = [], old = c.inv && !(evNow('inv') || {}).c, inv = []; const IVT = [[4, '🧾', 'Deuda a un año', 'Prestas dinero al país durante un año. Es lo más tranquilo, pero apenas gana a la subida de precios', 'En España, de 1976 a 2025 rindió un <b>+1 % al año</b>. Entre 2006 y 2025, un −1 %'], [5, '🏛️', 'Deuda a 10 años', 'Bonos a 10 años. Si tus votos endeudan más al país y suben los intereses, tus bonos bajan; los años siguientes pagan más', 'En España, de 1976 a 2025 rindió un <b>+2,6 % al año</b>. Entre 2006 y 2025, un +1,3 %'], [6, '🐂', 'Bolsa del país', 'Las empresas más grandes de la bolsa nacional', 'De 1976 a 2025 la bolsa española rindió un <b>+4,9 % al año</b>. En 2008 perdió un 36,5 % y en 2025 ganó casi un 50 % (sin quitar la inflación)'], [7, '🗽', 'S&amp;P 500', 'Las 500 empresas más grandes de Estados Unidos', 'De 1900 a 2025 la bolsa de EE. UU. rindió un <b>+6,6 % al año</b>. En 2008 perdió un 36,6 % y en 2024 ganó un 24,9 % (sin quitar la inflación)'], [8, '🪙', 'Bitcoin', 'No hay nada detrás que dé beneficios: vale lo que otros quieran pagar', 'En 2018 perdió un 73,5 %, en 2020 ganó un <b>305 %</b>, en 2022 perdió un 64,4 % y en 2026 llevaba un −49,4 % (15 de diciembre). Nadie sabe qué hará: en el juego, a la larga ganas la mitad de las veces']], ivt = ui.ivt || 4, IV = IVT.find(x => x[0] === ivt), ivE = evNow('i' + ivt), ivA = [];
   if (ivE && ivE.v > 0) ivA.push(B('i' + ivt + ':' + ivE.v, IV[1], 'Inviertes ' + eur(ivE.v * I.k), 'Pulsa otra cantidad para sumar más', { pd: 'Desde hoy' }));
   { const T = Math.floor(I.sav / I.k / 1000), am = [0.25, 0.5, 1].map(f => Math.floor(T * f) * 1000), no = old ? 'Antes, sal de tu inversión de arriba' : ivE && ivE.v < 0 ? 'Acabas de sacar dinero de aquí' : '';
     am.forEach((v, i) => { if (v >= 1000 && am.indexOf(v) === i) ivA.push(B('ia' + ivt + ':' + v, ['🌱', '🪴', '🌳'][i], 'Invertir ' + eur(v * I.k) + (ivE && ivE.v > 0 ? ' más' : ''), ['Un cuarto de lo que te queda', 'La mitad de lo que te queda', 'Todo lo que te queda'][i], { p: 'Desde hoy', no })); });
@@ -980,7 +990,7 @@ function spendHTML(j, q) {
     if (n) biz.push(B('emp:-1', '👋', 'Despedir a una persona', 'Indemnización', { p: cost(E.COSTS.emp) }));
     if (n > 1) biz.push(B('emp:-' + n, '👋', 'Despedir a las ' + n + ' personas', 'Indemnización', { p: cost(E.COSTS.emp * n) })); }
   const pn = evNow('neg'); if (pn) canInv = 1;
-  if (!c.K && (!autN || pn)) [[10000, '💻', 'Tienda por internet'], [40000, '🥐', 'Bar o tienda de barrio'], [120000, '🏭', 'Taller o pequeña fábrica']].forEach(o => { const no = I.sav + (pn ? pn.v * I.k1 : 0) < o[0] * I.k1 ? 'Te faltan ' + eur(o[0] * I.k1 - I.sav - (pn ? pn.v * I.k1 : 0)) : ''; biz.push(B('neg:' + o[0], o[1], 'Montar: ' + o[2].toLowerCase(), 'Sin dejar lo que haces: lo lleva un encargado y te paga un 2 % de lo que vale al año', { p: eur(o[0] * I.k1), no })); });
+  if (!c.K && (!autN || pn)) [[10000, '💻', 'Tienda por internet'], [40000, '🥐', 'Bar o tienda de barrio'], [120000, '🏭', 'Taller o pequeña fábrica']].forEach(o => { const no = I.sav + (pn ? pn.v * I.k1 : 0) < o[0] * I.k1 ? 'Te faltan ' + eur(o[0] * I.k1 - I.sav - (pn ? pn.v * I.k1 : 0)) : ''; biz.push(B('neg:' + o[0], o[1], 'Montar: ' + lo(o[2]), 'Sin dejar lo que haces: lo lleva un encargado y te paga un 2 % de lo que vale al año', { p: eur(o[0] * I.k1), no })); });
   if (c.K > 0 && !G.retired && !(q && q.job === 'aut')) { const jn = pj && pj.v === 'aut', no = jn ? '' : pj || G.lifeY === G.year ? 'Ya has hecho un cambio en esta ronda' : !lifeCan() ? 'Primero, termina los estudios o la oposición' : '';
     biz.push(`<button ${jn ? 'disabled class="pend"' : no ? `class="no" aria-disabled="true" data-why="${esc(no)}" data-sp="neg:x"` : 'data-lch="job:aut"'}>${em('🙋')}<b>Unirte a tu negocio</b><small>Dejas tu trabajo y lo llevas tú: crece 3 puntos más cada año. Empiezas ya con clientes<br><b>${jobCmp(j, 'aut')}</b></small><i>${jn ? 'Te unes en ' + (G.year + 1) : no ? em('🔒') + ' ' + no : 'Desde ' + (G.year + 1)}</i></button>`); }
   if (canInv) { // seguir metiendo ahorros: vale con cualquier trabajo y también de jubilado, y se puede pulsar varias veces
@@ -990,7 +1000,7 @@ function spendHTML(j, q) {
     if (!put.length) put.push(B('madd:0', '🏭', 'Invertir en tu empresa', 'Mete ahorros en ella cuando quieras', { no: 'Necesitas al menos ' + cost(1000) + ' ahorrados' }));
     biz.unshift(...put); }
   const bets = []; if (c.K > 0) { const op = betOpen(), kx = j.cash.K / I.k; for (const id in E.BETS) { const o = E.betOdds(id, hNow(), on), mn = E.BETS[id][0];
-    bets.push(B('bet:' + id, BETN[id][0], BETN[id][1], BETN[id][2] + '. ' + o.map(x => nf(x[0] * 100) + ' %: ' + (x[1] < 1 ? 'pierdes ' + (x[1] === 0.5 ? 'la mitad' : 'el ' + nf((1 - x[1]) * 100) + ' %') : '×' + nf(x[1], x[1] % 1 ? 1 : 0))).join(' · '), { p: 'Te juegas toda la empresa', no: op ? 'Aún no se sabe cómo acaba tu apuesta de ' + op.y : kx < mn ? 'Tu empresa debe valer ' + cost(mn) : '' })); } }
+    bets.push(B('bet:' + id, BETN[id][0], BETN[id][1], BETN[id][2] + '. ' + o.map(x => nf(x[0] * 100) + ' %: ' + (x[1] < 1 ? 'pierdes ' + (x[1] === 0.5 ? 'la mitad' : (LANG === 'es' ? 'el ' : '') + nf((1 - x[1]) * 100) + ' %') : '×' + nf(x[1], x[1] % 1 ? 1 : 0))).join(' · '), { p: 'Te juegas toda la empresa', no: op ? 'Aún no se sabe cómo acaba tu apuesta de ' + op.y : kx < mn ? 'Tu empresa debe valer ' + cost(mn) : '' })); } }
   if (c.K > 0) biz.push(B('mag:-0.5', '💰', 'Vender la mitad de tu empresa', 'Pasa a tus ahorros, menos un 20 % de impuestos', { p: 'Unos ' + eur(j.cash.K * 0.4) }), B('mag:-1', '🏖️', 'Vender toda tu empresa', 'Se acaba el riesgo', { p: 'Unos ' + eur(j.cash.K * 0.8) }));
   const S = (e, t, L, x = '') => `<h3 class="sph">${em(e)} ${t}${x ? ' <small class="muted">' + x + '</small>' : ''}</h3><div class="lch sp">${L.join('')}</div>`;
   return `<section class="card" id="spc"><div class="row sb spbar"><h2>${em('💸')} Gastar tu dinero</h2><span class="pill ${I.sav < 0 ? 'neg' : ''}">${em('🐷')} ${I.sav < 0 ? (I.raw < 0 ? 'Debes' : 'Te pasas en') : I.pend > 0 ? 'Te quedan' : 'Tienes'} ${eur(Math.abs(I.sav))}${I.put >= 500 ? ' · ' + eur(I.put) + ' invertidos' : ''}</span></div><p class="muted b" style="margin:4px 0 0">Elige lo que quieras. Todo empieza el año que viene y puedes deshacerlo hasta que votes la última consulta.</p>
@@ -1007,7 +1017,7 @@ function lifeSvg(j, r) {
 function negHTML(j, q) { // resumen de tu negocio, debajo de la nómina
   const c = cashNow(), own = q && q.job === 'aut'; if (!c || !(j.cash.K > 0 || own)) return ''; const I = spInfo(), K = j.cash.K, t = q && q.team, sumE = k => myEv(k).filter(e => e.y < G.year).reduce((s, e) => s + e.v, 0), lv = sumE('biz'), n = t ? t.n : 0, b = betOpen();
   const L = (e, a, v, d) => `<div class="lrow w3" ${tip(a, d, '')}>${em(e)}<span>${a}</span><b>${v}</b></div>`;
-  return `<section class="card"><h2>${em('🏪')} Tu negocio</h2>${K > 0 ? stageHTML(j, I) : ''}<div style="margin-top:10px">${K > 0 ? L('🙋', 'Quién lo lleva', own ? 'Tú' : 'Un encargado', 'Si lo llevas tú, crece 3 puntos más cada año') + L('💶', 'Te paga', mes(c.div) + '/mes', 'Un 2 % de lo que vale, cada año') : ''}${own ? L('👛', 'Lo que ganas trabajando en él', mes(q.net) + '/mes', 'Ya sin impuestos ni cuota de autónomo') + L('🤝', 'Personas contratadas', n ? n + ' · ' + (t.gain >= 0 ? 'te dejan ' : 'te cuestan ') + mes(Math.abs(t.gain) * n) + '/mes' : 'Ninguna', 'Lo que ingresan menos lo que cuestan, antes de impuestos') + L('🧰', 'Web, herramientas y local', lv >= 2 ? 'Todo montado' : lv ? 'Falta el local' : 'Sin montar', 'La web da un 6 % más y el local, un 10 % más') : ''}${K > 0 ? L('💰', 'Si lo vendes hoy', eur(K * 0.8), 'Ya descontado un 20 % de impuestos') : ''}${b ? L('🎲', 'Apuesta en marcha: ' + BETN[b.v][1].toLowerCase(), 'Se sabe en ' + (b.y + 3), 'Te juegas toda la empresa') : ''}</div></section>`;
+  return `<section class="card"><h2>${em('🏪')} Tu negocio</h2>${K > 0 ? stageHTML(j, I) : ''}<div style="margin-top:10px">${K > 0 ? L('🙋', 'Quién lo lleva', own ? 'Tú' : 'Un encargado', 'Si lo llevas tú, crece 3 puntos más cada año') + L('💶', 'Te paga', mes(c.div) + '/mes', 'Un 2 % de lo que vale, cada año') : ''}${own ? L('👛', 'Lo que ganas trabajando en él', mes(q.net) + '/mes', 'Ya sin impuestos ni cuota de autónomo') + L('🤝', 'Personas contratadas', n ? n + ' · ' + (t.gain >= 0 ? 'te dejan ' : 'te cuestan ') + mes(Math.abs(t.gain) * n) + '/mes' : 'Ninguna', 'Lo que ingresan menos lo que cuestan, antes de impuestos') + L('🧰', 'Web, herramientas y local', lv >= 2 ? 'Todo montado' : lv ? 'Falta el local' : 'Sin montar', 'La web da un 6 % más y el local, un 10 % más') : ''}${K > 0 ? L('💰', 'Si lo vendes hoy', eur(K * 0.8), 'Ya descontado un 20 % de impuestos') : ''}${b ? L('🎲', 'Apuesta en marcha: ' + lo(BETN[b.v][1]), 'Se sabe en ' + (b.y + 3), 'Te juegas toda la empresa') : ''}</div></section>`;
 }
 function jobCmp(j, v) { // tu nómina de ahora frente a la que tendrías con otro trabajo
   return cache('jc_' + v, () => { const rows = me => E.working(base({ me }), j.preR, G.birth, j.Y).rows, M = G.me.filter(e => !(e.k === 'job' && e.y === G.year)), a = rows(M).find(r => r.y === G.year + 1), b = rows([...M, { y: G.year, k: 'job', v }]).find(r => r.y > G.year && r.job === v && r.g > 0);
@@ -1091,7 +1101,7 @@ function balanzaSVG(h) {
 function vivCard(h) {
   const v = h.viv, k = x => nf(Math.round(x)) + ' mil', mx = Math.max(v.vivir, v.hog), f = h.falta, ley = v.aFuera;
   const it = (e, x, n, d) => Math.abs(x) < 0.5 ? '' : `<div class="vi" ${tip(n, d, (x > 0 ? '+' : '−') + k(Math.abs(x)) + ' casas')} data-e="${e}">${em(e)}<b class="${x > 0 ? 'up' : 'dn'}">${x > 0 ? '+' : '−'}${k(Math.abs(x))}</b><small>${n}</small></div>`;
-  return `<section class="card viv"><div class="row sb"><h2>${em('🏠')} Viviendas</h2><span class="pill" ${tip('Todas las casas de España', 'Incluye las habitadas, las vacías, las segundas residencias y las turísticas', nf(v.tot / 1000, 1) + ' M')}>${nf(v.tot / 1000, 1)} millones en total</span></div>
+  return `<section class="card viv"><div class="row sb"><h2>${em('🏠')} Viviendas</h2><span class="pill" ${tip('Todas las casas del país', 'Incluye las habitadas, las vacías, las segundas residencias y las turísticas', nf(v.tot / 1000, 1) + ' M')}>${nf(v.tot / 1000, 1)} millones en total</span></div>
    <div class="vg"><div><span class="f vn">${nf(v.vivir / 1000, 2)} M</span><small>casas para vivir</small></div>
    <div class="vb"><div ${tip('Casas para vivir', 'Todas menos vacías, segundas residencias (' + nf(v.vac / 1000, 1) + ' M) y turísticas (' + k(v.tur) + ')', nf(v.vivir / 1000, 2) + ' M')}><i style="width:${v.vivir / mx * 100}%;background:var(--bien)"></i><span>Casas</span></div><div ${tip('Hogares que necesitan casa', 'También cuenta a quien querría independizarse y no puede', nf(v.hog / 1000, 2) + ' M')}><i style="width:${v.hog / mx * 100}%;background:var(--mal)"></i><span>Hogares</span></div></div>
    <button class="vf ${f > 0 ? 'dn' : 'up'}" ${metTip('falta', ppl(Math.abs(f)))} data-act="sheet"><span class="f vn">${ppl(Math.abs(f))}</span><small>${f > 0 ? 'casas que faltan' : 'casas de sobra'}</small></button></div>
@@ -1104,7 +1114,7 @@ function paisHTML(h) {
   const SC = { red: 'var(--mal)', amb: 'var(--aviso)', ok: 'var(--bien)' };
   const sys = [
     ['🤲', 'Cuidados', nf(h.waitlist / 1000) + ' k en espera', sem(h.waitlist, 200000, 350000), 'waitlist', 'Mayores esperando ayuda de dependencia'],
-    ['⭐', 'Bruselas', ['Semáforo rojo', 'Semáforo ámbar', 'Semáforo verde'][h.credib], ['red', 'amb', 'ok'][h.credib], 'deficit', 'La Comisión Europea vigila tu déficit y tu deuda'],
+    ['⭐', 'Acreedores', ['Semáforo rojo', 'Semáforo ámbar', 'Semáforo verde'][h.credib], ['red', 'amb', 'ok'][h.credib], 'deficit', 'Quienes prestan dinero al país vigilan tu déficit y tu deuda'],
     ['⚖️', 'Desigualdad', 'Gini ' + nf(h.gini, 2), sem(h.gini, 0.31, 0.34), 'gini', 'Cuánto se reparte la riqueza'],
     ['🌳', 'Territorio', nf(h.rural) + ' % rural', sem(h.rural, 12, 14, true), null, 'Población que vive en pueblos'],
     ['🕶️', 'Sumergida', nf(h.shadow) + ' % del PIB', sem(h.shadow, 14, 18), 'shadow', 'Trabajo que no cotiza'],
@@ -1139,7 +1149,7 @@ const BROWS = [
   ['car', '🛣️', 'Carreteras y trenes', 'Más empleo y riqueza en unos 5 años', 'Ahorro rápido; luego el país se atasca', 'W'],
   ['cie', '🔬', 'Ciencia, energía y empresas', 'Más riqueza dentro de unos 10 años', 'El país produce menos con el tiempo', 'Y'],
   ['seg', '👮', 'Policía, bomberos y justicia', 'La gente se siente más segura', 'Peor ánimo', 'PW'],
-  ['def', '🛡️', 'Defensa', 'Protege algo frente a crisis de suministros. Llegar al 2 % del PIB es subir un 120 %', 'Ahorra, con algo más de riesgo fuera', ''],
+  ['def', '🛡️', 'Defensa', 'Protege algo frente a crisis de suministros', 'Ahorra, con algo más de riesgo fuera', ''],
   ['amb', '🌳', 'Medio ambiente', 'Menos daños por el clima', 'Más daños por calor, sequía y riadas', ''],
   ['adm', '🏛️', 'Administración y otros', 'Las leyes y obras se cumplen mejor y hay menos fraude', 'Ahorra, pero todo se ejecuta peor', ''],
 ];
@@ -1198,17 +1208,17 @@ const budCls = (k, v) => !v ? 'muted' : (k === 'imp' ? v > 0 : v < 0) ? 'dn' : '
 function presuHTML(h) {
   const d = budDraft(), on = budOn();
   const fix = (e, n, v, t, c = '') => `<div class="brow fx ${c}" ${tip(n, t, nf(Math.abs(v), 1) + ' % del PIB')} data-e="${e}"><span class="bi em">${e}</span><div class="bn"><b>${n}</b><small>${v < 0 ? '−' : ''}${M_(Math.abs(v), h)}</small></div><div class="fxb"><i style="width:${Math.min(100, Math.abs(v) / 20 * 100)}%"></i></div><span class="bp muted">🔒</span></div>`;
-  const dp = x => Math.min(100, x / 260 * 100);
-  return `<section class="card"><div class="row sb"><h2>${em('💰')} El presupuesto de España · ${G.year}</h2><span class="pill">${on ? 'Mueve las barras y pulsa «Aprobar»' : G.phase === 'dilemma' ? 'Primero, el dilema' : 'Solo para mirar'}</span></div>
+  const dp = x => Math.min(100, x / (E.DEFAULT_AT * 1.04) * 100);
+  return `<section class="card"><div class="row sb"><h2>${em('💰')} Presupuesto · ${CN()} · ${G.year}</h2><span class="pill">${on ? 'Mueve las barras y pulsa «Aprobar»' : G.phase === 'dilemma' ? 'Primero, el dilema' : 'Solo para mirar'}</span></div>
     <div id="btop">${budTop(d, h)}</div>
-    <div class="dmet" ${tip('Deuda: ' + nf(h.debt) + ' % del PIB', 'Con ' + 125 + ' % empiezan los recortes forzosos, con ' + E.RESC_ON + ' % llega el rescate y con ' + E.DEFAULT_AT + ' % el país quiebra', 'Interés: ' + nf(h.i, 1) + ' %')} data-e="🏦"><b>${em('🏦')} Deuda ${nf(h.debt)} %</b><div class="dbar"><span style="width:${dp(h.debt)}%;background:${h.debt > 180 ? 'var(--mal)' : h.debt > 125 ? 'var(--aviso)' : 'var(--bien)'}"></span>${[[125, '✂️', 'recortes'], [E.RESC_ON, '🚨', 'rescate'], [E.DEFAULT_AT, '💥', 'quiebra']].map(x => `<i style="left:${dp(x[0])}%"></i><em style="left:${dp(x[0])}%">${x[1]} ${x[0]}</em>`).join('')}</div></div></section>
+    <div class="dmet" ${tip('Deuda: ' + nf(h.debt) + ' % del PIB', 'Con ' + nf(E.CUTS_ON) + ' % empiezan los recortes forzosos, con ' + nf(E.RESC_ON) + ' % llega el rescate y con ' + nf(E.DEFAULT_AT) + ' % el país quiebra', 'Interés: ' + nf(h.i, 1) + ' %')} data-e="🏦"><b>${em('🏦')} Deuda ${nf(h.debt)} %</b><div class="dbar"><span style="width:${dp(h.debt)}%;background:${h.debt > E.RESC_ON ? 'var(--mal)' : h.debt > E.CUTS_ON ? 'var(--aviso)' : 'var(--bien)'}"></span>${[[E.CUTS_ON, '✂️', 'Recortes'], [E.RESC_ON, '🚨', 'Rescate'], [E.DEFAULT_AT, '💥', 'Quiebra']].map(x => `<i style="left:${dp(x[0])}%"></i><em style="left:${dp(x[0])}%">${x[1]} ${nf(x[0])}</em>`).join('')}</div></div></section>
    ${on ? `<button class="mo vprev" data-act="verprev"><span>${em('🔮')}<small>Ver qué cambia</small></span></button>` : ''}
    ${h.fund > 0.5 ? `<div class="fundb" ${tip('Fondo de ahorro', 'Con la deuda a cero, lo que sobra se ahorra y crece un 3 % al año, además de los precios. Si un año falta dinero, sale de aquí antes de pedir prestado', M_(h.fund, h))} data-e="🌱">${em('🌱')}<div><b>Fondo de ahorro: ${M_(h.fund, h)}</b><span>Es el ${nf(h.fund)} % del PIB. Este año pone ${M_(h.fundUse, h)} para las pensiones. Mientras haya fondo, las barras de gasto llegan más lejos.</span></div></div>` : ''}
-   ${h.resc ? `<div class="lockb">${em('🚨')}<div><b>España está rescatada</b><span>Las subidas de gasto no valen y las leyes caras van a la mitad. Baja la deuda del ${E.RESC_OFF} % para volver a decidir.</span></div></div>` : ''}
+   ${h.resc ? `<div class="lockb">${em('🚨')}<div><b>El país está rescatado</b><span>Las subidas de gasto no valen y las leyes caras van a la mitad. Baja la deuda del ${nf(E.RESC_OFF)} % para volver a decidir.</span></div></div>` : ''}
    ${modCard()}
    <section class="card"><h2 style="font-size:21px">${em('🪙')} De dónde sale el dinero</h2><div class="bgrid one">${budRow(['imp', '🧾', 'Impuestos', 'Entra más dinero, pero enfada a todos, sobre todo a quien trabaja, y frena la economía', 'La gente está más contenta, pero entra menos dinero', ''], d, h)}${fix('👷', 'Cotizaciones', h.contrib + h.meiRev, 'Lo que pagan trabajadores y empresas para las pensiones. Cambia con el empleo y con tus votos')}${h.fund > 0.5 ? fix('🌱', 'Fondo de ahorro', h.fundUse, 'Cada año pone un 3 % de lo ahorrado para pagar pensiones. Hay ahorrados ' + M_(h.fund, h)) : ''}</div></section>
    <section class="card"><h2 style="font-size:21px">${em('💸')} En qué se gasta</h2><div class="bgrid">${BROWS.map(r => budRow(r, d, h)).join('')}${fix('🏦', 'Intereses de la deuda', h.interest, 'No se puede tocar: solo baja si baja la deuda. Interés medio: ' + nf(h.i, 1) + ' %')}${fix('📜', 'Leyes que has votado', h.laws, h.laws < 0 ? 'Tus votos ahorran dinero' : 'Lo que cuestan tus votos en Decidir')}${h.aust > 0.05 ? fix('✂️', 'Recortes forzosos', -h.aust, 'Con tanta deuda, todas las barras bajan solas alrededor de un ' + nf(1.6 * h.aust) + ' %', 'cut') : ''}</div>
-    <p class="small muted" style="margin:12px 0 0">Punto de partida: gasto real de España en 2024. <a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table" target="_blank" rel="noopener">Eurostat</a>. La raya marca «como siempre». Los cambios tardan 3 años en aplicarse.</p></section>`;
+    <p class="small muted" style="margin:12px 0 0">${window.INICIO[WORLD.me] && !'GBR USA CAN MEX CHL BRA MAR CHN IND JPN KOR AUS TUR'.includes(WORLD.me) || E.cty().es ? 'Punto de partida: gasto real del país en 2024. <a href="https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table" target="_blank" rel="noopener">Eurostat</a>.' : 'Punto de partida: gasto del país, aproximado.'} La raya marca «como siempre». Los cambios tardan 3 años en aplicarse.</p></section>`;
 }
 function budProj(d) {
   const mk = JSON.stringify(d), m = cache('bp', () => ({})); if (m[mk]) return m[mk];
@@ -1271,7 +1281,7 @@ const modDec = id => mkDec(id, G.phase === 'crisis' ? { cri: 1 } : modCalm() ? {
 function modWhy(m) { // por qué no se puede aprobar ahora
   if (modNow()) return 'Ya hiciste la gran reforma en ' + modNow().year; if (!budOn() && G.phase !== 'crisis') return G.phase === 'dilemma' ? 'Primero, resuelve el dilema' : 'Ahora no se puede cambiar';
   const bk = forced() ? [] : modCalm() ? lockedGroups() : blockers(m); if (bk.length) return 'Perjudica a ' + listTxt(bk.map(g => g.los)) + ', con el ánimo a cero';
-  if (inRescue() && m.id !== 'mod_noc') return 'España está rescatada: no puede pagar este cambio'; return '';
+  if (inRescue() && m.id !== 'mod_noc') return 'El país está rescatado: no puede pagar este cambio'; return '';
 }
 function modProj(id) {
   const m = cache('mp', () => ({})); if (m[id]) return m[id];
@@ -1291,10 +1301,10 @@ function modeloHTML() {
    ${modNow() ? '' : `<div class="modm ${modCalm() ? 'a' : 'g'}">${G.phase === 'crisis' ? em('🚨') + ' <b>En plena crisis:</b> la gente lo entiende y se enfada la mitad, pero hay menos dinero para pagarlo.' : modCalm() ? em('😠') + ' <b>Todavía no se ve el problema:</b> si cambias ahora, los tres grupos se enfadan más. A cambio, el modelo tiene más años para funcionar.' : em('⚖️') + ' <b>Las pensiones no cuadran:</b> la gente ya ve que hace falta un cambio.'}</div>`}
    <div class="mods" role="radiogroup" aria-label="Modelos">${D.MODELS.map(x => `<button class="mod" role="radio" aria-checked="${x.id === id}" data-mod="${x.id}"><span class="em">${x.em}</span><b>${x.ti}</b><small>${x.pa}${x.id === c.id ? ' · en vigor' : ''}</small></button>`).join('')}</div>
    <div class="modg"><div><h2>${m.ti} · ${m.pa}</h2><p style="font-size:18px">${m.x}</p>
-     <h3>${em('🌱')} Por qué nació: ${m.why.toLowerCase()}</h3><p>${m.or}</p>
+     <h3>${em('🌱')} Por qué nació: ${lo(m.why)}</h3><p>${m.or}</p>
      <h3>${em('🌍')} Qué pasó de verdad</h3><p>${m.re}${m.es ? ' ' + m.es : ''}</p>
      <p class="small muted">${m.src.map(s => `<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join(' · ')}</p></div>
-    <div class="modr"><h2 style="font-size:21px">${same ? 'Si sigues como ahora' : 'Si España cambia ahora'}</h2>
+    <div class="modr"><h2 style="font-size:21px">${same ? 'Si sigues como ahora' : 'Si el país cambia ahora'}</h2>
      ${m.ch ? `<ul>${m.ch.map(t => `<li class="${t[0] === '▲' ? 'up' : 'dn'}">${t}</li>`).join('')}</ul>` : ''}
      <div class="btab"><span></span><span class="muted">${p.y1}</span><span class="muted">${p.y2}</span>${row('🧓', 'Gasto en pensiones', h => h.penSpend, 1, -1, ' %')}${row('👷', 'Cotizaciones', h => h.contrib, 1, 1, ' %')}${row('🏦', 'Deuda', h => h.debt, 0, -1, ' %')}${row('✂️', 'Recortes forzosos', h => h.aust, 1, -1, '')}${row('👵', 'Pobreza de mayores', h => h.poverty, 0, -1, ' %')}</div>
      <div class="modp"><span>${em('🏖️')} Tu primera pensión</span><b class="f">${nf(p.j.pen)} €</b><small>${G.retired ? 'Ya estás jubilada o jubilado: tu pensión no cambia de modelo' : same ? 'al mes' : `al mes · <span class="${dp > 0 ? 'up' : 'dn'}">${sg(Math.round(dp), 0)} €</span>${p.j.privSup > 1 ? ` · ${nf(p.j.privSup)} € salen de tu ahorro` : ''}`}</small></div>
@@ -1334,7 +1344,7 @@ const prevBtn = () => { // móvil: resumen de lo que cambia, junto al botón de 
   const d = preview(ui.sel).ds, m = (d[0] + d[1]) / 2; return `<span><b class="${Math.abs(m) < 0.05 ? '' : m > 0 ? 'up' : 'dn'}">🏅 ${Math.abs(m) < 0.05 ? '=' : sg(m, 1)}</b><small>Ver qué cambia</small></span>`;
 };
 function lockBanner() {
-  const L = lockedGroups(); const rb = inRescue() ? `<div class="lockb">${em('🚨')}<div><b>España está rescatada</b><span>La deuda es del ${nf(hNow().debt)} % del PIB. No puedes aprobar nada que cueste dinero hasta que baje del ${E.RESC_OFF} %. Mira el presupuesto.</span></div><button class="btn" style="flex:none;white-space:nowrap;color:var(--tinta)" data-tab="presu">Ver presupuesto</button></div>` : '';
+  const L = lockedGroups(); const rb = inRescue() ? `<div class="lockb">${em('🚨')}<div><b>El país está rescatado</b><span>La deuda es del ${nf(hNow().debt)} % del PIB. No puedes aprobar nada que cueste dinero hasta que baje del ${nf(E.RESC_OFF)} %. Mira el presupuesto.</span></div><button class="btn" style="flex:none;white-space:nowrap;color:var(--tinta)" data-tab="presu">Ver presupuesto</button></div>` : '';
   if (!L.length) return rb;
   return rb + `<div class="lockb">${em('🔒')}<div><b>${cap(listTxt(L.map(g => g.los)))} no aguantan más</b><span>Su ánimo ha llegado a cero. No puedes votar nada que les perjudique hasta que vuelva a ${FREE}.</span></div><span class="lg">${L.map(g => em(g.e) + '<b>' + nf(hNow()[g.m]) + '</b>').join('')}</span></div>`;
 }
@@ -1359,9 +1369,9 @@ function optCard(o, i, fk) {
    <h3>${esc(o.ti)}</h3><div class="efs">${chipsOf(o)}</div>
    ${on ? `<div class="lockt on" ${tip('Ya está en vigor', 'La aprobaste antes y sigue funcionando', 'Repetirla no suma')} data-e="✅">${em('✅')} Ya está en vigor</div>` : ''}
    ${bk.length ? `<div class="lockt" ${tip('Bloqueada', 'Perjudica a ' + listTxt(bk.map(g => g.los)) + ', que tienen el ánimo a cero', 'Se libera cuando vuelva a ' + FREE)} data-e="🔒">${em('🔒')} Perjudica a ${listTxt(bk.map(g => g.los))}</div>` : ''}
-   ${rs ? `<div class="lockt" ${tip('País rescatado', 'Cuesta dinero y nadie nos presta más', 'Se libera cuando la deuda baje del ' + E.RESC_OFF + ' %')} data-e="🚨">${em('🚨')} No hay dinero: país rescatado</div>` : ''}
+   ${rs ? `<div class="lockt" ${tip('País rescatado', 'Cuesta dinero y nadie nos presta más', 'Se libera cuando la deuda baje del ' + nf(E.RESC_OFF) + ' %')} data-e="🚨">${em('🚨')} No hay dinero: país rescatado</div>` : ''}
    ${o.f === 'N' || on ? '' : `<div class="cost ${co > 0.02 ? 'dn' : co < -0.02 ? 'up' : ''}" ${tip(co > 0.02 ? 'Lo que cuesta' : co < -0.02 ? 'Lo que mejora las cuentas' : 'Casi gratis', 'De media al año, en los próximos 12 años. Cuenta también lo que cambia en impuestos y empleo', sg(co, 2) + ' pts del PIB')} data-e="💸">${co > 0.02 ? em('💸') + ' Cuesta ' + Meur(co * hNow().gdp / 100 / 1e6) + '/año' : co < -0.02 ? em('🪙') + ' Ahorra ' + Meur(-co * hNow().gdp / 100 / 1e6) + '/año' : em('🪙') + ' Casi no cuesta'}</div>`}
-   ${kh.length ? `<div class="known" ${tip('Efecto descubierto', kh[0], 'Ya lo viste pasar en esta partida')}>${em('🔍')} ${esc(kh[0])}</div>` : o.f !== 'N' && topHid(o) ? `<div class="hidw" ${tip('Lo que no se cuenta', 'No es seguro que ocurra. Pulsa ? para ver qué pasó en otros sitios', nf(topHid(o).p * 100) + ' % de probabilidad en el juego')} data-e="🕵️">${em('🕵️')} Puede pasar: ${esc(topHid(o).t.charAt(0).toLowerCase() + topHid(o).t.slice(1))}</div>` : ''}
+   ${kh.length ? `<div class="known" ${tip('Efecto descubierto', kh[0], 'Ya lo viste pasar en esta partida')}>${em('🔍')} ${esc(kh[0])}</div>` : o.f !== 'N' && topHid(o) ? `<div class="hidw" ${tip('Lo que no se cuenta', 'No es seguro que ocurra. Pulsa ? para ver qué pasó en otros sitios', nf(topHid(o).p * 100) + ' % de probabilidad en el juego')} data-e="🕵️">${em('🕵️')} Puede pasar: ${esc(lo1(topHid(o).t))}</div>` : ''}
    <div class="ft"><span ${tip('Retraso', 'Años hasta notar todo el efecto', lag ? lag + ' años' : 'inmediato')} data-e="⏳">${em('⏳')} ${lag ? lag + ' año' + (lag > 1 ? 's' : '') : '—'}</span>
    <span class="risk" ${tip('Riesgo de ejecución', 'Aprobar no es cumplir: obras y gestión fallan más que una ley', ['', 'Bajo', 'Medio', 'Alto'][risk])} data-e="🔨">${em('🔨')} ${o.f === 'N' ? '—' : '●'.repeat(risk)}</span>
    ${o.legal ? `<span ${tip('Podría ser recurrida', 'Puede chocar con la Constitución o la UE. Cada año puede anularse', '12 % al año')} data-e="🧑‍⚖️">${em('🧑‍⚖️')}</span>` : ''}</div></div>`;
@@ -1376,7 +1386,7 @@ function realHTML(oid) {
   return `<section class="real ${K[2]}"><div class="row sb"><b>${em('🌍')} En la vida real</b><span class="rk">${em(K[0])} ${K[1]}</span></div>
    ${r.d ? `<div class="rd">${esc(r.d)}</div>` : ''}${r.a ? `<div><b>${/\d/.test(r.a) || ['recortes', 'regulariza', 'guarde'].includes(oid) ? 'Se esperaba' : 'Se buscaba'}:</b> ${esc(r.a)}</div>` : ''}<div>${r.a ? '<b>Pasó:</b> ' : ''}${esc(r.r)}</div>
    ${r.o ? `<div class="ro ${r.o.n}"><b>${em('🕵️')} Lo que no se contó:</b> ${esc(r.o.t)}.${r.o.n === 'n' ? '' : ` <span class="ok">${em(OCK[r.o.n][0])} ${OCK[r.o.n][1]}</span>`}${r.o.u.length && r.o.u !== r.u ? ` <span class="small">${realLinks(r.o)}</span>` : ''}</div>` : ''}
-   ${r.j ? `<div class="rj">${em('🎮')} En el juego: ${esc(r.j.charAt(0).toLowerCase() + r.j.slice(1))}</div>` : ''}${r.u.length ? `<div class="small">${realLinks(r)}</div>` : ''}</section>`;
+   ${r.j ? `<div class="rj">${em('🎮')} En el juego: ${esc(lo1(r.j))}</div>` : ''}${r.u.length ? `<div class="small">${realLinks(r)}</div>` : ''}</section>`;
 }
 function popHTML(oid) {
   const o = D.OPT[oid]; const p = preview(oid); const F = D.FAM[o.f];
@@ -1385,7 +1395,7 @@ function popHTML(oid) {
   const dpl = Math.min(p.jl.pen, p.jh.pen) - j0.pen, dph = Math.max(p.jl.pen, p.jh.pen) - j0.pen;
   const kh = knownHidden(oid);
   return `<div class="row"><span class="fam" style="--c:${F.c};--bg:${F.bg}">${F.n}</span><h3 style="font-size:22px">${esc(o.ti)}</h3><button class="q" data-act="closepop" aria-label="Cerrar" style="margin-left:auto;width:36px;height:36px">✕</button></div>
-   <p style="font-size:17px">${esc(o.x)}</p>
+   <p style="font-size:17px">${esc(o.x)}${!E.cty().es && / € | €\.|^€/.test(o.x) ? ' <small class="muted">(Ejemplo con cifras de España)</small>' : ''}</p>
    <div class="num">${rows.length ? rows.map(r => `<span>${ic(MET[r.k].ic)} ${MET[r.k].n}: ${rangeCol(r.k, r.lo, r.hi, p.bz)} · en ${p.hz}</span>`).join('') : '<span>Efecto pequeño en las grandes cifras</span>'}
    <span>${em('🏖️')} ${G.retired ? 'Lo que te queda por cobrar' : 'Tu jubilación'}: ${toned(Math.abs(dh - dl) < 1000 ? sg(Math.round(dl / 1000) * 1000, 0) + ' €' : sg(Math.round(dl / 1000) * 1000, 0) + ' a ' + sg(Math.round(dh / 1000) * 1000, 0) + ' €', Math.round(dl / 1000), Math.round(dh / 1000))} en total (${sg(dpl, 0)} a ${sg(dph, 0)} €/mes)</span>${lifeDelta(p, 1)}</div>
    ${kh.map(t => `<p class="known">${em('🔍')} Efecto conocido: ${esc(t)}</p>`).join('')}
@@ -1413,7 +1423,7 @@ function graficosHTML() {
   let why = '';
   if (k && G.year > Y0) {
     const ex = explain(k, Y0, G.year); const mx = Math.max(...ex.parts.map(p => Math.abs(p.v)), 1e-9);
-    why = `<section class="card"><h2>${em('🔍')} ¿Por qué ${ex.total >= 0 ? 'sube' : 'baja'} ${MET[k].n.toLowerCase()}?</h2><p class="muted b" style="margin:6px 0 0">${Y0} → ${G.year}: <b class="${ex.total * MET[k].g > 0 ? 'up' : 'dn'}">${fmtDelta(k, ex.total)}</b></p>
+    why = `<section class="card"><h2>${em('🔍')} ${ex.total >= 0 ? `¿Por qué sube ${lo(MET[k].n)}?` : `¿Por qué baja ${lo(MET[k].n)}?`}</h2><p class="muted b" style="margin:6px 0 0">${Y0} → ${G.year}: <b class="${ex.total * MET[k].g > 0 ? 'up' : 'dn'}">${fmtDelta(k, ex.total)}</b></p>
      <div class="contrib">${ex.parts.map(p => { const good = p.v * (MET[k].g || 1) > 0; const w = Math.abs(p.v) / mx * 50; return `${ic(p.ic)}<span ${tip(p.l, good ? 'Ha ayudado' : 'Ha empeorado la cifra', partTxt(k, p))}>${esc(p.l)}</span><b class="${good ? 'up' : 'dn'}">${partTxt(k, p).replace(p.fz ? '' : MET[k].u, '')}</b><div class="cb"><em></em><span style="${p.v >= 0 ? 'left:50%' : 'right:50%'};width:${w}%;background:${good ? 'var(--bien)' : 'var(--mal)'}"></span></div>`; }).join('')}</div></section>`;
   } else if (k) why = `<section class="card"><h2>${em('🔍')} ¿Por qué cambia?</h2><p class="muted b">Juega la primera ronda y aquí verás qué parte se debe a tus decisiones, al mundo y a la tendencia.</p></section>`;
   return `<div class="chips">${CHARTS.map(c => `<button class="chip ${ui.chart === c[0] ? 'now' : ''}" data-chart="${c[0]}">${em(c[1])} ${c[2]}</button>`).join('')}</div>
@@ -1442,16 +1452,16 @@ function drawChart() {
   const vals = [];
   for (const s of S) for (let y = x0; y <= G.year; y++) vals.push(s[1](now[y - Y0]));
   if (ghost) for (let y = x0; y <= x1; y++) vals.push(ghost[1](rf[y - Y0]));
-  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.12 || 1; lo -= pad; hi += pad;
-  const X = y => pl + (y - x0) / (x1 - x0) * (Wd - pl - pr), Yv = v => pt + (1 - (v - lo) / (hi - lo)) * (Ht - pt - pb);
+  let mn = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - mn) * 0.12 || 1; mn -= pad; hi += pad;
+  const X = y => pl + (y - x0) / (x1 - x0) * (Wd - pl - pr), Yv = v => pt + (1 - (v - mn) / (hi - mn)) * (Ht - pt - pb);
   let o = `<rect x="${X(G.year)}" y="${pt}" width="${X(x1) - X(G.year)}" height="${Ht - pt - pb}" fill="var(--sup2)" rx="8"/><text x="${(X(G.year) + X(x1)) / 2}" y="${(pt + Ht - pb) / 2}" text-anchor="middle" style="font-size:22px;font-family:Fredoka;fill:var(--fantasma)">${G.dead ? '' : '🔮 Futuro por jugar'}</text>`;
-  for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; o += `<line x1="${pl}" x2="${Wd - pr}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--linea)"/><text x="${pl - 10}" y="${Yv(v) + 5}" text-anchor="end">${nf(v, hi - lo < 5 ? 1 : 0)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = mn + (hi - mn) * i / 4; o += `<line x1="${pl}" x2="${Wd - pr}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--linea)"/><text x="${pl - 10}" y="${Yv(v) + 5}" text-anchor="end">${nf(v, hi - mn < 5 ? 1 : 0)}</text>`; }
   for (let y = x0; y <= x1; y += mb ? 20 : 10) o += `<text x="${X(y)}" y="${Ht - pb + 26}" text-anchor="middle">${y}</text>`;
   if (ghost) { let d = ''; for (let y = x0; y <= x1; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Yv(ghost[1](rf[y - Y0])).toFixed(1); o += `<path d="${d}" fill="none" stroke="var(--suave)" stroke-width="3" stroke-dasharray="8 7"/>`; }
   if (ghost && G.year < x1) { let d = ''; for (let y = G.year; y <= Math.min(x1, pj.length + Y0 - 1); y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Yv(S[0][1](pj[y - Y0])).toFixed(1); o += `<path d="${d}" fill="none" stroke="${S[0][2]}" stroke-width="2.5" stroke-dasharray="2 6" opacity=".8"/>`; }
   S.forEach(s => { let d = ''; for (let y = x0; y <= G.year; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Yv(s[1](now[y - Y0])).toFixed(1); const lv = s[1](now[G.year - Y0]); o += `<path class="ln" d="${d}" fill="none" stroke="${s[2]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(G.year)}" cy="${Yv(lv)}" r="7" fill="${s[2]}"/><text x="${X(G.year) + 12}" y="${Yv(lv) + 6}" style="fill:${s[2]};font-family:Fredoka;font-size:19px">${nf(lv, 1)}</text>`; });
   o += `<g transform="translate(${mb ? 12 : pl},20)">${S.map((s, i) => `<rect x="${lg(i)[0]}" y="${lg(i)[1] - 8}" width="22" height="6" rx="3" fill="${s[2]}"/><text x="${lg(i)[0] + 28}" y="${lg(i)[1]}" style="fill:var(--tinta)">${s[0]}</text>`).join('')}${ghost ? `<line x1="${lg(ny - 1)[0]}" x2="${lg(ny - 1)[0] + 22}" y1="${lg(ny - 1)[1] - 5}" y2="${lg(ny - 1)[1] - 5}" stroke="var(--suave)" stroke-width="3" stroke-dasharray="5 4"/><text x="${lg(ny - 1)[0] + 28}" y="${lg(ny - 1)[1]}" style="fill:var(--tinta)">Sin hacer nada</text>` : ''}</g>`;
-  svg.setAttribute('aria-label', 'Gráfico de ' + CHARTS.find(c => c[0] === ui.chart)[2].toLowerCase() + '. ' + S.map(s => `${s[0]}: ${nf(s[1](now[0]), 1)} en ${Y0} y ${nf(s[1](now[G.year - Y0]), 1)} en ${G.year}`).join('. ') + (ghost ? `. Sin hacer nada, ${ghost[0].toLowerCase()}: ${nf(ghost[1](rf[G.year - Y0]), 1)} en ${G.year}` : ''));
+  svg.setAttribute('aria-label', 'Gráfico de ' + lo(CHARTS.find(c => c[0] === ui.chart)[2]) + '. ' + S.map(s => `${s[0]}: ${nf(s[1](now[0]), 1)} en ${Y0} y ${nf(s[1](now[G.year - Y0]), 1)} en ${G.year}`).join('. ') + (ghost ? `. Sin hacer nada, ${lo(ghost[0])}: ${nf(ghost[1](rf[G.year - Y0]), 1)} en ${G.year}` : ''));
   { const ys = []; for (let y = x0; y <= G.year; y += 4) ys.push(y); const tb = $('#charttb'); if (tb) tb.innerHTML = `<table><caption>Datos del gráfico, cada cuatro años</caption><tr><th>Año</th>${S.map(s => `<th>${s[0]}</th>`).join('')}${ghost ? '<th>Sin hacer nada</th>' : ''}</tr>${ys.map(y => `<tr><th>${y}</th>${S.map(s => `<td>${nf(s[1](now[y - Y0]), 1)}</td>`).join('')}${ghost ? `<td>${nf(ghost[1](rf[y - Y0]), 1)}</td>` : ''}</tr>`).join('')}</table>`; }
   const evs = []; for (let y = x0; y <= G.year; y++) { for (const s of W[y].shocks) evs.push([y, D.SHM[s]]); for (const e of W[y].events) evs.push([y, D.EVM[e]]); }
   o += `<g class="xh" id="xh" style="display:none"><line id="xhl" y1="${pt}" y2="${Ht - pb}" stroke="var(--tinta)" stroke-width="1.5" stroke-dasharray="3 3"/><g id="xhd"></g><rect id="xhb" rx="10" fill="#1E2A4A" opacity=".95"/><text id="xht" style="fill:#fff;font-size:14px"></text></g><rect id="xhz" x="${pl}" y="${pt}" width="${Wd - pl - pr}" height="${Ht - pt - pb}" fill="transparent"/>`;
@@ -1482,11 +1492,11 @@ function drawChart() {
 function mundoHTML(h) {
   const w = h.world, p = hAt(G.year - 1).world;
   const segs = d => Math.max(0, Math.min(5, Math.round((1.6 - d) / 0.24)));
-  const lvl = d => d <= 0.8 ? 'baja' : d >= 1.2 ? 'alta' : 'media';
-  const cards = [['🛢️', 'Petróleo y gas', nf(w.oil), w.oil - p.oil, h.dep[0], 'Precio mundial de la energía (100 = normal)'], ['🌾', 'Alimentos', nf(w.food), w.food - p.food, h.dep[1], 'Precio mundial de la comida (100 = normal)'], ['🚢', 'Comercio mundial', nf(w.trade), w.trade - p.trade, h.dep[2], 'Cuánto comercia el mundo (100 = normal)'], ['📦', 'Suministros', w.supply < 0.6 ? 'Normal' : w.supply < 1.4 ? 'Tensión' : 'Rotura', w.supply - p.supply, h.dep[3], 'Chips, piezas y fletes'], ['💶', 'Tipos del BCE', nf(w.ecb, 1) + '%', w.ecb - p.ecb, h.dep[4], 'El precio del dinero en la zona euro']];
+  const lvl = d => d <= 0.8 ? 'poca' : d >= 1.2 ? 'alta' : 'media';
+  const cards = [['🛢️', 'Petróleo y gas', nf(w.oil), w.oil - p.oil, h.dep[0], 'Precio mundial de la energía (100 = normal)'], ['🌾', 'Alimentos', nf(w.food), w.food - p.food, h.dep[1], 'Precio mundial de la comida (100 = normal)'], ['🚢', 'Comercio mundial', nf(w.trade), w.trade - p.trade, h.dep[2], 'Cuánto comercia el mundo (100 = normal)'], ['📦', 'Suministros', w.supply < 0.6 ? 'Normal' : w.supply < 1.4 ? 'Tensión' : 'Rotura', w.supply - p.supply, h.dep[3], 'Chips, piezas y fletes'], ['💶', 'Tipos de interés', nf(w.ecb, 1) + '%', w.ecb - p.ecb, h.dep[4], 'El precio del dinero que fija el banco central']];
   const news = []; for (let y = G.year; y >= Y0 && news.length < 6; y--) { for (const s of W[y].shocks) news.push((FX.EMO[D.SHM[s].ic] || '🌍') + ' ' + y + ': ' + D.SHM[s].t); for (const e of W[y].events) news.push((FX.EMO[D.EVM[e].ic] || '📰') + ' ' + y + ': ' + D.EVM[e].t); }
-  news.push(`💶 El BCE fija los tipos en el ${nf(w.ecb, 2)} %`, `🛢️ Petróleo y gas: índice ${nf(w.oil)}`, `🌾 Alimentos: índice ${nf(w.food)}`);
-  const parts = [['🎯', 'Objetivo BCE', 2, '#B8BCC8'], ['🛢️', 'Energía', h.iE, '#E0533D'], ['🌾', 'Alimentos', h.iF, '#F28C28'], ['🚢', 'Comercio', h.iT, '#7E6BB5'], ['📦', 'Suministros', h.iS, '#2F7F8C'], ['🏠', 'Interna', h.iI, '#1E2A4A']];
+  news.push(`💶 El banco central fija los tipos en el ${nf(w.ecb, 2)} %`, `🛢️ Petróleo y gas: índice ${nf(w.oil)}`, `🌾 Alimentos: índice ${nf(w.food)}`);
+  const parts = [['🎯', 'Objetivo', 2, '#B8BCC8'], ['🛢️', 'Energía', h.iE, '#E0533D'], ['🌾', 'Alimentos', h.iF, '#F28C28'], ['🚢', 'Comercio', h.iT, '#7E6BB5'], ['📦', 'Suministros', h.iS, '#2F7F8C'], ['🏠', 'Interna', h.iI, '#1E2A4A']];
   const worst = cards.map((c, i) => [c, c[4] * Math.max(0, i === 2 ? -c[3] : c[3])]).sort((a, b) => b[1] - a[1])[0];
   const who = [['👴', 'Pensionistas', (h.rv - 1) * 100], ['💼', 'Trabajadores', h.realWageG * 100], ['🎒', 'Jóvenes', h.realWageG * 100 - 0.3 - Math.max(0, h.infl - 3) * 0.2]];
   const esc0 = D.TOPICS.filter(t => t.cat === 'esc').flatMap(t => t.o.filter(o => o.ef.some(f => f[0].startsWith('dep') && f[1] < 0))).slice(0, 6);
@@ -1496,7 +1506,7 @@ function mundoHTML(h) {
    <div class="split2"><section class="card"><div class="row sb"><h2>${em('🛒')} ¿De dónde viene la inflación?</h2><b class="f" style="font-size:34px">${nf(h.infl, 1)}%</b></div>
     <div class="stack">${parts.filter(x => x[2] > 0.05).map(x => `<span style="flex:${x[2]};background:${x[3]}" ${tip(x[1], 'Puntos de inflación que vienen de aquí', nf(x[2], 1) + ' pts')} data-e="${x[0]}">${x[2] > 0.4 ? em(x[0]) : ''}</span>`).join('')}</div>
     <div class="legend" style="margin-top:12px">${parts.map(x => `<span><i class="sw" style="background:${x[3]}"></i>${x[1]} ${sg(x[2], 1).replace('+', '')}</span>`).join('')}</div>
-    ${worst[1] > 2 ? `<div class="alert bad">${em('🛡️')} Escudo débil en ${worst[0][1].toLowerCase()}: dependencia ${nf(worst[0][4], 1)}. Este golpe te cuesta inflación y empleo.</div>` : `<div class="alert good">${em('🛡️')} Ningún golpe exterior grave este año.</div>`}</section>
+    ${worst[1] > 2 ? `<div class="alert bad">${em('🛡️')} Escudo débil en ${lo(worst[0][1])}: dependencia ${nf(worst[0][4], 1)}. Este golpe te cuesta inflación y empleo.</div>` : `<div class="alert good">${em('🛡️')} Ningún golpe exterior grave este año.</div>`}</section>
    <section class="card"><h2>${em('💸')} ¿Quién la paga?</h2>${who.map(w => `<div class="row sb" style="font-size:19px;margin-top:14px" ${tip(w[1], 'Cambio de poder de compra este año: cuánto más (o menos) pueden comprar', sg(w[2], 1) + ' %')}><span class="row">${em(w[0])} <b>${w[1]}</b></span><b class="${w[2] < -0.05 ? 'dn' : w[2] > 0.05 ? 'up' : 'muted'}">${w[2] < -0.05 ? '▼' : w[2] > 0.05 ? '▲' : '='} ${nf(Math.abs(w[2]), 1)}%</b></div>`).join('')}<p class="muted b">Poder de compra este año</p></section></div>
    <section class="card"><h2>${em('🛡️')} Reforzar un escudo</h2><p class="muted b" style="margin:4px 0 8px">Propuestas que pueden salir en Decidir</p><div class="split2" style="gap:10px">${esc0.map(o => `<div class="row sb" style="background:var(--sup2);border-radius:14px;padding:12px 16px" ${tip(o.ti, o.x, D.FAM[o.f].n)}><b>${esc(o.ti)}</b><span class="fam" style="--c:${D.FAM[o.f].c};--bg:${D.FAM[o.f].bg}">${D.FAM[o.f].n}</span></div>`).join('')}</div></section>`;
 }
@@ -1525,23 +1535,23 @@ const rkEs = (y, ref) => { const L = (ref ? jubRef() : runNow()).H; return WORLD
 const rkPos = (k, y = G.year, ref = false) => WORLD.posOf(rkAll(), rkEs(y, ref), y, k);
 const RKT = ['tot', '🏆', 'Nota global', ' / 100', 0, 0, 100, 'La media de los demás apartados, todos con el mismo peso'];
 const rkV = (p, v) => p[0] === 'ener' && v < 0 ? 'Vende' : nf(v, p[4]) + p[3];
-const ord = n => n + '.ª';
+const ord = n => LANG === 'es' ? n + '.ª' : LANG === 'fr' ? n + (n === 1 ? 're' : 'e') : LANG === 'de' ? 'Platz ' + n : n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 const mvt = (a, b) => a === b ? '<span class="muted">=</span>' : a > b ? `<span class="up">▲ ${a - b}</span>` : `<span class="dn">▼ ${b - a}</span>`;
 function rankingHTML() {
   const A = rkAll(), Y = G.year, n = Object.keys(WORLD.C).length, e0 = rkEs(Y0), e1 = rkEs(Y), T = [RKT, ...WORLD.P], sel = T.find(p => p[0] === ui.rk) || RKT;
   const p0 = rkPos('tot', Y0), p1 = rkPos('tot'), pr = rkPos('tot', Y, true), first = Y === Y0;
   const L = WORLD.rank(A, e1, Y, sel[0]), L0 = WORLD.rank(A, e0, Y0, sel[0]);
   const ev = Object.keys(A).flatMap(id => A[id].ev.filter(e => e[0] <= Y && e[0] > Y - 9).map(e => [e[0], id, e[1]])).sort((a, b) => b[0] - a[0]).slice(0, 7);
-  return `<h1 style="font-size:32px">${em('🏆')} España en el mundo</h1>
+  return `<h1 style="font-size:32px">${em('🏆')} ${CN()} en el mundo</h1>${CLA ? `<button class="btn jugb" data-act="jug">${em('🌍')} Clasificación de jugadores</button>` : ''}
   <section class="rkh"><div class="big">${ord(p1)}<small> de ${n}</small></div><div><div class="tri">
    <div ${tip('En ' + Y0, 'El puesto con el que recibes el país, con datos reales', '')}><small>Empezaste</small><b>${ord(p0)}</b></div>
-   <div ${tip('Sin tus votos', 'El puesto que tendría España este año si no hubieras cambiado nada', '')}><small>Sin tus votos</small><b>${ord(pr)}</b></div>
+   <div ${tip('Sin tus votos', 'El puesto que tendría el país este año si no hubieras cambiado nada', '')}><small>Sin tus votos</small><b>${ord(pr)}</b></div>
    <div ${tip('Nota global', RKT[7], '')}><small>Nota</small><b>${nf(e1.tot)} / 100</b></div></div>
-   <p class="b" style="margin:12px 0 0;font-size:17px">${first ? 'Así recibes el país. Vuelve cada ronda para ver si sube o baja.' : p1 < p0 ? 'España ha subido ' + (p0 - p1) + (p0 - p1 === 1 ? ' puesto' : ' puestos') + ' desde ' + Y0 + '.' : p1 > p0 ? 'España ha bajado ' + (p1 - p0) + (p1 - p0 === 1 ? ' puesto' : ' puestos') + ' desde ' + Y0 + '.' : 'España sigue en el mismo puesto que en ' + Y0 + '.'}${first || p1 === pr ? '' : p1 < pr ? ' Tus votos la dejan mejor que no hacer nada.' : ' Sin tus votos estaría mejor.'}</p></div></section>
+   <p class="b" style="margin:12px 0 0;font-size:17px">${first ? 'Así recibes el país. Vuelve cada ronda para ver si sube o baja.' : p1 < p0 ? 'El país ha subido ' + (p0 - p1) + (p0 - p1 === 1 ? ' puesto' : ' puestos') + ' desde ' + Y0 + '.' : p1 > p0 ? 'El país ha bajado ' + (p1 - p0) + (p1 - p0 === 1 ? ' puesto' : ' puestos') + ' desde ' + Y0 + '.' : 'El país sigue en el mismo puesto que en ' + Y0 + '.'}${first || p1 === pr ? '' : p1 < pr ? ' Tus votos lo dejan mejor que no hacer nada.' : ' Sin tus votos estaría mejor.'}</p></div></section>
   <div class="split" style="grid-template-columns:1fr 1.1fr"><section class="card"><h2>${em('📋')} Por apartados</h2><p class="muted b" style="margin:4px 0 8px">Pulsa uno para ver todos los países</p>
    ${T.map(p => { const a = rkPos(p[0], Y0), b = rkPos(p[0]); return `<button class="rkp" data-rk="${p[0]}" aria-pressed="${p === sel}" ${tip(p[2], p[7], '')}>${em(p[1])}<span><b>${p[2]}</b><small>${first ? rkV(p, e1[p[0]]) : rkV(p, e0[p[0]]) + ' → ' + rkV(p, e1[p[0]])}</small></span><span class="ps">${ord(b)}</span><span class="mv">${first ? '' : mvt(a, b)}</span></button>`; }).join('')}</section>
-   <section class="card"><h2>${em(sel[1])} ${sel[2]} en ${Y}</h2><p class="muted b" style="margin:4px 0 8px">${sel[7]}</p>
-   ${L.map(x => { const o = L0.find(q => q.id === x.id), s = sel === RKT ? x.v : WORLD.pt(sel, x.v); return `<div class="rkl ${x.id === 'ESP' ? 'es' : ''}"><span>${x.pos}</span>${flag(x.id)}<span>${WORLD.C[x.id][0]}</span><span class="bar"><i style="width:${Math.max(2, s)}%"></i></span><span class="vv">${rkV(sel, x.v).replace(' % PIB', ' %').replace(' / 100', '').replace(' / 10', '')}</span><span class="mm">${first ? '' : mvt(o.pos, x.pos)}</span></div>`; }).join('')}
+   <section class="card"><h2>${em(sel[1])} ${sel[2]} en el año ${Y}</h2><p class="muted b" style="margin:4px 0 8px">${sel[7]}</p>
+   ${L.map(x => { const o = L0.find(q => q.id === x.id), s = sel === RKT ? x.v : WORLD.pt(sel, x.v); return `<div class="rkl ${x.id === WORLD.me ? 'es' : ''}"><span>${x.pos}</span>${flag(x.id)}<span>${WORLD.C[x.id][0]}</span><span class="bar"><i style="width:${Math.max(2, s)}%"></i></span><span class="vv">${rkV(sel, x.v).replace(' % PIB', ' %').replace(' / 100', '').replace(' / 10', '')}</span><span class="mm">${first ? '' : mvt(o.pos, x.pos)}</span></div>`; }).join('')}
    ${sel[0] === 'u' ? `<p class="small b">${em('💡')} Para bajarlo: vota en «¿cómo bajamos el paro?», apuesta por la formación, sube la barra de Educación y no recortes de golpe. Los mejores países rondan el 3 o 4 %: hacen falta varias medidas a la vez.</p>` : ''}
    ${L.length < n ? '<p class="small muted">Brasil, China, India y Marruecos no salen: no tienen un dato comparable.</p>' : ''}</section></div>
   ${first ? '' : `<div class="split" style="grid-template-columns:1.1fr 1fr;align-items:start"><section class="card"><h2>${em('📈')} Tu puesto, año a año</h2>${rkSvg(n)}</section><section class="card"><h2>${em('📰')} Qué hacen los demás</h2>${ev.map(e => `<div class="rkn"><b class="muted">${e[0]}</b> ${flag(e[1])} ${em(WORLD.EV[e[2]][0])} <span><b>${WORLD.C[e[1]][0]}</b> ${WORLD.EV[e[2]][1]}</span></div>`).join('') || '<p class="muted b">Años tranquilos en el resto del mundo.</p>'}</section></div>`}
@@ -1549,12 +1559,12 @@ function rankingHTML() {
 }
 function rkSvg(n) {
   const w = FX.mob ? 380 : 620, h = 260, l = 44, r = 14, t = 14, b = 30, X = y => l + (y - Y0) / Math.max(1, G.year - Y0) * (w - l - r), Q = p => t + (p - 1) / (n - 1) * (h - t - b), D2 = ref => { let d = ''; for (let y = Y0; y <= G.year; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Q(rkPos('tot', y, ref)).toFixed(1); return d; };
-  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%" role="img" aria-label="Puesto de España cada año">${[1, 5, 10, 15, 20, 26].map(p => `<line x1="${l}" x2="${w - r}" y1="${Q(p)}" y2="${Q(p)}" stroke="var(--linea)"/><text x="${l - 8}" y="${Q(p) + 5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--suave)">${p}.ª</text>`).join('')}<text x="${l}" y="${h - 6}" font-size="14" font-weight="700" fill="var(--suave)">${Y0}</text><text x="${w - r}" y="${h - 6}" text-anchor="end" font-size="14" font-weight="700" fill="var(--suave)">${G.year}</text>
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%" role="img" aria-label="Puesto del país cada año">${[1, 5, 10, 15, 20, 26].map(p => `<line x1="${l}" x2="${w - r}" y1="${Q(p)}" y2="${Q(p)}" stroke="var(--linea)"/><text x="${l - 8}" y="${Q(p) + 5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--suave)">${LANG === 'es' ? p + '.ª' : p}</text>`).join('')}<text x="${l}" y="${h - 6}" font-size="14" font-weight="700" fill="var(--suave)">${Y0}</text><text x="${w - r}" y="${h - 6}" text-anchor="end" font-size="14" font-weight="700" fill="var(--suave)">${G.year}</text>
    <path d="${D2(true)}" fill="none" stroke="var(--suave)" stroke-width="2.500" stroke-dasharray="5 6"/><path d="${D2(false)}" fill="none" stroke="#E0533D" stroke-width="4" stroke-linejoin="round"/><circle cx="${X(G.year)}" cy="${Q(rkPos('tot'))}" r="7" fill="#E0533D"/></svg><p class="small b"><span style="color:#E0533D">━ Con tus votos</span> &nbsp; <span class="muted">┅ Sin tus votos</span></p>`;
 }
 function rankEndHTML() { // resumen al morir
   const n = Object.keys(WORLD.C).length, p0 = rkPos('tot', Y0), p1 = rkPos('tot'), pr = rkPos('tot', G.year, true), D3 = WORLD.P.map(p => [p, rkPos(p[0], Y0), rkPos(p[0])]);
-  return `<h2 style="font-size:22px;margin-top:20px">${em('🏆')} España en el mundo: ${p1 < p0 ? 'la dejas mejor' : p1 > p0 ? 'la dejas peor' : 'la dejas igual'} que como empezó</h2>
+  return `<h2 style="font-size:22px;margin-top:20px">${em('🏆')} ${CN()} en el mundo: ${p1 < p0 ? 'mejor' : p1 > p0 ? 'peor' : 'igual'} que al empezar</h2>
   <section class="rkh" style="margin-top:8px"><div class="big">${ord(p0)} → ${ord(p1)}<small> de ${n}</small></div><p class="b" style="margin:0;font-size:17px">Sin tus votos habría acabado la ${ord(pr)}.</p></section>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${D3.map(([p, a, b]) => `<div class="row sb" style="background:var(--sup2);border-radius:14px;padding:10px 14px" ${tip(p[2], p[7], '')}><span>${em(p[1])} <b>${p[2]}</b></span><span class="b">${ord(a)} → ${ord(b)} ${mvt(a, b)}</span></div>`).join('')}</div>`;
 }
@@ -1581,6 +1591,7 @@ function familiaHTML(h) {
 
 // ---------- Ventanas superpuestas ----------
 function overlayHTML(h) {
+  if (ui.modal === 'jug') return jugHTML();
   if (G.phase === 'life') return lifeAskHTML();
   if (G.phase === 'dilemma') return dilemmaHTML(h);
   if (G.phase === 'travel') return travelHTML();
@@ -1688,9 +1699,9 @@ function timeline(j, imp) { // lo más importante de tu vida, en orden
   add(Y0, '🗳️', 'Empiezas a votar con ' + (Y0 - G.birth) + ' años', 9);
   if (j.Y <= G.year) add(j.Y, '🏖️', gen('Te jubilas') + ' con ' + nf(j.pen) + ' € al mes', 9);
   add(G.year, '🕊️', 'Te despides con ' + (G.year - G.birth) + ' años', 9);
-  const m = modNow(); if (m) { used.add(m); add(m.year, D.OPT[m.id].em, 'Gran reforma: ' + D.OPT[m.id].ti.toLowerCase() + (m.cri ? ', en plena crisis' : ''), 8, 'g'); }
+  const m = modNow(); if (m) { used.add(m); add(m.year, D.OPT[m.id].em, 'Gran reforma: ' + lo(D.OPT[m.id].ti) + (m.cri ? ', en plena crisis' : ''), 8, 'g'); }
   for (const c of G.crisis || []) { const d = G.decisions.find(x => x.year === c.y && x.cri); if (d) used.add(d); if (d === m && m) continue;
-    add(c.y, '🏛️', { impago: 'El país quiebra y no paga las pensiones enteras', rescate: 'España, rescatada', agujero: 'Las pensiones no cuadran' }[c.k] + '. ' + (d ? { cri_rec: 'Recortas las pensiones', cri_imp: 'Subes cotizaciones e impuestos' }[d.id] : 'Decides aguantar'), 7, 'b'); }
+    add(c.y, '🏛️', { impago: 'El país quiebra y no paga las pensiones enteras', rescate: 'El país, rescatado', agujero: 'Las pensiones no cuadran' }[c.k] + '. ' + (d ? { cri_rec: 'Recortas las pensiones', cri_imp: 'Subes cotizaciones e impuestos' }[d.id] : 'Decides aguantar'), 7, 'b'); }
   for (let i = 1; i < H.length && H[i].y <= G.year; i++) { const a = H[i - 1], b = H[i];
     if (b.fund > 0.5 && a.fund <= 0.5 && !L.some(x => x.k === 'f')) { add(b.y, '🌱', 'Deuda a cero: nace el fondo de ahorro', 6, 'g'); L.at(-1).k = 'f'; }
     if (b.aust > 1 && a.aust <= 1 && !L.some(x => x.k === 'a')) { add(b.y, '✂️', 'Empiezan los recortes forzosos', 5, 'b'); L.at(-1).k = 'a'; } }
@@ -1706,18 +1717,19 @@ function polHTML() {
   return `<section class="polc" style="--c:${P[0].c}"><div>${head}<h2>${tie.map(p => p.n).join(' y ')}</h2><p class="b">Entre las opciones que había, coincides en un ${nf(P[0].pct)} %</p>
     <div class="spec" ${tip('Tu posición', 'Media de las propuestas que has votado', '')}><span class="em" style="left:${(pr.avg + 2) / 4 * 100}%">${G.av}</span></div><div class="row small b muted sb"><span>Izquierda</span><span>Centro</span><span>Derecha</span></div></div>
    <div>${P.map(p => `<div class="pbar"><span>${p.n}</span><div class="meter"><span style="width:${p.pct}%;background:${p.c}"></span></div><span>${nf(p.pct)} %</span></div>`).join('')}
-    <p class="small muted b" style="margin:12px 0 0">Has votado: ${['EI', 'I', 'T', 'D', 'ED', 'N'].filter(f => n[f]).map(f => n[f] + ' ' + (f === 'N' ? '«No tocar»' : (f === 'T' ? (n[f] > 1 ? 'transversales' : 'transversal') : 'de ' + D.FAM[f].n.toLowerCase()))).join(' · ')}. No es un consejo de voto.</p></div></section>`;
+    <p class="small muted b" style="margin:12px 0 0">Has votado: ${['EI', 'I', 'T', 'D', 'ED', 'N'].filter(f => n[f]).map(f => n[f] + ' ' + (f === 'N' ? '«No tocar»' : (f === 'T' ? (n[f] > 1 ? 'transversales' : 'transversal') : (LANG === 'es' ? 'de ' : '') + lo(D.FAM[f].n)))).join(' · ')}. No es un consejo de voto.</p></div></section>`;
 }
 function endHTML() {
   const { j, r, s, imp, med } = endData();
-  const diff = j.total - r.total; const best = bestGet(), bk = G.birth + (G.quick ? 'c' : ''); const prevBest = best[bk];
+  const diff = j.total - r.total; const best = bestGet(), bk = G.birth + (G.quick ? 'c' : '') + (G.cty && G.cty !== 'ESP' ? G.cty : ''); const prevBest = best[bk];
   if (!G.recorded) { G.recorded = 1; if (prevBest == null || s.n > prevBest) { best[bk] = s.n; bestSet(best); } achCheck(true); save(); }
   const good = s.n >= 50; const top = imp.filter(x => good ? x.p > 0 : x.p < 0).slice(0, 3);
   const row = c => `<div class="prr" ${tip(SCN[c.k][1], 'Tu partida: ' + SCN[c.k][2](c.v) + ' · sin hacer nada: ' + SCN[c.k][2](c.ref), nf(c.p) + ' puntos de 100')} data-e="${SCN[c.k][0]}">${em(SCN[c.k][0])}<span>${SCN[c.k][1]}</span><b style="color:${ptCol(c.p)}">${SCN[c.k][2](c.v)}</b></div>`;
   const prow = (e, l, v, t) => `<div class="prr" ${tip(l, t, '')} data-e="${e}">${em(e)}<span>${l}</span><b>${v}</b></div>`;
   return `<div class="ov" role="dialog" aria-modal="true" aria-labelledby="et"><div class="modal">
-   <div class="split" style="grid-template-columns:1.1fr 1fr"><div><small class="muted b">RESULTADO DE LA PARTIDA${G.quick ? ' CORTA' : ''} · ${G.year}</small><h1 id="et" style="font-size:38px;margin:4px 0">La vida de ${esc(G.name)} ${em(G.av)}</h1><p class="muted b" style="margin:0">${G.birth}-${G.year} · ${G.year - G.birth} años, ${nf(j.yearsColl)} de ellos ${gen('jubilada')}</p></div>
-    <div class="me-card endn"><span class="medal reveal em" ${tip(med ? 'Medalla de ' + med.n : 'Sin medalla', MEDTXT, 'Nota ' + s.n)}>${med ? med.e : '🎗️'}</span><div><b>${med ? 'Medalla de ' + med.n : 'Sin medalla'}</b><div class="big" style="font-size:54px;margin:0"><span data-cnt="endnota" data-from="0" data-dur="2200" data-v="${s.n}" data-f="0">0</span><small style="font-size:24px"> / 100</small></div><span style="color:#C9CEDD">${s.low.length && s.n >= 64 ? `⚠️ Sin plata ni oro: <b style="color:#FF9A88">${listTxt(s.low.map(k => PIL.find(x => x[0] === k)[2].toLowerCase()))}</b> por debajo de 50` : '50 = no hacer nada'}${prevBest != null ? ' · 🏆 récord: ' + Math.max(prevBest, s.n) : ''}</span></div></div></div>
+   <div class="split" style="grid-template-columns:1.1fr 1fr"><div><small class="muted b">${G.quick ? 'RESULTADO DE LA PARTIDA CORTA' : 'RESULTADO DE LA PARTIDA'} · ${G.year}</small><h1 id="et" style="font-size:38px;margin:4px 0">La vida de ${esc(G.name)} ${em(G.av)}</h1><p class="muted b" style="margin:0">${G.birth}-${G.year} · ${G.year - G.birth} años, ${nf(j.yearsColl)} de ellos ${gen('jubilada')}</p></div>
+    <div class="me-card endn"><span class="medal reveal em" ${tip(med ? 'Medalla de ' + med.n : 'Sin medalla', MEDTXT, 'Nota ' + s.n)}>${med ? med.e : '🎗️'}</span><div><b>${med ? 'Medalla de ' + med.n : 'Sin medalla'}</b><div class="big" style="font-size:54px;margin:0"><span data-cnt="endnota" data-from="0" data-dur="2200" data-v="${s.n}" data-f="0">0</span><small style="font-size:24px"> / 100</small></div><span style="color:#C9CEDD">${s.low.length && s.n >= 64 ? `⚠️ Sin plata ni oro: <b style="color:#FF9A88">${listTxt(s.low.map(k => lo(PIL.find(x => x[0] === k)[2])))}</b> por debajo de 50` : '50 = no hacer nada'}${prevBest != null ? ' · 🏆 récord: ' + Math.max(prevBest, s.n) : ''}</span></div></div></div>
+   ${pubHTML()}
    ${polHTML()}
    <div class="pilg">
     ${pilCard(PIL[0], s, (j.life ? prow('🌈', 'Bienestar de tu vida', nf(j.cash.wb || 50) + ' / 100', 'Casa, hijos, caprichos y tranquilidad, de media en toda tu vida. No cuenta para la nota') + prow('🎁', j.cash.kids.length ? 'Dejas a tus hijos' : 'Dejas en herencia', eur(legacy(j).net), 'Ahorro ' + eur(j.cash.sav) + ' · casa ' + eur(j.cash.own) + ' · pisos ' + eur(j.cash.feq) + ' · empresa ' + eur(j.cash.K) + '. Ya descontado el impuesto de sucesiones: ' + eur(legacy(j).tax)) + (legacy(j).tax >= 500 ? prow('📜', 'Impuesto de sucesiones', eur(legacy(j).tax), 'Lo que pagan tus herederos con las leyes que votaste') : '') + prow('👛', 'Sueldos netos', eur(j.life.got), 'Todo lo que ganaste trabajando, ya descontados impuestos y cotizaciones. Sin tus votos: ' + eur(r.life.got)) : '') + prow('💰', j.life ? 'Pensiones' : 'Cobrado en total', eur(j.total), 'Suma de todas tus pensiones, en euros de hoy. Sin hacer nada: ' + eur(r.total)) + prow(diff >= 0 ? '📈' : '📉', j.life ? 'Pensión sin tus votos' : 'Frente a no hacer nada', j.life ? eur(r.total) : `<span class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '+' : '−'}${eur(Math.abs(diff))}</span>`, 'La diferencia que hicieron tus votos') + prow('💶', 'Al mes al jubilarte', nf(j.pen) + ' €', nf(j.repl * 100) + ' % de tu último sueldo' + (j.privSup > 1 ? ', con ' + nf(j.privSup) + ' € de ahorro privado' : '')) + prow('🎂', 'Edad de jubilación', j.R + ' años', 'En ' + j.Y) + prow('🛒', 'Poder de compra al final', nf(j.power * 100) + ' %', 'Lo que podías comprar al final frente al primer año'))}
@@ -1732,13 +1744,40 @@ function endHTML() {
    <div class="tags" style="margin-top:14px">${D.ACH.map(a => `<span class="tag ${G.ach[a.id] ? 'g' : ''}" ${tip(a.t, a.d, G.ach[a.id] ? '✅ Conseguido' : '🔒 Pendiente')}>${G.ach[a.id] ? ic(a.ic) : em('🔒')} ${a.t}</span>`).join('')}</div>
    <div class="btns stick"><button class="btn" data-act="closeend">🌍 Ver el país</button><button class="btn pri" data-act="again">🔁 Jugar otra vez</button></div></div></div>`;
 }
+// ---------- Clasificación mundial de jugadores (ver clasificacion.js) ----------
+const CLA = !!window.HTJ_CLASIF, jugUUID = () => { const b = crypto.getRandomValues(new Uint8Array(16)); return [...b].map(x => x.toString(16).padStart(2, '0')).join(''); };
+function pubHTML() {
+  if (!CLA) return ''; const p = G.pub || {}, send = p.st === 'send';
+  return `<section class="pub" id="pub"><h2>${em('🌍')} Clasificación mundial de jugadores</h2>${p.st === 'ok' ? `<p class="b" role="status">🎉 Estás en el puesto <b class="f">${nf(p.pos)}</b> de ${nf(p.total)}</p><div class="pubr"><button class="btn pri" data-act="jug">Ver la clasificación</button></div>`
+    : `<p>Publica tu nota con un apodo. Se verán también el país, la fecha y la versión del juego.</p><div class="pubr"><label class="sr" for="apodo">Tu apodo</label><input id="apodo" maxlength="20" autocomplete="off" value="${esc(p.n || G.name)}" ${send ? 'disabled' : ''}><button class="btn pri" data-act="pub" ${send ? 'disabled' : ''}>${send ? 'Enviando…' : 'Publicar mi nota'}</button><button class="btn" data-act="jug">Ver la clasificación</button></div><small class="${p.st === 'err' ? 'dn' : 'muted'} b" role="status">${p.st !== 'err' ? 'Mejor un apodo: no pongas tu nombre completo.' : p.e === 'nombre' ? 'Ese apodo no se puede publicar. Prueba con otro.' : 'No se ha podido enviar. Inténtalo otra vez.'}</small>`}</section>`;
+}
+const pubPaint = () => { const e = $('#pub'); if (e) e.outerHTML = pubHTML(); };
+async function pubSend() {
+  if (!G || G.phase !== 'end' || (G.pub && /ok|send/.test(G.pub.st))) return; const g = G, n = $('#apodo').value.trim(), s = scoreNow();
+  g.pub = { id: (g.pub || {}).id || jugUUID(), n, p: s.n, st: 'send' }; pubPaint();
+  const r = await window.clasif({ id: g.pub.id, n, p: s.n, c: g.cty || 'ESP', v: window.HTJ_VERSION, l: LANG, m: g.quick ? 'corta' : 'completa' });
+  Object.assign(g.pub, r.ok ? { st: 'ok', n: r.n || n, pos: r.pos, total: r.total } : { st: 'err', e: r.error }); if (r.ok) ui.jug = null;
+  if (G === g) { save(); pubPaint(); if (r.ok) FX.sfx('fanfare'); }
+}
+async function jugLoad() { if (ui.jug && ui.jug.ok && Date.now() - ui.jugT < 60000) return; ui.jug = null; jugPaint(); ui.jug = await window.clasif(); ui.jugT = Date.now(); jugPaint(); }
+const jugPaint = () => { const e = $('#jugl'); if (e) e.innerHTML = jugList(); };
+function jugList() {
+  const J = ui.jug; if (!J) return '<p class="b" role="status">Cargando…</p>'; if (!J.ok) return '<p class="b dn" role="status">No se ha podido cargar. Inténtalo más tarde.</p>';
+  const L = J.top.filter(x => WORLD.C[x[1]] && (!ui.jc || x[1] === ui.jc)); if (!L.length) return '<p class="b">Todavía no hay nadie. ¡Sé la primera persona!</p>';
+  const pb = (G && G.pub) || {}; let pos = 0; const f = d => { const [y, m, a] = String(d).split('-'); return new Date(+y, m - 1, +a).toLocaleDateString(LOC, { day: '2-digit', month: '2-digit', year: 'numeric' }); };
+  return `<p class="muted b">Partidas publicadas: ${nf(J.total)}</p><ol class="jugt">${L.map((x, i) => { if (!i || L[i - 1][2] !== x[2]) pos = i + 1; return i < (ui.jn || 50) ? `<li class="${pb.st === 'ok' && x[0] === pb.n && +x[2] === pb.p ? 'yo' : ''}"><b class="f">${pos <= 3 ? em(['🥇', '🥈', '🥉'][pos - 1]) : pos}</b>${flag(x[1])}<span><b>${esc(x[0])}</b><small>${WORLD.C[x[1]][0]} · ${f(x[5])} · ${x[4] === 'corta' ? 'Partida corta' : 'Partida completa'} · v${esc(x[3])}</small></span><b class="f pt">${nf(+x[2])}</b></li>` : ''; }).join('')}</ol>${L.length > (ui.jn || 50) ? '<div class="btns"><button class="btn" data-act="jugmas">Ver más</button></div>' : ''}`;
+}
+function jugHTML() {
+  const L = Object.keys(WORLD.C).sort((a, b) => WORLD.C[a][0].localeCompare(WORLD.C[b][0], LOC));
+  return `<div class="ov" role="dialog" aria-modal="true"><div class="modal narrow"><h1 style="font-size:32px">${em('🌍')} Clasificación mundial de jugadores</h1><select id="jugc" aria-label="País"><option value="">Todos los países</option>${L.map(id => `<option value="${id}" ${ui.jc === id ? 'selected' : ''}>${WORLD.C[id][0]}</option>`).join('')}</select><div id="jugl">${jugList()}</div><div class="btns stick"><button class="btn pri" data-act="closemodal">Cerrar</button></div></div></div>`;
+}
 function fuentesHTML() {
   return `<div class="ov" role="dialog" aria-modal="true"><div class="modal narrow"><h1 style="font-size:34px">${em('📚')} Fuentes y modelo</h1>
-   <p>Los datos de partida son reales. Las previsiones oficiales (Gobierno, AIReF, Banco de España, Fedea) no coinciden entre sí: el juego usa un escenario intermedio. <b>Las cifras son aproximadas</b>: es un modelo educativo, no una previsión.</p>
+   <p>Los datos de partida son reales. Las previsiones oficiales no coinciden entre sí: el juego usa un escenario intermedio. <b>Las cifras son aproximadas</b>: es un modelo educativo, no una previsión.</p>
    ${D.SOURCES.map(s => `<div style="padding:10px 0;border-bottom:1px solid var(--linea)"><b>${esc(s[0])}</b><br><span class="muted">${esc(s[1])} · <a href="${s[2]}" target="_blank" rel="noopener">${esc(s[2].replace('https://', ''))}</a></span></div>`).join('')}
-   <h2 style="font-size:24px;margin-top:26px">${em('🌍')} Las propuestas en la vida real</h2><p>Qué se esperaba de cada medida donde ya se probó y qué pasó de verdad. Pone «se buscaba» si no hemos encontrado una previsión con cifras. Un país no es otro: sirve de pista, no de prueba. Debajo, <b>lo que no se contó</b>: ${['m', 'd', 'i', 'n'].map(k => `${em(OCK[k][0])} ${OCK[k][1].toLowerCase()} en ${Object.values(D.REAL).filter(r => r.o.n === k).length}`).join(' · ')}.</p>
+   <h2 style="font-size:24px;margin-top:26px">${em('🌍')} Las propuestas en la vida real</h2><p>Qué se esperaba de cada medida donde ya se probó y qué pasó de verdad. Pone «se buscaba» si no hemos encontrado una previsión con cifras. Un país no es otro: sirve de pista, no de prueba. Debajo, <b>lo que no se contó</b>: ${['m', 'd', 'i', 'n'].map(k => `${em(OCK[k][0])} ${lo(OCK[k][1])}: ${Object.values(D.REAL).filter(r => r.o.n === k).length}`).join(' · ')}.</p>
    ${D.TOPICS.map(t => t.o.map(o => `<details class="rl"><summary>${em(REALK[D.REAL[o.id].k][0])} <b>${esc(o.ti)}</b> <span class="muted">${REALK[D.REAL[o.id].k][1]}</span></summary>${realHTML(o.id)}</details>`).join('')).join('')}
-   <p class="small muted">La pirámide inicial es una aproximación que respeta los totales del INE. Las propuestas citan su origen real; el perfil político compara tus votos con posiciones políticas, no con partidos reales.</p>
+   <p class="small muted">La pirámide inicial es una aproximación que respeta los totales oficiales de población. ${E.cty().es ? '' : 'Todos los países empiezan con las mismas propuestas y con un sistema de reparto. Tus impuestos, tu alquiler y tus ayudas siguen las reglas de España, ajustadas al sueldo de cada país, y algunas cifras del presupuesto y de vivienda son aproximadas. Todo se cuenta en euros para poder comparar.'} Las propuestas citan su origen real; el perfil político compara tus votos con posiciones políticas, no con partidos reales.</p>
    <div class="btns"><button class="btn pri" data-act="closemodal">Cerrar</button></div></div></div>`;
 }
 function ajustesHTML() {
@@ -1746,6 +1785,7 @@ function ajustesHTML() {
   return `<div class="ov" role="dialog" aria-modal="true"><div class="modal narrow"><h1 style="font-size:34px">${em('⚙️')} Ajustes</h1>
    <label class="row" style="margin-top:20px;font-size:19px;font-weight:800"><input type="checkbox" id="optTimer" ${G && G.timerOff ? 'checked' : ''} style="width:24px;height:24px"> ⏱️ Dilemas sin cuenta atrás (accesibilidad)</label>
    <label class="row" style="margin-top:14px;font-size:19px;font-weight:800"><input type="checkbox" id="optSound" ${FX.on ? 'checked' : ''} style="width:24px;height:24px"> 🔊 Sonidos</label>
+   <div class="row" style="margin-top:20px"><b>Idioma:</b>${langBtns()}</div>
    <div class="row" style="margin-top:20px"><b>Tema:</b>${[['', '🌗 Automático'], ['light', '☀️ Claro'], ['dark', '🌙 Oscuro']].map(t => `<button class="btn ${th === t[0] ? 'pri' : ''}" data-theme="${t[0]}">${t[1]}</button>`).join('')}</div>
    <div class="btns"><button class="btn" data-act="reset">🔁 Empezar partida nueva</button><button class="btn pri" data-act="closemodal">Cerrar</button></div></div></div>`;
 }
@@ -1755,23 +1795,30 @@ function sheetHTML(k) {
   return `<div class="ov" data-act="closemodal" style="background:rgba(20,25,44,.35)"></div><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="sh">
    <div class="row sb"><h2 id="sh" style="font-size:28px">${ic(m.ic)} ${m.n}</h2><button class="q" data-act="closemodal" aria-label="Cerrar">✕</button></div><p style="font-size:17px">${esc(m.a)}.</p>
    <div class="f" style="font-size:44px;color:var(--sol)">${m.pp ? ppl(h[k]) : nf(h[k], m.d)}</div>
-   ${G.year > Y0 ? spark(k, 500, 160, true) + '<p class="small muted b">Amarillo: tu partida · gris discontinuo: la España sin hacer nada</p>' : ''}
+   ${G.year > Y0 ? spark(k, 500, 160, true) + '<p class="small muted b">Amarillo: tu partida · gris discontinuo: el país sin hacer nada</p>' : ''}
    ${ex.parts.length ? `<h3 style="margin-top:18px">${em('🔍')} ¿De dónde viene? ${Y0} → ${G.year}: ${toned(fmtDelta(k, ex.total), ex.total, ex.total, m.g)}</h3>
    <div class="contrib">${ex.parts.map(p => `${ic(p.ic)}<span>${esc(p.l)}</span><b class="${p.v * (m.g || 1) > 0 ? 'up' : 'dn'}">${partTxt(k, p)}</b>`).join('')}</div>` : '<p class="muted b">Juega una ronda para ver qué lo mueve.</p>'}</div>`;
 }
 
-// ---------- Inicio (3 pasos) ----------
+// ---------- Inicio (4 pasos) ----------
+const langBtns = () => `<div class="langs" role="radiogroup" aria-label="Idioma">${LANGS.map(l => `<button data-lang="${l[0]}" lang="${l[0]}" role="radio" aria-checked="${l[0] === LANG}">${l[1]}</button>`).join('')}</div>`;
+function countryStep() {
+  const c = WORLD.C[ui.cty], L = Object.keys(WORLD.C).sort((a, b) => WORLD.C[a][0].localeCompare(WORLD.C[b][0], LOC)), z = E.cty();
+  return `<h1><span class="em">☀️</span> Hasta tu jubilación</h1>${langBtns()}
+      <div class="field" style="margin-top:18px"><h2 style="font-size:24px">¿En qué país quieres jugar?</h2><div class="ctys" role="radiogroup">${L.map(id => `<button data-cty="${id}" role="radio" aria-checked="${id === ui.cty}">${flag(id)}<span>${WORLD.C[id][0]}</span></button>`).join('')}</div>
+      <p class="ctyi"><b>${c[0]}</b><span>${em('🎂')} Jubilación: ${nf(z.ret, z.ret % 1 ? 1 : 0)} años</span><span>${em('👷')} Paro: ${nf(c[2], 1)} %</span><span>${em('🏦')} Deuda: ${nf(c[3])} % del PIB</span></p>${CLA ? `<button class="btn jugb" data-act="jug">${em('🌍')} Clasificación de jugadores</button>` : ''}</div>`;
+}
 function startHTML() {
   const st = ui.step;
-  const prog = `<div class="prog">${[0, 1, 2].map(i => `<span class="${i <= st ? 'on' : ''}"></span>`).join('')}</div>`;
+  const prog = `<div class="prog">${[0, 1, 2, 3].map(i => `<span class="${i <= st ? 'on' : ''}"></span>`).join('')}</div>`;
   const yrs = []; for (let y = 2006; y <= 2014; y++) yrs.push(y);
   const has = load();
   const fl = ['👶', '👵', '💶', '🏦', '🐷', '🗳️', '📈', '🏖️', '👷', '🌍', '⚖️', '🎂'];
   const floaty = `<div class="floaty" aria-hidden="true">${fl.map((e, i) => `<span class="em" style="left:${(i * 8.3 + 3) % 98}%;animation-duration:${14 + (i * 7) % 11}s;animation-delay:-${(i * 3.7) % 14}s">${e}</span>`).join('')}</div>`;
-  const body = st === 0 ? `<h1><span class="em">☀️</span> Hasta tu jubilación</h1><p style="font-size:19px;font-weight:600">Los partidos te preguntan y tú decides. Cada voto cambia el país donde vas a vivir… y la pensión que cobrarás.</p>
+  const body = st === 0 ? countryStep() : st === 1 ? `<h1><span class="em">👋</span> ¿Quién eres?</h1><p style="font-size:19px;font-weight:600">Los partidos te preguntan y tú decides. Cada voto cambia el país donde vas a vivir… y la pensión que cobrarás.</p>
       <div class="field"><label for="nm">¿Cómo te llamas?</label><input id="nm" value="${esc(ui.name)}" maxlength="20" autocomplete="off"></div>
       <div class="field"><span>Elige tu personaje</span><div class="avs" role="radiogroup">${AVS.map(a => `<button class="em" data-av="${a}" aria-pressed="${ui.av === a}" aria-label="Personaje ${a}">${a}</button>`).join('')}</div></div>`
-    : st === 1 ? `<h1><span class="em">🎂</span> ¿Cuándo naciste?</h1><p style="font-size:19px;font-weight:600">Tu generación brillará en la pirámide. Jugarás toda tu vida: trabajarás, te jubilarás y seguirás votando hasta el final.</p><div class="years" role="radiogroup">${yrs.map(y => `<button data-by="${y}" aria-pressed="${ui.birth === y}">${y}</button>`).join('')}</div>
+    : st === 2 ? `<h1><span class="em">🎂</span> ¿Cuándo naciste?</h1><p style="font-size:19px;font-weight:600">Tu generación brillará en la pirámide. Jugarás toda tu vida: trabajarás, te jubilarás y seguirás votando hasta el final.</p><div class="years" role="radiogroup">${yrs.map(y => `<button data-by="${y}" aria-pressed="${ui.birth === y}">${y}</button>`).join('')}</div>
       <div class="field"><span>¿Cuánto quieres jugar?</span><div class="lens" role="radiogroup"><button data-len="1" role="radio" aria-checked="${!!ui.quick}"><span class="em">⚡</span><b>Partida corta</b><small>Un voto en cada ronda. Unas 35 decisiones</small></button><button data-len="0" role="radio" aria-checked="${!ui.quick}"><span class="em">🗳️</span><b>Partida completa</b><small>Tres votos en cada ronda. Más de 70 decisiones</small></button></div></div>`
     : `<h1><span class="em">🎮</span> Cómo se juega</h1><div class="how">
       <div style="--i:0"><span class="em">⚡</span><b>Un dilema</b> cada ronda, con 60 segundos para decidir.</div>
@@ -1781,7 +1828,7 @@ function startHTML() {
       <div style="--i:4"><span class="em">🔒</span><b>Cuida los ánimos</b>: si un grupo llega a cero, no podrás votar nada que le perjudique.</div>
       <div style="--i:5"><span class="em">👆</span><b>${FX.mob ? 'Toca' : 'Pasa el ratón'}</b> ${FX.mob ? '' : 'por '}cualquier emoji o número para ver qué significa.</div>
       </div>`;
-  return `<div class="start">${floaty}<div class="box">${prog}${body}<div class="btns">${has && st === 0 ? '<button class="btn" data-act="continue">▶️ Continuar partida</button>' : ''}${st > 0 ? '<button class="btn" data-act="back">◂ Atrás</button>' : ''}<button class="btn pri" data-act="${st < 2 ? 'next' : 'begin'}">${st < 2 ? 'Siguiente ▸' : '🚀 Empezar en 2027'}</button></div></div></div>`;
+  return `<div class="start">${floaty}<div class="box">${prog}${body}<div class="btns">${has && st === 0 ? '<button class="btn" data-act="continue">▶️ Continuar partida</button>' : ''}${st > 0 ? '<button class="btn" data-act="back">◂ Atrás</button>' : ''}<button class="btn pri" data-act="${st < 3 ? 'next' : 'begin'}">${st < 3 ? 'Siguiente ▸' : '🚀 Empezar en 2027'}</button></div></div></div>`;
 }
 
 // ---------- Utilidades de interfaz ----------
@@ -1824,7 +1871,9 @@ document.addEventListener('click', e => {
   const bl = t.closest('[data-bal]'); if (bl) { ui.modal = 'bal'; ui.bal = +bl.dataset.bal; render(); FX.sfx('stamp'); return; }
   const ln = t.closest('[data-len]'); if (ln) { ui.quick = ln.dataset.len === '1'; render(); FX.sfx('select'); return; }
   const by = t.closest('[data-by]'); if (by) { ui.birth = +by.dataset.by; render(); FX.sfx('select'); return; }
-  const av = t.closest('[data-av]'); if (av) { const v = ($('#nm') || {}).value; if (v != null) ui.name = v; ui.av = av.dataset.av; render(); FX.sfx('select'); return; }
+  const lg = t.closest('[data-lang]'); if (lg) { setLang(lg.dataset.lang); return; }
+  const cy = t.closest('[data-cty]'); if (cy) { useCountry(cy.dataset.cty); const b = $('.ctys').scrollTop, y = $('.start .box').scrollTop; render(); $('.ctys').scrollTop = b; $('.start .box').scrollTop = y; FX.sfx('select'); return; }
+  const av = t.closest('[data-av]'); if (av) { const v = ($('#nm') || {}).value; if (v != null && v.trim() && v !== ui.name) { ui.name = v; ui.named = 1; } ui.av = av.dataset.av; render(); FX.sfx('select'); return; }
   const th = t.closest('button[data-theme]'); if (th) { if (th.dataset.theme) document.documentElement.dataset.theme = th.dataset.theme; else delete document.documentElement.dataset.theme; try { localStorage.setItem('htj-tema', th.dataset.theme); } catch (x) {} render(); return; }
   const a = t.closest('[data-act]');
   if (!a) {
@@ -1834,10 +1883,10 @@ document.addEventListener('click', e => {
   }
   const act = a.dataset.act;
   ({
-    next: () => { if (ui.step === 0) { const v = ($('#nm') || {}).value; ui.name = (v || 'Lucía').trim().slice(0, 20) || 'Lucía'; } ui.step++; render(); },
+    next: () => { if (ui.step === 1) { const v = ($('#nm') || {}).value; if (v && v.trim() !== ui.name) ui.named = 1; ui.name = (v || '').trim().slice(0, 20) || ui.name; } ui.step++; render(); },
     back: () => { ui.step--; render(); },
     begin: () => { ui.bud = null; newGame(); },
-    continue: () => { G = load(); if (!G) { render(); return; } W = E.buildWorld(G.seed, D); C = {}; if (G.phase === 'travel') G.phase = 'news'; tab = G.phase === 'topics' ? 'decidir' : 'pais'; render(); },
+    continue: () => { G = load(); if (!G) { render(); return; } ui.named = 1; useCountry(G.cty || 'ESP'); W = E.buildWorld(G.seed, D); C = {}; if (G.phase === 'travel') G.phase = 'news'; tab = G.phase === 'topics' ? 'decidir' : 'pais'; render(); },
     vote: voteClick, afternews: afterNews, nextbal: nextBalance,
     tograf: () => { ui.chart = 'pensiones'; tab = 'graficos'; nextBalance(); },
     live: () => { G.retired = 1; C = {}; startRound(); },
@@ -1846,6 +1895,7 @@ document.addEventListener('click', e => {
     again: () => { try { localStorage.removeItem(SAVE); } catch (x) {} G = null; FX.last = {}; ui.step = 0; ui.seen = {}; render(); },
     reset: () => { try { localStorage.removeItem(SAVE); } catch (x) {} G = null; FX.last = {}; ui.step = 0; ui.modal = null; ui.seen = {}; clearInterval(ui.timer); ui.timer = null; render(); },
     modelo: () => { ui.modal = 'modelo'; ui.ms = null; render(); FX.sfx('page'); }, modok: modApprove, fuentes: () => { ui.modal = 'fuentes'; render(); }, ajustes: () => { ui.modal = 'ajustes'; render(); },
+    jug: () => { ui.modal = 'jug'; ui.jn = 50; render(); jugLoad(); FX.sfx('page'); }, jugmas: () => { ui.jn += 50; jugPaint(); }, pub: pubSend,
     closemodal: () => { ui.modal = null; ui.sheet = null; render(); }, closepop: closePop,
     sheet: () => { if (a.dataset.k && MET[a.dataset.k]) { ui.sheet = a.dataset.k; hideTip(); render(); FX.sfx('page'); } },
     mas: () => { const o = a.closest('nav').classList.toggle('open'); a.setAttribute('aria-expanded', o); },
@@ -1860,17 +1910,19 @@ document.addEventListener('pointerover', e => {
   else if (!q && !e.target.closest('#pop')) { clearTimeout(ui.popT); if (ui.pop && !ui.pinned) closePop(); }
 });
 document.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.bud) { budInput(e.target); return; } if (e.target.id === 'pyrY') { ui.pyrYear = +e.target.value; pyrUpdate(ui.pyrYear); const s = $('#pyrY'); if (s) s.focus(); } });
-document.addEventListener('change', e => { if (e.target.id === 'optTimer' && G) { G.timerOff = e.target.checked; save(); } if (e.target.id === 'optSound') { FX.setSound(e.target.checked); render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'jugc') { ui.jc = e.target.value; ui.jn = 50; jugPaint(); } if (e.target.id === 'optTimer' && G) { G.timerOff = e.target.checked; save(); } if (e.target.id === 'optSound') { FX.setSound(e.target.checked); render(); } });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closePop(); hideTip(); if (ui.modal || ui.sheet) { ui.modal = null; ui.sheet = null; render(); } }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-sel]')) { e.preventDefault(); select(e.target.dataset.sel); }
   if (/^Arrow/.test(e.key) && e.target.matches('.opt')) { const L = [...document.querySelectorAll('.opt')], i = L.indexOf(e.target) + (/Right|Down/.test(e.key) ? 1 : -1); e.preventDefault(); L[(i + L.length) % L.length].focus(); }
+  if (e.key === 'Enter' && e.target.id === 'apodo') pubSend();
   if (e.key === 'Enter' && e.target.id === 'nm') { const b = $('[data-act=next]'); if (b) b.click(); }
 });
 addEventListener('resize', () => FX.fit());
 
 // ---------- Arranque ----------
 try { const th = localStorage.getItem('htj-tema'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
+{ let c = null; try { c = sessionStorage.getItem('htj-pais'); } catch (e) {} const s = load(); useCountry(c || (s && s.cty) || (s ? 'ESP' : ISO[(navigator.language || '').split('-').pop().toUpperCase()]) || 'ESP'); }
 FX.fit(); ui.quick = FX.mob; // en el móvil se propone la partida corta
 function start() { render(); }
 start();

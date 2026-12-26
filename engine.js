@@ -17,7 +17,22 @@ const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
 // ---------- Población inicial (1-1-2027, aproximada: aproximada:true) ----------
 // Forma de la pirámide española (pico del baby boom 45-55 en 2026), escalada a 49,57 M + un año de crecimiento.
 const KNOTS = [[0,318],[4,340],[9,425],[14,505],[19,500],[24,525],[29,585],[34,640],[39,725],[44,825],[48,850],[52,815],[57,750],[62,660],[67,560],[72,470],[77,405],[82,305],[87,210],[92,100],[96,34],[99,10]];
+// País de la partida. Z son sus datos de partida; con España, los de siempre. Se elige con setCountry antes de simular.
+// N: tamaño frente a España · u0: paro normal · D: cuánto más alto está el listón de la deuda · pk, rk: escala de las pensiones y de la primera pensión
+const ESPZ = { id: 'ESP', es: 1, N: 1, gdp: 1.7e12, u0: 10.5, uMin: 2.5, debt: 100, D: 0, ret: 67, e0ref: 84, pov: 15, povMax: 40, gini: 0.315, gMin: 0.22, gMax: 0.45, icfMin: 0.9, con: 10.7, k0: -2.45, pk: 1, rk: 1, hz: 1, ez: 1, dz: 1, eF: 1, adj: 0 };
+let Z = ESPZ;
+function pyramid(I) { // de grupos de 5 años a edades de una en una
+  const one = (g, tot) => {
+    const v = [], c = g.slice(0, 16).map((x, i) => [i * 5 + 2, x / 5]);
+    for (let a = 0; a < 80; a++) { let i = 0; while (i < 14 && c[i + 1][0] <= a) i++; const p = c[i], q = c[i + 1]; v.push(Math.max(0.01, p[1] + (q[1] - p[1]) * clamp((a - p[0]) / 5, -0.4, 1.4))); }
+    for (let i = 0; i < 16; i++) { const t = v.slice(i * 5, i * 5 + 5).reduce((x, y) => x + y, 0); for (let j = 0; j < 5; j++) v[i * 5 + j] *= g[i] / t; }
+    let w = 0; for (let a = 80; a <= MAXA; a++) w += Math.pow(0.87, a - 80); for (let a = 80; a <= MAXA; a++) v.push(g[16] * Math.pow(0.87, a - 80) / w);
+    const n = v.reduce((x, y) => x + y, 0), o = v.map(x => x / n * tot * 1e6); o.unshift(o[0]); o[MAXA] += o.pop(); return o; // un año más: los datos son de 2025
+  };
+  return [one(I.m, I.tm), one(I.f, I.tf)];
+}
 function initPop() {
+  if (Z.P) return Z.P.map(x => x.slice());
   const tot = []; let s = 0;
   for (let a = 0; a <= MAXA; a++) {
     let v;
@@ -39,7 +54,7 @@ function initPop() {
 const GB = 0.12;
 function qx(A, a, x) { if (x === 0) return 0.0028; return clamp(0.00012 + A * Math.exp(GB * x), 0, 1); }
 function e0Of(A) { let l = 1, e = 0; for (let x = 0; x < 120; x++) { const q = qx(A, x === 0 ? 0 : 1, Math.min(x, 119)); const d = l * q; e += l - d / 2; l -= d; if (l < 1e-6) break; } return e; }
-const ATAB = []; for (let i = 0; i <= 400; i++) { const A = 1e-6 * Math.pow(10, i / 160); ATAB.push([A, e0Of(A)]); }
+const ATAB = []; for (let i = 0; i <= 520; i++) { const A = 1e-6 * Math.pow(10, i / 160); ATAB.push([A, e0Of(A)]); }
 function aForE0(e) { // e0 decrece con A
   for (let i = 1; i < ATAB.length; i++) if (ATAB[i][1] <= e) { const [A0, e0] = ATAB[i - 1], [A1, e1] = ATAB[i]; return A0 + (A1 - A0) * (e0 - e) / (e0 - e1); }
   return ATAB[ATAB.length - 1][0];
@@ -60,10 +75,10 @@ function actBase(a, sex) {
 }
 
 // ---------- Senda base (escenario INE intermedio) ----------
-const icfBase = y => y <= 2026 ? 1.10 : y <= 2050 ? lerp(1.10, 1.22, (y - 2026) / 24) : lerp(1.22, 1.28, (y - 2050) / 26);
+const icfBase = y => !Z.es ? Z.fert + (1.42 - Z.fert) * (1 - Math.exp(-0.012 * (y - 2026))) : y <= 2026 ? 1.10 : y <= 2050 ? lerp(1.10, 1.22, (y - 2026) / 24) : lerp(1.22, 1.28, (y - 2050) / 26);
 // Saldo migratorio (miles): dato real 2026-27 y senda intermedia entre INE y AIReF (ver DECISIONES.md)
-const migBase = y => y <= 2027 ? 600 : y <= 2040 ? lerp(430, 300, (y - 2028) / 12) : y <= 2050 ? lerp(300, 290, (y - 2040) / 10) : 290;
-const e0Base = (y, s) => { const t = y - 2025; const g = s === 0 ? 5.6 : 3.5; return (s === 0 ? 81.47 : 86.53) + g * Math.min(t, 50) / 50 + (t > 50 ? g * 0.4 * (t - 50) / 50 : 0); };
+const migBase = y => !Z.es ? Z.mig : y <= 2027 ? 600 : y <= 2040 ? lerp(430, 300, (y - 2028) / 12) : y <= 2050 ? lerp(300, 290, (y - 2040) / 10) : 290;
+const e0Base = (y, s) => { const t = y - 2025; if (!Z.es) { const g = (s === 0 ? 5.6 : 3.5) * Z.e0k; return Z.e0[s] + g * Math.min(t, 50) / 50 + (t > 50 ? g * 0.4 * (t - 50) / 50 : 0); } const g = s === 0 ? 5.6 : 3.5; return (s === 0 ? 81.47 : 86.53) + g * Math.min(t, 50) / 50 + (t > 50 ? g * 0.4 * (t - 50) / 50 : 0); };
 
 // ---------- Mundo exterior (con semilla) ----------
 // world[y] = {oil, food, trade, supply, ecb, shocks:[ids], events:[ids]}
@@ -166,7 +181,7 @@ const BUD = {
 const CUT = { free: 1, u: 0.4, prod: 0.4, wear: 0.5, mood: 1.6, rich: 10, pen: 60, now: 1.2 };
 // Subir impuestos: enfado de cada grupo por punto de PIB (P, W, Y), golpe del momento y freno a la economía. both: pagar más y recibir menos a la vez
 const TAXUP = { mood: [1.4, 4, 2.8], now: [1, 2.6, 1.8], prod: 0.7, shock: 0.6, u: 0.35, both: 3 };
-const BKEYS = Object.keys(BUD), BRAMP = 3;
+const BKEYS = Object.keys(BUD), BRAMP = 3, BES = Object.fromEntries(Object.keys(BUD).map(k => [k, BUD[k].base]));
 const topOf = k => k === 'imp' || k === 'def' ? BUD[k].max : BUD[k].max * 2; // sin deuda, las barras de gasto llegan al doble
 function budgetPlan(list) {
   const L = (list || []).slice().sort((a, b) => a.year - b.year), P = [];
@@ -184,12 +199,13 @@ const RESC_ON = 180, RESC_OFF = 165, DEFAULT_AT = 250; // rescate: con esa deuda
 // ---------- Viviendas (en miles) ----------
 // Punto de partida: 27,1 M de viviendas (2025), 19,6 M habitadas, 341.000 turísticas; en 2025 se terminaron 92.000 y faltaban 750.000.
 const VIV = { tot: 27190, tur: 345, vac: 6990, falta: 880, hecho: 100, perPIB: 100 }; // perPIB: miles de casas al año por cada punto de PIB (unos 170.000 € por casa)
-function hogares(pop) { let n = 0; for (let a = 25; a <= MAXA; a++) n += (pop[0][a] + pop[1][a]) * (a < 35 ? 0.4 : a < 65 ? 0.53 : a < 80 ? 0.6 : 0.62); return n / 1000; }
+function hogares(pop) { let n = 0; for (let a = 25; a <= MAXA; a++) n += (pop[0][a] + pop[1][a]) * (a < 35 ? 0.4 : a < 65 ? 0.53 : a < 80 ? 0.6 : 0.62); return n / 1000 / Z.N; }
 function casas(s, M, X, u, y) {
   const v = s.viv || (s.viv = { tot: VIV.tot, vac: VIV.vac, tur: VIV.tur, h0: s.h0, hecho: VIV.hecho, falta: VIV.falta });
   if (!v.vivir0) v.vivir0 = v.tot - v.vac - v.tur;
   // Se construye más cuando faltan casas, menos cuando hay paro; las obras públicas y las leyes suman
-  const obj = clamp(80 + 45 * v.falta / 1000, 40, 220) * clamp(1 - 0.03 * (u - 10.5), 0.5, 1.15);
+  const hogY = hogares(s.pop), mas = Z.es ? 0 : clamp(hogY - (v.hogY || s.h0) - 60, -40, 900) * 0.9; v.hogY = hogY; // en países que crecen se construye más
+  const obj = (clamp(80 + 45 * v.falta / 1000, 40, 220) + mas) * clamp(1 - 0.03 * (u - Z.u0), 0.5, 1.15);
   v.hecho += (obj - v.hecho) * 0.25;
   const pub = X.viv > 0 ? VIV.perPIB * X.viv : 30 * X.viv, hecho = Math.max(20, v.hecho + (M.build || 0) + pub);
   const viejas = v.tot * lerp(0.001, 0.0022, (y - Y0) / 40); // casas que se caen de viejas o se derriban: más cuando envejezcan las del boom de 1960-1980
@@ -199,7 +215,9 @@ function casas(s, M, X, u, y) {
   v.tot += hecho - viejas; v.vac -= mov; v.tur = tur; v.fuera = fuera;
   const vivir = v.tot - v.vac - v.tur - fuera, hog = hogares(s.pop);
   const falta = VIV.falta + (hog - v.h0) - (vivir - v.vivir0); v.falta = falta;
-  return { tot: v.tot, vivir, hog: v.vivir0 + VIV.falta + hog - v.h0, falta, hecho, viejas, mov, tur, vac: v.vac, fuera, aTur: tur - turAntes, aFuera: fuera - fueraAntes };
+  const o = { tot: v.tot, vivir, hog: v.vivir0 + VIV.falta + hog - v.h0, falta, hecho, viejas, mov, tur, vac: v.vac, fuera, aTur: tur - turAntes, aFuera: fuera - fueraAntes };
+  if (!Z.es) for (const k in o) o[k] *= Z.N;
+  return o;
 }
 
 // ---------- Paso de simulación ----------
@@ -217,8 +235,8 @@ function run(cfg) {
   const bAt = budgetPlan(cfg.budget);
   const pop = initPop();
   const birth = cfg.birth || 2010;
-  const s = { y: Y0 - 1, pop, moodP: 60, moodW: 50, moodY: 45, u: 10.5, P0: 0, infl: 3.5, priceIdx: 1, debt: 100, hucha: 15.3, i: 2.4,
-    avgPen: 1516, minPen: 1, gdpPrev: 0, bs: {}, penK: 1, resc: 0, fund: 0, retAge: 67, mei: 0.9, credib: 0.6, waitAccum: 0, prevPenCount: 0, crisisYears: 0, annulled: {} };
+  const s = { y: Y0 - 1, pop, moodP: 60, moodW: 50, moodY: 45, u: Z.u0, P0: 0, infl: 3.5, priceIdx: 1, debt: Z.debt, hucha: 15.3 * Z.gdp / 1.7e12, i: 2.4,
+    avgPen: 1516 * Z.pk, minPen: 1, gdpPrev: 0, bs: {}, penK: 1, resc: 0, fund: 0, retAge: Z.ret, mei: 0.9, credib: 0.6, waitAccum: 0, prevPenCount: 0, crisisYears: 0, annulled: {} };
   s.h0 = hogares(pop);
   const H = [];
   const deathsAt = {};
@@ -292,12 +310,12 @@ function run(cfg) {
     }
     const pres = clamp(((s.viv ? s.viv.falta : VIV.falta) - 1000) / 500, -2, 3); // presión de la vivienda: cada 500.000 casas que faltan de más
     let icf = icfBase(y) + (M.icf || 0) - 0.015 * pres + 0.004 * (youngMood - 50) + (s.clima < 40 ? -0.05 : 0);
-    icf = clamp(icf, 0.9, 2.1);
+    icf = clamp(icf, Z.icfMin, Z.es ? 2.1 : 2.6);
     let births = 0; for (let a = 15; a <= 49; a++) births += pf[a] * ASFR[a - 15] * icf * 0.93;
     const bM = births * 105.5 / 205.5; nm[0] = bM * (1 - 0.0028); nf[0] = (births - bM) * (1 - 0.0028); deaths += births * 0.0028;
     // Migración
-    let emig = 0; if (youngMood < 40) emig = clamp(20 + (40 - youngMood) * 6, 20, 80); emig = Math.max(0, emig + (M.emig || 0));
-    let mig = migBase(y) + (M.mig || 0) - 15 * (s.u - 10.5); mig = Math.max(-150, mig);
+    let emig = 0; if (youngMood < 40) emig = clamp(20 + (40 - youngMood) * 6, 20, 80); emig = Math.max(0, emig + (M.emig || 0)) * Z.N * (Z.es ? 1 : 0.5);
+    let mig = migBase(y) + ((M.mig || 0) - 15 * (s.u - Z.u0)) * Z.N; mig = Math.max(Z.es ? -150 : Math.min(-150 * Z.N, Z.mig * 1.5), mig);
     for (let a = 0; a <= MAXA; a++) { nm[a] += mig * 1000 * MIGP[a] * 0.5; nf[a] += mig * 1000 * MIGP[a] * 0.5; }
     for (let a = 22; a <= 35; a++) { nm[a] -= emig * 1000 / 28; nf[a] -= emig * 1000 / 28; }
     for (let a = 0; a <= MAXA; a++) { nm[a] = Math.max(0, nm[a]); nf[a] = Math.max(0, nf[a]); }
@@ -306,9 +324,9 @@ function run(cfg) {
     for (let a = 0; a <= MAXA; a++) { const t = nm[a] + nf[a]; tot += t; if (a >= 65) p65 += t; if (a >= 16 && a < 65) p1664 += t; if (a >= 3 && a <= 22) p322 += t; if (a >= 80) p80 += t; else if (a >= 65) p6579 += t; }
     // ---- Edad de jubilación ----
     const e0avg = (e0m + e0f) / 2;
-    let retAge = 67 + (M.retAge || 0) + ((M.retLink || 0) > 0 ? Math.max(0, (e0avg - 84.0)) * 0.66 * Math.min(1, M.retLink) : 0);
-    retAge = clamp(Math.round(retAge * 2) / 2, 63, 72);
-    const effRet = 65.3 + 0.7 * Math.min(1, (y - Y0) / 15) + (retAge - 67) * 0.7 + (M.effRet || 0);
+    let retAge = Z.ret + (M.retAge || 0) + ((M.retLink || 0) > 0 ? Math.max(0, (e0avg - Z.e0ref)) * 0.66 * Math.min(1, M.retLink) : 0);
+    retAge = clamp(Math.round(retAge * 2) / 2, Z.ret - 4, Z.ret + 5);
+    const effRet = Z.ret - 1.7 + 0.7 * Math.min(1, (y - Y0) / 15) + (retAge - Z.ret) * 0.7 + (M.effRet || 0);
     // ---- Cuidados (dependencia) ----
     const dependents = p80 * 0.27 + p6579 * 0.045;
     const coverage = clamp(0.79 - 0.002 * (y - Y0) + (M.coverage || 0) * (0.85 + 0.3 * (admin - 0.7)), 0.4, 0.99);
@@ -329,18 +347,18 @@ function run(cfg) {
     }
     L -= carersOut;
     // Paro
-    const cyc = 6 * (w.trade < 100 ? (100 - w.trade) / 100 : 0) * (1 + (M.depT || 0)) + 3 * Math.max(0, w.dOil) / 100 * (1 + (M.depE || 0)) + 0.8 * w.supply * (1 + (M.depS || 0)) * 0.5;
-    let u = lerp(10.5, 8.5, (y - Y0) / 12) - 1.5 * clamp((y - 2039) / 21, 0, 1) /* con menos gente en edad de trabajar, el paro sigue bajando hasta 2060 */ + (M.unemp || 0) + cyc + (s.clima < 30 ? 1.5 : 0) + (M.autoU || 0);
-    u = clamp(u, 2.5, 30);
+    const eF = Z.eF, cyc = 6 * (w.trade < 100 ? (100 - w.trade) / 100 : 0) * (1 + (M.depT || 0)) + 3 * eF * Math.max(0, w.dOil) / 100 * (1 + (M.depE || 0)) + 0.8 * w.supply * (1 + (M.depS || 0)) * 0.5;
+    let u = lerp(Z.u0, Z.u0 * 8.5 / 10.5, (y - Y0) / 12) - 1.5 * Z.u0 / 10.5 * clamp((y - 2039) / 21, 0, 1) /* con menos gente en edad de trabajar, el paro sigue bajando hasta 2060 */ + (M.unemp || 0) + cyc + (s.clima < 30 ? 1.5 : 0) + (M.autoU || 0);
+    u = clamp(u, Z.uMin, 30);
     const E = L * (1 - u / 100);
     const viv = casas(s, M, X, u, y);
     // Productividad
     const autom = (y - Y0) * 1 + (M.autom || 0);
-    const debtDrag = s.debt > 120 ? Math.min(0.03, (s.debt - 120) * 0.0004) : 0;
-    const worldDrag = 0.03 * (1 + (M.depE || 0)) * Math.max(0, (w.oil - 100) / 100) + 0.05 * (1 + (M.depT || 0)) * Math.max(0, (100 - w.trade) / 100) + 0.012 * (1 + (M.depS || 0)) * w.supply;
+    const debtDrag = s.debt > 120 + Z.D ? Math.min(0.03, (s.debt - 120 - Z.D) * 0.0004) : 0;
+    const worldDrag = 0.03 * eF * (1 + (M.depE || 0)) * Math.max(0, (w.oil - 100) / 100) + 0.05 * (1 + (M.depT || 0)) * Math.max(0, (100 - w.trade) / 100) + 0.012 * (1 + (M.depS || 0)) * w.supply;
     const climDmg = clamp(0.08 + 0.012 * (y - Y0) * (1 + (M.climDmg || 0)), 0, 2) * ((w.evActive || []).includes('dana') ? 3 : 1);
-    if (!s.P0) s.P0 = 1.7e12 / E;
-    s.prodTrend = (s.prodTrend || 1) * (1.008 + 0.002 * autom / 50) * (1 - debtDrag * 0.1);
+    if (!s.P0) s.P0 = Z.gdp / E;
+    s.prodTrend = (s.prodTrend || 1) * (1.008 + 0.002 * autom / 50) * (1 - debtDrag * 0.1); if (!Z.es) s.prodTrend *= 1 + 0.007 * Math.log(49318 / (Z.pc * s.prodTrend)); // los países pobres crecen más deprisa, como en la clasificación
     const P = s.P0 * s.prodTrend * (s.clima < 45 ? 0.996 : 1) * (1 + (M.prod || 0) / 100) * (1 - worldDrag) * (1 - climDmg / 100);
     const gdp = E * P;
     const g = s.gdpPrev ? gdp / s.gdpPrev - 1 : 0.02;
@@ -349,7 +367,7 @@ function run(cfg) {
     const declared = (1 - shadow / 100) / 0.85;
     // Inflación (viene de fuera, filtrada por las dependencias)
     const dE = clamp(1 + (M.depE || 0), 0.4, 1.6), dF = clamp(1 + (M.depF || 0), 0.4, 1.6), dT = clamp(1 + (M.depT || 0), 0.4, 1.6), dS = clamp(1 + (M.depS || 0), 0.4, 1.6), dR = clamp(1 + (M.depR || 0), 0.4, 1.6);
-    const iE = 0.04 * dE * w.dOil, iF = 0.03 * dF * w.dFood, iT = 0.03 * dT * w.dTrade, iS = 0.5 * dS * (w.supply - 0.2), iI = clamp((M.ipc || 0) + 0.1 * (10.5 - u) / 2, -0.5, 0.5);
+    const iE = 0.04 * eF * dE * w.dOil, iF = 0.03 * dF * w.dFood, iT = 0.03 * dT * w.dTrade, iS = 0.5 * dS * (w.supply - 0.2), iI = clamp((M.ipc || 0) + 0.1 * (Z.u0 - u) / 2, -0.5, 0.5);
     let infl = y === Y0 ? 3.0 : 2 + iE + iF + iT + iS + iI;
     infl = clamp(infl, -1.5, 14);
     s.priceIdx *= 1 + infl / 100;
@@ -363,9 +381,9 @@ function run(cfg) {
     cnt *= 0.995;
     const newcomers = (s.pop[0][Math.floor(effRet)] + s.pop[1][Math.floor(effRet)]) * 0.95;
     const careerAvg = 1;
-    const repl = clamp(0.82 * (1 + (M.repl || 0)), 0.3, 1.1);
-    const maxPen = 3481 * (1 + (M.maxPen || 0)) * Math.pow(1.004, y - Y0);
-    const minPenV = 900 * (1 + (M.minPen || 0));
+    const repl = clamp(0.82 * (1 + (M.repl || 0)), 0.3, 1.1) * Z.rk;
+    const maxPen = 3481 * Z.pk * (1 + (M.maxPen || 0)) * Math.pow(1.004, y - Y0);
+    const minPenV = 900 * Z.pk * (1 + (M.minPen || 0));
     const newPen = clamp(wage / 14 * repl * careerAvg, minPenV, maxPen);
     // Revalorización real
     let rv;
@@ -377,13 +395,13 @@ function run(cfg) {
     if (y === Y0) rv = 1;
     const prevCnt = s.prevPenCount || cnt;
     const stay = Math.max(0, prevCnt - Math.max(0, prevCnt + newcomers - cnt));
-    s.avgPen = y === Y0 ? 1516 : (stay * s.avgPen * rv + Math.max(0, cnt - stay) * newPen) / cnt;
+    s.avgPen = y === Y0 ? 1516 * Z.pk : (stay * s.avgPen * rv + Math.max(0, cnt - stay) * newPen) / cnt;
     // Impago: tras una quiebra se paga solo una parte de cada pensión (75 % el primer año, 5 puntos más cada año)
     const dt = s.defY != null ? y - s.defY : 99, pay = (dt >= 1 && dt <= 5 ? 0.7 + 0.05 * dt : 1) * (1 + Math.max(-0.3, M.penCut || 0));
     const payPrev = s.pay || 1; s.pay = pay;
-    const minLift = (M.minPen || 0) * 0.32 * 900 / s.avgPen; // las mínimas suben el gasto
+    const minLift = (M.minPen || 0) * 0.32 * 900 * Z.pk / s.avgPen; // las mínimas suben el gasto
     const penSpend = cnt * s.avgPen * s.penK * pay * (1 + minLift) * 14 / gdp * 100 + (M.pgasto || 0);
-    const contrib = (ws / 0.47) * 10.7 * declared + (M.contrib || 0);
+    const contrib = (ws / 0.47) * Z.con * declared + (M.contrib || 0);
     // MEI → hucha
     const mei = Math.max(0, (y <= 2029 ? lerp(0.9, 1.2, (y - 2026) / 3) : 1.2) + (M.mei || 0));
     const meiRev = mei * 0.3 * declared; // % del PIB
@@ -393,26 +411,26 @@ function run(cfg) {
     s.hucha = Math.max(0, s.hucha * (1 + 0.004 + (M.huchaRet || 0) / 100) + (meiRev - huchaUse) * gdp / 100 / 1e9);
     // ---- Resto del presupuesto ----
     if (!s.base) s.base = { s65: p65 / tot, s322: p322 / tot, dep: dependents };
-    const health = 6.6 * (0.6 + 0.4 * (p65 / tot) / s.base.s65) + (M.health || 0);
-    const edu = 4.3 * (p322 / tot) / s.base.s322 + (M.edu || 0);
-    const depSpend = 0.75 * (dependents * coverage) / (s.base.dep * 0.79) * (1 - (M.copago || 0));
+    const health = 6.6 * Z.hz * (0.6 + 0.4 * (p65 / tot) / s.base.s65) + (M.health || 0);
+    const edu = 4.3 * Z.ez * (p322 / tot) / s.base.s322 + (M.edu || 0);
+    const depSpend = 0.75 * Z.dz * (dependents * coverage) / (s.base.dep * 0.79) * (1 - (M.copago || 0));
     const interest = s.debt * s.i / 100;
     // Crisis de deuda: saltan los recortes y las subidas de impuestos automáticos
-    const jobless = 1.5 * u / 10.5 * (1 + B.par / 100);
-    const otherPrimary = -2.45 + (health - 6.6) + (edu - 4.3) + (depSpend - 0.75) + (M.spend || 0) - (M.tax || 0) + bSpend - bTax + 1.5 * u / 10.5 * B.par / 100 - (meiRev - 0.27) - 0.6 * (declared - 1) * 30 + climDmg * 0.5 + 0.12 * (u - 10.5) + (s.clima < 30 ? 0.6 : 0);
+    const jobless = 1.5 * u / Z.u0 * (1 + B.par / 100);
+    const otherPrimary = Z.k0 - Z.adj * Math.min(1, (y - Y0) / 30) + (health - 6.6 * Z.hz) + (edu - 4.3 * Z.ez) + (depSpend - 0.75 * Z.dz) + (M.spend || 0) - (M.tax || 0) + bSpend - bTax + 1.5 * u / Z.u0 * B.par / 100 - (meiRev - 0.27) - 0.6 * (declared - 1) * 30 + climDmg * 0.5 + 0.12 * (u - Z.u0) + (s.clima < 30 ? 0.6 : 0);
     const prim = (penGapRaw - huchaUse) + otherPrimary; // déficit antes de intereses y de recortes forzosos
     const defPre = prim + interest;
     // Con mucha deuda nadie presta sin condiciones: saltan recortes forzosos, más duros cuanto mayor es la deuda
-    const press = clamp((s.debt - 125) / 45, 0, 1);
-    const tgt = clamp(press * (defPre - 2) + 0.04 * Math.max(0, s.debt - 150), 0, s.resc ? 26 : 18);
-    s.aust = Math.max(0, (s.aust || 0) + clamp((tgt - (s.aust || 0)) * 0.3, s.debt < 150 ? -2.5 : -0.8, 3));
+    const press = clamp((s.debt - 125 - Z.D) / 45, 0, 1);
+    const tgt = clamp(press * (defPre - 2) + 0.04 * Math.max(0, s.debt - 150 - Z.D), 0, s.resc ? 26 : 18);
+    s.aust = Math.max(0, (s.aust || 0) + clamp((tgt - (s.aust || 0)) * 0.3, s.debt < 150 + Z.D ? -2.5 : -0.8, 3));
     if (cfg.noCrisis) s.aust = 0; // para medir lo que cuesta una ley sin mezclarlo con la crisis
-    let broke = 0; if (s.debt > DEFAULT_AT && !cfg.noCrisis) { s.debt = 170; s.defY = y; s.defN = (s.defN || 0) + 1; broke = 1; } // quiebra: no se paga parte de la deuda
-    if (s.debt > RESC_ON || broke) s.resc = cfg.noCrisis ? 0 : 1; else if (s.debt < RESC_OFF) s.resc = 0;
+    let broke = 0; if (s.debt > DEFAULT_AT + Z.D && !cfg.noCrisis) { s.debt = 170 + Z.D; s.defY = y; s.defN = (s.defN || 0) + 1; broke = 1; } // quiebra: no se paga parte de la deuda
+    if (s.debt > RESC_ON + Z.D || broke) s.resc = cfg.noCrisis ? 0 : 1; else if (s.debt < RESC_OFF + Z.D) s.resc = 0;
     const fundUse = FUND_RET * s.fund;
     const defRaw = defPre - s.aust - fundUse, leak = leakOf(-defRaw), deficit = defRaw + leak;
     // Prima de riesgo: el interés sube con la deuda, sin tope barato
-    const prem = 0.015 * Math.max(0, s.debt - 100) + 0.02 * Math.max(0, s.debt - 150) + (s.clima < 30 ? 1 : 0) + (deficit > 4 ? 0.3 : 0);
+    const prem = 0.015 * Math.max(0, s.debt - 100 - Z.D) + 0.02 * Math.max(0, s.debt - 150 - Z.D) + (s.clima < 30 ? 1 : 0) + (deficit > 4 ? 0.3 : 0);
     const newCost = w.ecb * dR + 0.8 + prem;
     s.i += (newCost - s.i) / (7 * dR); s.i = clamp(s.i, 0.5, 9);
     // El déficit ya incluye los intereses: no se vuelven a sumar aquí
@@ -420,9 +438,9 @@ function run(cfg) {
     const net = s.debt / ((1 + g) * (1 + infl / 100)) + deficit + (M.debt || 0) - (s.fund * (1 + FUND_RET) / (1 + g) - fundUse);
     s.debt = Math.max(0, net); s.fund = clamp(-net, 0, FUND_MAX);
     // ---- Desigualdad, pobreza, territorio, clima ----
-    const gini = clamp(0.315 + (M.gini || 0) + 0.002 * (u - 10.5), 0.22, 0.45);
+    const gini = clamp(Z.gini + (M.gini || 0) + 0.002 * (u - Z.u0), Z.gMin, Z.gMax);
     s.realPenIdx = (s.realPenIdx || 1) * rv;
-    const povGoal = clamp(15 - 30 * (M.minPen || 0) - 25 * (s.penK * pay - 1) + 40 * (1 - s.realPenIdx) * 0.5 + (M.poverty || 0) + 0.4 * (u - 10.5), 3, 40);
+    const povGoal = clamp(Z.pov - 30 * (M.minPen || 0) - 25 * (s.penK * pay - 1) + 40 * (1 - s.realPenIdx) * 0.5 + (M.poverty || 0) + 0.4 * (u - Z.u0), 3, Z.povMax);
     s.pov = s.pov == null ? povGoal : s.pov + (povGoal - s.pov) * (povGoal < s.pov ? 0.12 : 0.35); const poverty = s.pov; // mejora poco a poco, en 10 o 15 años; empeora más deprisa
     const rural = clamp(15 - 0.07 * (y - Y0) + (M.rural || 0), 5, 25);
     const temp = 1.5 + 0.028 * (y - Y0);
@@ -432,9 +450,9 @@ function run(cfg) {
     const imm = { p: 0, w: 0, y: 0 };
     // sin problema a la vista, la gran reforma enfada más; en plena crisis se entiende mejor
     for (const e of eff) if (e.dec.year === y && e.annulled == null && counts(e, y)) { let m = e.opt.mo || [0, 0, 0]; if (e.opt.mod) m = m.map(x => e.dec.cri ? (x < 0 ? x / 2 : x) : e.dec.calm ? x - 4 : x); const pol = e.opt.f === 'EI' || e.opt.f === 'ED' ? 1.5 : e.opt.f === 'T' ? 0 : 0.5; imm.p += tired(m[0], s.moodP) - pol; imm.w += tired(m[1], s.moodW) - pol; imm.y += tired(m[2], s.moodY) - pol; }
-    s.moodP += 0.08 * (55 + (M.moodP || 0) - 0.5 * (s.aust || 0) - s.moodP) + 70 * (rv - 1) + 90 * (s.penK - penKPrev) + 60 * (pay - payPrev) + imm.p - inflHit * 0.5 - (waitlist - (s.waitPrev || waitlist)) / 4e4 + (M.moodPf || 0);
-    s.moodW += 0.08 * (55 + (M.moodW || 0) - 0.5 * (s.aust || 0) - 0.9 * (retAge - 67) - s.moodW) + 60 * realWageG - 1.5 * dU + imm.w - inflHit - 0.5 * ((M.tax || 0) + (M.contrib || 0) > 0.3 ? 1 : 0) + (M.moodWf || 0);
-    s.moodY += 0.08 * (55 - 2 * pres + (M.moodY || 0) - 0.5 * (s.aust || 0) - 0.04 * Math.min(150, Math.max(0, s.debt - 110)) - s.moodY) - 2.5 * dU + imm.y - inflHit * 0.8 + (M.moodYf || 0);
+    s.moodP += 0.08 * (55 + (M.moodP || 0) - 0.5 * (s.aust || 0) - s.moodP) + 70 * (rv - 1) + 90 * (s.penK - penKPrev) + 60 * (pay - payPrev) + imm.p - inflHit * 0.5 - (waitlist - (s.waitPrev || waitlist)) / 4e4 / Z.N + (M.moodPf || 0);
+    s.moodW += 0.08 * (55 + (M.moodW || 0) - 0.5 * (s.aust || 0) - 0.9 * (retAge - Z.ret) - s.moodW) + 60 * realWageG - 1.5 * dU + imm.w - inflHit - 0.5 * ((M.tax || 0) + (M.contrib || 0) > 0.3 ? 1 : 0) + (M.moodWf || 0);
+    s.moodY += 0.08 * (55 - 2 * pres + (M.moodY || 0) - 0.5 * (s.aust || 0) - 0.04 * Math.min(150, Math.max(0, s.debt - 110 - Z.D)) - s.moodY) - 2.5 * dU + imm.y - inflHit * 0.8 + (M.moodYf || 0);
     s.moodP = clamp(s.moodP, 0, 100); s.moodW = clamp(s.moodW, 0, 100); s.moodY = clamp(s.moodY, 0, 100);
     let a1829 = 0, a3066 = 0, a67 = 0; for (let a = 18; a <= MAXA; a++) { const t = s.pop[0][a] + s.pop[1][a]; if (a < 30) a1829 += t; else if (a < retAge) a3066 += t; else a67 += t; }
     s.clima = (a1829 * s.moodY + a3066 * s.moodW + a67 * s.moodP) / (a1829 + a3066 + a67);
@@ -445,7 +463,7 @@ function run(cfg) {
       penCount: cnt, avgPen: s.avgPen, newPen, penSpend, contrib, penGap: penGapRaw, huchaUse, hucha: s.hucha, mei,
       deficit, leak, serv, laws: M.spend || 0, taxes: BUD.imp.base + (M.tax || 0) + bTax, meiRev, prim, interest, jobless, B, resc: s.resc, cut, cutRich: rich, both, txUp: tx, broke, defN: s.defN || 0, penK: s.penK, pay, fund: s.fund, fundUse, debt: s.debt, aust: s.aust, i: s.i, prem, health, edu, depSpend, dependents, waitlist, coverage, carersOut,
       viv, falta: viv.falta * 1000, gini, poverty, rural, temp, climDmg, admin, dep: [dE, dF, dT, dS, dR], moodP: s.moodP, moodW: s.moodW, moodY: s.moodY, clima: s.clima, bTax,
-      world: w, afil: E / cnt, priv: M.priv || 0, repl, minPenV, maxPen, shocks: w.shocks, events: w.events, annulled: Object.assign({}, s.annulled), credib: deficit < 3 && s.debt < 120 ? 2 : deficit < 4 ? 1 : 0 };
+      world: w, afil: E / cnt, priv: M.priv || 0, repl, minPenV, maxPen, shocks: w.shocks, events: w.events, annulled: Object.assign({}, s.annulled), credib: deficit < 3 && s.debt < 120 + Z.D ? 2 : deficit < 4 ? 1 : 0 };
     if (cfg.pyr && (cfg.pyr === true || cfg.pyr.includes(y))) rec.pop = [nm.slice(), nf.slice()];
     H.push(rec);
   }
@@ -495,7 +513,7 @@ const CHV = {
   obra: [(a, b) => (a.viv.hecho - b.viv.hecho) * 1000, 'm', 1, 200],
   altosC: [M1(h => h.contrib), 'm', 0, 50], altosT: [M1(h => h.taxes), 'm', 0, 50], cotizE: [(a, b) => (a.contrib * a.gdp - b.contrib * b.gdp) / 100 / 1e6, 'm', 1, 50], servG: [M1(h => h.laws), 'm', 0, 50], cuidan: [(a, b) => a.carersOut - b.carersOut, 'm', -1, 100],
   hogar: [(a, b) => (a.taxes - b.taxes) * b.gdp / 100 / (b.viv.vivir * 1000), 'm', -1, 1], depE4: [(a, b) => (a.dep[0] / b.dep[0] - 1) * 100, 'c', -1, 0.5], vidas: [(a, b) => b.deaths - a.deaths, 'y', 1, 50], pibY: [(a, b) => (a.gdp - b.gdp) / 1e6, 'y', 1, 100],
-  ayudaY: [M1(h => h.laws), 'y', 1, 50], bono: [(a, b) => (a.laws - b.laws) * b.gdp / 100 / 3000, 'y1', 1, 1000], multa: [M1(h => h.debt), 'y1', -1, 50], acoge: [(a, b) => (a.mig + a.emig - b.mig - b.emig) * 1000, 'y', 0, 300], cotizY: [M1(h => h.contrib), 'y1', 1, 50], auton: [(a, b) => (b.contrib - a.contrib) * b.gdp / 100 / AUTONOMOS, 'y1', 1, 1],
+  ayudaY: [M1(h => h.laws), 'y', 1, 50], bono: [(a, b) => (a.laws - b.laws) * b.gdp / 100 / 3000, 'y1', 1, 1000], multa: [M1(h => h.debt), 'y1', -1, 50], acoge: [(a, b) => (a.mig + a.emig - b.mig - b.emig) * 1000, 'y', 0, 300], cotizY: [M1(h => h.contrib), 'y1', 1, 50], auton: [(a, b) => (b.contrib - a.contrib) * b.gdp / 100 / (AUTONOMOS * Z.N), 'y1', 1, 1],
   nomina: [(a, b) => -((a.contrib + a.taxes) - (b.contrib + b.taxes) + (a.mei - b.mei) * 0.3) * b.gdp / 100 / b.E / 12, 'm', 1, 1], servicios: [(a, b) => a.serv - b.serv, 'm', 1, 0.1], prima: [(a, b) => a.i - b.i, 'm', -1, 0.01], gestion: [(a, b) => (a.admin / b.admin - 1) * 100, 'f', 1, 0.5], salarios: [(a, b) => (a.wage - b.wage) / 14, 'm', 1, 1],
 };
 function chipVals(cfg, id, year, chips, mult, post) {
@@ -505,7 +523,7 @@ function chipVals(cfg, id, year, chips, mult, post) {
     if (c[1] === '=' || (c[2] === 'Alquiler' && id.startsWith('topes'))) return null; // el precio del alquiler no se calcula
     const k = CHIPID[id + '|' + c[2]] || CHIPOF[c[0] + '|' + c[2]] || CHIPOF[c[2]]; if (!k) return null; const [f, w, g, min] = CHV[k]; let v = 0;
     if (id === 'auto_enrol' && k === 'nomina') v = -0.03 * B[year + 1 - Y0].wage / 14; // el 3 % del sueldo que va al plan
-    else if (k === 'auton') v = (id === 'dil_autonomos_0' ? 1 : -1) * 0.0004 * mult * B[year + 1 - Y0].gdp / AUTONOMOS; // la cuota sola, sin el efecto del fraude
+    else if (k === 'auton') v = (id === 'dil_autonomos_0' ? 1 : -1) * 0.0004 * mult * B[year + 1 - Y0].gdp / (AUTONOMOS * Z.N); // la cuota sola, sin el efecto del fraude
     else if (w === 'y') v = f(...at(year)); else if (w === 'y1') v = f(...at(year + 1)); else if (w === 'f') v = f(...at(year + 12)); else { const n = w === 'c' ? 4 : 12; for (let i = 1; i <= n; i++) v += f(...at(year + i)) / n; }
     return Math.abs(v) < min ? null : { k, v, good: g ? v * g > 0 : c[3] === 1 };
   });
@@ -557,7 +575,7 @@ function payslip(g, job, h, on, dole) {
 function staff(h, on, t) {
   const k = h.wage / W26, w = 19000 * k * (1 + (on('smi_sube') >= 0 ? 0.05 : 0) - (on('smi_cong') >= 0 ? 0.03 : 0) - (on('smi_sector') >= 0 ? 0.05 : 0));
   const cost = w * (1 + 0.3135 + Math.max(0, h.mei) / 120 - (on('bajar_cot') >= 0 ? 0.01 : 0)), hrs = on('j32') >= 0 ? 0.86 : on('j375') >= 0 ? 0.96 : 1;
-  const rev = 25500 * k * 1.15 * t * hrs * (1 - 1.5 * (h.u - 10) / 100);
+  const rev = 25500 * k * 1.15 * t * hrs * (1 - 1.5 * (h.u - Z.u0 + 0.5) / 100);
   return { w, cost, rev, gain: rev - cost };
 }
 
@@ -569,7 +587,7 @@ const RENT = 15.3, SALE = 2823, ROOM = 430, LIVE = 9390, KID = 3600, HYP = 0.030
 const COSTS = { biz: [6000, 20000], cur: 6000, sol: 4000, emp: 1500 };
 function lawOn(eff, y) { return id => { let v = -1; for (const e of eff) if (e.dec.id === id && e.annulled == null && y > e.dec.year && counts(e, y)) v = Math.max(v, y - e.dec.year - 1); return v; }; }
 function homeQuote(h, v, age, on) { // al año, tu parte
-  const T = HOME[v], k = h.wage / W26, P = k * clamp(1 + 0.15 * (h.falta - 1.01e6) / 1e6, 0.7, 1.6);
+  const T = HOME[v], k = h.wage / W26, P = k * clamp(1 + 0.15 * (h.falta / Z.N - 1.01e6) / 1e6, 0.7, 1.6);
   if (v === 'fam') return { cost: 1800 * k };
   const cap = (on('topes_mas') >= 0 ? 0.95 : 1) * (on('topes_fuera') >= 0 ? 1.05 : 1), bono = age <= 35 && on('dil_huelga_jov_1') >= 0 && on('dil_huelga_jov_1') < 4;
   const less = r => bono ? Math.max(r * 0.4, r - 3000) : r, bills = 1080 * k;
@@ -586,11 +604,11 @@ function inheritTax(x, h, on) {
   for (const [hi, r] of ISD) { if (b <= lo) break; t += (Math.min(b, hi) - lo) * r; lo = hi; }
   return t * k * (on('fortunas') >= 0 ? 1.2 : 0.25);
 }
-const CAREFEE = 25842, STAGE = [[0, '🔨', 'Taller'], [1e5, '🏭', 'Pyme'], [1e6, '🏢', 'Empresa mediana'], [5e6, '🏙️', 'Gran empresa'], [2.5e7, '🎩', 'Magnate'], [1e9, '🦄', 'Milmillonario'], [1e10, '🌐', 'Gigante mundial'], [1.252e11, '👑', 'Número 1 de España'], [8.8e11, '🚀', 'Número 1 del mundo']];
+const CAREFEE = 25842, STAGE = [[0, '🔨', 'Taller'], [1e5, '🏭', 'Pyme'], [1e6, '🏢', 'Empresa mediana'], [5e6, '🏙️', 'Gran empresa'], [2.5e7, '🎩', 'Magnate'], [1e9, '🦄', 'Milmillonario'], [1e10, '🌐', 'Gigante mundial'], [1.252e11, '👑', 'Número 1 del país'], [8.8e11, '🚀', 'Número 1 del mundo']];
 // Apuestas de empresa: te juegas la empresa entera y el resultado se sabe a los 3 años. [valor mínimo, [[probabilidad, por cuánto se multiplica]…]]. Supuesto del juego
 const BETS = { ext: [3e5, [[0.45, 0.5], [0.4, 2], [0.15, 3.5]]], ia: [1e6, [[0.5, 0.2], [0.3, 3], [0.2, 10]]], coh: [1e7, [[0.6, 0.1], [0.2, 5], [0.17, 20], [0.03, 100]]] };
 function betOdds(id, h, on) { // tus votos mueven la suerte: ciencia y menos trámites ayudan; mucho paro, estorba
-  const b = 1 + clamp(h.B.cie / 200 + (on('menos_control') >= 0 ? 0.05 : 0) - Math.max(0, h.u - 11) * 0.03, -0.25, 0.25), L = BETS[id][1].slice(1).map(x => [x[0] * b, x[1]]);
+  const b = 1 + clamp(h.B.cie / 200 + (on('menos_control') >= 0 ? 0.05 : 0) - Math.max(0, h.u - Z.u0 - 0.5) * 0.03, -0.25, 0.25), L = BETS[id][1].slice(1).map(x => [x[0] * b, x[1]]);
   return [[1 - L.reduce((s, x) => s + x[0], 0), BETS[id][1][0][1]], ...L];
 }
 function betRoll(O, r) { let c = 0; for (const x of O) { c += x[0]; if (r < c) return x[1]; } return O[O.length - 1][1]; }
@@ -600,7 +618,7 @@ const fuelK = (h, on) => clamp((0.55 + 0.45 * h.dep[0]) * (1 + 0.3 * h.iE) * (on
 const smiK = on => 1 + (on('smi_sube') >= 0 ? 0.07 : 0) - (on('smi_cong') >= 0 ? 0.05 : 0) - (on('smi_sector') >= 0 ? 0.08 : 0);
 function yearly(h, on, age) { const k = h.wage / W26, f = fuelK(h, on), s = smiK(on); // al año
   return { car1: (1400 + 1200 * f) * k, car2: (1200 + 400 * f) * k, buy1: 20000 * k, buy2: 28000 * k, dom1: 1350 * s * k, dom2: 11300 * s * k, seg: 888 * k * (age < 40 ? 0.8 : age < 55 ? 1 : age < 65 ? 1.5 : age < 75 ? 2.2 : 3), care: CAREFEE * k }; }
-function flatQuote(h, on) { const k = h.wage / W26, P = k * clamp(1 + 0.15 * (h.falta - 1.01e6) / 1e6, 0.7, 1.6), cap = (on('topes_mas') >= 0 ? 0.95 : 1) * (on('topes_fuera') >= 0 ? 1.05 : 1), price = 60 * SALE * P;
+function flatQuote(h, on) { const k = h.wage / W26, P = k * clamp(1 + 0.15 * (h.falta / Z.N - 1.01e6) / 1e6, 0.7, 1.6), cap = (on('topes_mas') >= 0 ? 0.95 : 1) * (on('topes_fuera') >= 0 ? 1.05 : 1), price = 60 * SALE * P;
   return { price, entry: price * 0.3, loan: price * 0.8, pay: price * 0.8 * HYP / (1 - Math.pow(1 + HYP, -25)), rent: 60 * RENT * 12 * P * cap * 0.92 * 0.85 }; }
 const BOSS = 0.03; // si no trabajas en tu negocio lo lleva un encargado: crece 3 puntos menos al año (supuesto)
 const INV = [[0, 0], [0.03, 0.24], [0.045, 0.4], [0, 1.5]]; // cuenta, fondo, bolsa, cripto: media y vaivén (solo partidas antiguas)
@@ -615,7 +633,7 @@ function invRate(t, y, seed, past, h, h1) { // h, h1: este año y el anterior
   return Math.exp(Math.log(1 + m) + sd * z) - 1 + cy;
 }
 function growth(h, on, t, K) { // cuánto crece tu empresa en un año
-  let g = 0.03 + (t - 0.9) * 0.22 - 0.01 * (h.u - 10) + (on('menos_control') >= 0 ? 0.01 : 0) + (on('bajar_cot') >= 0 ? 0.005 : 0) - (on('j32') >= 0 ? 0.03 : on('j375') >= 0 ? 0.008 : 0) - (on('smi_sube') >= 0 ? 0.003 : 0);
+  let g = 0.03 + (t - 0.9) * 0.22 - 0.01 * (h.u - Z.u0 + 0.5) + (on('menos_control') >= 0 ? 0.01 : 0) + (on('bajar_cot') >= 0 ? 0.005 : 0) - (on('j32') >= 0 ? 0.03 : on('j375') >= 0 ? 0.008 : 0) - (on('smi_sube') >= 0 ? 0.003 : 0);
   if (g > 0 && K > 1e5) g /= 1 + 0.35 * Math.log10(K / 1e5); return g; // cuanto más grande, más cuesta crecer
 }
 function family(seed) { const c = 50 + Math.floor(hash(seed, 'padres') * 9), n = 3 + Math.floor(hash(seed, 'cuida') * 4), H = 30000 + 270000 * Math.pow(hash(seed, 'herencia'), 1.5); return { care: c, end: c + n, own: 83 + Math.floor(hash(seed, 'mayor') * 6), gifts: [[c - 2, H / 3], [c + n, H * 2 / 3]] }; }
@@ -735,7 +753,7 @@ function working(cfg, R, birth, Y, skip) {
     let g = h.wage * EDU[edu].w * ageW(a);
     if (edu === 'fp' && on('fpdual') >= 3) g *= 1.03;
     if (job === 'fun') { g *= EDU[edu].pub * (1 - Math.min(0.06, h.aust * 0.006)); if (on('recortes') >= 0) g *= 0.96; if (on('reducir_deuda') >= 0) g *= 0.97; }
-    if (job === 'aut') { g *= (0.85 + (1.1 + (luckB - 1.1) * Math.min(1, seen / 8) - 0.85) * Math.min(1, Math.max(biz, old) / 8)) * (1 - 1.5 * (h.u - 10) / 100); biz++; if (y < now) seen++; if (on('menos_control') >= 0) g *= 1.03; if (on('factura_e') >= 0) g *= 0.99;
+    if (job === 'aut') { g *= (0.85 + (1.1 + (luckB - 1.1) * Math.min(1, seen / 8) - 0.85) * Math.min(1, Math.max(biz, old) / 8)) * (1 - 1.5 * (h.u - Z.u0 + 0.5) / 100); biz++; if (y < now) seen++; if (on('menos_control') >= 0) g *= 1.03; if (on('factura_e') >= 0) g *= 0.99;
       const lv = cnt('biz'); g *= 1 + (lv > 0 ? 0.06 : 0) + (lv > 1 ? 0.1 : 0);
       const n = clamp(cnt('emp'), 0, 3);
       if (n) { team = staff(h, on, 0.85 + (1.1 + (luckB - 1.1) * Math.min(1, seen / 8) - 0.85) * Math.min(1, Math.max(biz, old) / 8)); team.n = n; g = Math.max(g + n * team.gain, 1000); } }
@@ -769,7 +787,7 @@ function working(cfg, R, birth, Y, skip) {
 // cfg.now: año actual. cfg.dead: true si ya has muerto (cuenta lo cobrado de verdad, no lo esperado).
 let preMemo = { k: '', r: null };
 function preRun(cfg, decs, bud) {
-  const k = JSON.stringify([cfg.seed, cfg.known, cfg.birth, cfg.mult, cfg.noHid, cfg.noTc, cfg.noShocks, decs, bud]);
+  const k = JSON.stringify([Z.id, cfg.seed, cfg.known, cfg.birth, cfg.mult, cfg.noHid, cfg.noTc, cfg.noShocks, decs, bud]);
   if (preMemo.k !== k) preMemo = { k, r: run(Object.assign({}, cfg, { decisions: decs, budget: bud, until: cfg.birth + 75 })) };
   return preMemo.r;
 }
@@ -782,7 +800,7 @@ function retirement(cfg) {
   const pre = preR.H;
   let Y = null;
   for (const h of pre) if (h.y - birth >= h.retAge) { Y = h.y; break; }
-  if (!Y) Y = birth + 67;
+  if (!Y) Y = birth + Math.round(Z.ret);
   const R = Y - birth;
   const hy = pre[Y - Y0];
   // Carrera de cotización: de los 23 años a la jubilación, menos el paro que te tocó
@@ -851,5 +869,26 @@ function score(j, r, y) {
   return { pen, pais, feliz, total, n, medal, low, country, mood };
 }
 
-G.Engine = { leakOf, CUT, chipVals, BUD, topOf, BKEYS, budgetPlan, costOf, RESC_ON, RESC_OFF, DEFAULT_AT, score, inForce, Y0, hash, clamp, lerp, run, retirement, working, homeQuote, staff, lawOn, yearly, flatQuote, growth, inheritTax, stageOf, STAGE, BETS, betOdds, HOME, COSTS, STYLE, W26, EDU, LIFELAW, buildWorld, calmWorld, initPop, remLife };
+// Cambia de país. C: fila de paises.js; I: datos de inicio.js. Sin datos (o con España) deja el motor como siempre.
+const MADE = {};
+function setCountry(id, C, I) {
+  if (!I || !C) { Z = ESPZ; for (const k of BKEYS) BUD[k].base = BES[k]; return; }
+  for (const k of BKEYS) BUD[k].base = I.b[k];
+  if (MADE[id]) { Z = MADE[id]; return; }
+  const N = (I.tm + I.tf) / 49.9, e = (I.e0[0] + I.e0[1]) / 2;
+  Z = { id, N, gdp: I.gdp * 1e12, pc: C[1], u0: C[2], uMin: Math.min(2.5, C[2] - 0.5), debt: C[3], D: Math.max(0, C[3] - 100), ret: I.ret, e0: I.e0, e0k: clamp((90.5 - e) / 6.5, 0.8, 2.2), e0ref: e, pov: (C[5] == null ? 13.1 : C[5]) * 15 / 13.1, povMax: 65,
+    gini: C[6] * 0.315 / 33.4, gMin: 0.18, gMax: 0.6, icfMin: 0.6, fert: C[8], mig: I.mig, con: 10.7 / 13.1 * I.b.pen, k0: 0, pk: 1, rk: 1, hz: I.b.san / BES.san, ez: I.b.edu / BES.edu, dz: I.b.dep / BES.dep, eF: clamp(C[9] / 77, 0.2, 1.2), adj: 0, P: pyramid(I) };
+  // Ajuste: el primer año cuadra con el gasto en pensiones del país y con hacia dónde va su deuda según el FMI
+  const go = () => run({ seed: 1, D: { OPT: {}, EVM: {}, LAW: {} }, decisions: [], until: Y0, noShocks: true, noCrisis: true, world: {} }).H[0];
+  let h = go(); Z.pk = I.b.pen / 100 * h.gdp / (h.penCount * 14 * 1516);
+  h = go(); const zz = Z; Z = ESPZ; const h0 = go(); Z = zz; Z.rk = (Z.pk * 1516 / h.wage) / (1516 / h0.wage);
+  h = go(); Z.k0 = clamp((C[4] - C[3]) / 3, -1.2, 1.2) - (h.debt - C[3]);
+  // Reformas que ya están en marcha en los países más envejecidos: sin tocar nada y sin choques, la deuda de 2070 no pasa de 150 (más su listón)
+  const far = () => run({ seed: 1, D: { OPT: {}, EVM: {}, LAW: {} }, decisions: [], until: 2070, noShocks: true, noCrisis: true, world: {} }).H[2070 - Y0].debt;
+  if (far() > 150 + Z.D) { let a = 0, b = 16; for (let i = 0; i < 9; i++) { Z.adj = (a + b) / 2; if (far() > 150 + Z.D) a = Z.adj; else b = Z.adj; } }
+  MADE[id] = Z;
+}
+const cty = () => Z;
+
+G.Engine = { setCountry, cty, get RESC_ON() { return RESC_ON + Z.D; }, get RESC_OFF() { return RESC_OFF + Z.D; }, get DEFAULT_AT() { return DEFAULT_AT + Z.D; }, get CUTS_ON() { return 125 + Z.D; }, leakOf, CUT, chipVals, BUD, topOf, BKEYS, budgetPlan, costOf, score, inForce, Y0, hash, clamp, lerp, run, retirement, working, homeQuote, staff, lawOn, yearly, flatQuote, growth, inheritTax, stageOf, STAGE, BETS, betOdds, HOME, COSTS, STYLE, W26, EDU, LIFELAW, buildWorld, calmWorld, initPop, remLife };
 })(typeof window !== 'undefined' ? window : globalThis);

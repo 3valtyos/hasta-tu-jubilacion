@@ -39,13 +39,13 @@ Eres el desarrollador principal de un juego web educativo en español de España
 
 ## 2. Tecnología
 
-- **HTML + JavaScript sin compilar**, sin frameworks ni paso de build: se abre con doble clic en el navegador. Archivos, en su orden de carga: `fx.js`, `data.js`, `engine.js`, `paises.js`, `ui.js` y `movil.js`:
+- **HTML + JavaScript sin compilar**, sin frameworks ni paso de build: se abre con doble clic en el navegador. Archivos, en su orden de carga: `fx.js`, `clasificacion.js`, `data.js`, `engine.js`, `inicio.js`, `paises.js`, `ui.js` y `movil.js`. Los textos se escriben en español; `idiomas/construir.mjs` crea con el diccionario las copias de `en/`, `fr/` y `de/`:
   - **Datos:** temas y propuestas, dilemas, choques, imprevistos, personajes, mensajes de chat, logros, fuentes, modelos de pensiones, mesa de crisis, casos reales y efectos no contados (todo lo de los anexos).
   - **Motor:** la simulación. **No debe depender del navegador**, para poder ejecutarla sola (pruebas, calibración, medir el equilibrio) y pasarla a TypeScript sin tocar la lógica.
-  - **Países:** los 26 países de la clasificación.
+  - **Países:** los 26 países de la clasificación (`paises.js`) y los datos con los que empieza cada uno (`inicio.js`).
   - **Interfaz** y **efectos** (sonido, animaciones, escalado).
   - **Aviso para navegadores internos** (`movil.js`): si se abre dentro de TikTok, Instagram o Facebook, recomienda copiar el enlace y abrirlo en el navegador para no perder la partida.
-- **Guardado** en el almacenamiento local del navegador (clave `htj-partida-v2`): partida en curso, récord por año de nacimiento y modo, tema claro u oscuro y sonido. La partida no sale del dispositivo. Lo único que se descarga de fuera son las letras (Google Fonts) y los iconos (unpkg). Si se añaden datos nuevos, una partida guardada antes debe seguir cargando.
+- **Guardado** en el almacenamiento local del navegador (clave `htj-partida-v2`): partida en curso, récord por año de nacimiento y modo, tema claro u oscuro y sonido. La partida no sale del dispositivo, salvo la nota si la persona decide publicarla. Lo único que se descarga de fuera son las letras (Google Fonts) y los iconos (unpkg). Si se añaden datos nuevos, una partida guardada antes debe seguir cargando.
 - **Tipografías:** Fredoka (títulos, 500-700) y Nunito (texto, 400-900). **Noto Color Emoji** para que los emojis se vean igual en todos los sistemas.
 - **Determinismo:** todo se simula con una **semilla**. La partida se re-simula desde 2027 con la semilla y la lista de decisiones; así los contrafactuales son exactos. Una vida entera debe calcularse en décimas de segundo.
 - **Efectos de una propuesta** (forma de guardarlos): variable, cantidad, años hasta que empieza, años hasta llegar al máximo y duración (permanente si no se dice). Ánimo inmediato: tres números (pensionistas, trabajadores, jóvenes). Sorpresa oculta: texto, variable, cantidad, probabilidad, años hasta que aparece y si es buena o mala.
@@ -97,8 +97,9 @@ Eres el desarrollador principal de un juego web educativo en español de España
 
 ## 5. Flujo de una partida
 
-### 5.1. Inicio (3 pasos)
-1. **Nombre** (por defecto «Lucía») y **personaje** entre 8 emojis: 👩 🧑 👨 👩🏽 🧑🏾 👨🏻 👧 🧒. Si el personaje no es femenino, los textos van en masculino.
+### 5.1. Inicio (4 pasos)
+0. **Idioma** (español, inglés, francés o alemán) y **país** entre los 26 de la clasificación (§ países). Por defecto, los del navegador. Cambiar de idioma no borra la partida. Cada país arranca con sus datos reales (población, paro, deuda, gasto en pensiones, edad de jubilación, sueldo…); las propuestas, el sistema de reparto y las reglas de impuestos y alquiler son las de España, ajustadas al sueldo del país. Todo se cuenta en euros.
+1. **Nombre** (por defecto uno del país; en España «Lucía») y **personaje** entre 8 emojis: 👩 🧑 👨 👩🏽 🧑🏾 👨🏻 👧 🧒. Si el personaje no es femenino, los textos van en masculino.
 2. **Año de nacimiento** entre 2006 y 2014 (por defecto 2010) y **modo**: partida completa o ⚡ partida corta. Opción de jugar sin cuenta atrás (accesibilidad).
 3. **Explicación** breve del juego. Suena una fanfarria.
 
@@ -120,6 +121,7 @@ Eres el desarrollador principal de un juego web educativo en español de España
 ### 5.4. Muerte y final
 - **La partida acaba al morir, no al jubilarse.** El año de muerte sale de la semilla y de la mortalidad simulada, normalmente **entre los 80 y los 101 años**; nadie muere antes de cobrar 3 años de pensión. No se enseña: solo la esperanza de vida. Es la **misma suerte** en tu partida y en la de referencia, para que la nota sea justa.
 - Despedida y **pantalla final** (§20).
+- **Clasificación mundial de jugadores:** en la pantalla final se puede publicar la nota con un apodo. Se guardan fecha, apodo, país, puntos, versión, idioma y tipo de partida, y solo si se pulsa el botón. Se consulta desde el inicio, la pestaña de clasificación y el final, con filtro por país. Va en una hoja de cálculo de Google (`clasificacion/`); sin dirección en `clasificacion.js`, no se enseña.
 
 ---
 

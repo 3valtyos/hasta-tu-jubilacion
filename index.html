@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hasta tu jubilación</title>
-<meta name="description" content="Vota, mueve el presupuesto y vive toda tu vida en la España de 2027 en adelante. Un juego gratis sobre tus votos y tu pensión.">
+<meta name="description" content="Vota, mueve el presupuesto y vive toda tu vida en uno de 26 países desde 2027. Un juego gratis sobre tus votos y tu pensión.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&family=Noto+Color+Emoji&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
@@ -254,7 +254,8 @@ table.bt tbody tr{animation:popin .4s backwards;animation-delay:calc(var(--i,0)*
 table.bt tbody tr:hover{background:var(--sup2)}
 .sum{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:18px}
 .sum>div{border-radius:20px;padding:20px 22px}
-.sum .pub{background:var(--bien-bg)}.sum .pub.neg{background:var(--mal-bg)}.sum .mine{background:var(--navy);color:#fff}.sum .mine .up{color:#4CC38A}.sum .mine .dn{color:#FF7A66}
+.sum html[lang=de]:not(.mob) nav.side button{font-size:17px;gap:11px}html:not([lang=es]) nav.side .nm{font-size:12.2px;letter-spacing:-.2px}
+.pub{background:var(--bien-bg)}.sum .pub.neg{background:var(--mal-bg)}.sum .mine{background:var(--navy);color:#fff}.sum .mine .up{color:#4CC38A}.sum .mine .dn{color:#FF7A66}
 .sum b{display:block;font-family:Fredoka;font-size:40px;line-height:1.1;margin:6px 0}
 .tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .tag{border-radius:12px;padding:8px 14px;font-weight:800;background:var(--sup2);display:inline-flex;gap:6px;align-items:center}
@@ -352,6 +353,9 @@ table.bt tbody tr:hover{background:var(--sup2)}
 .field input{font:inherit;font-size:22px;padding:14px 18px;border-radius:16px;border:3px solid var(--linea);background:var(--sup);color:var(--tinta);font-weight:800}
 .avs{display:flex;gap:10px;flex-wrap:wrap}.avs button{width:70px;height:70px;border-radius:20px;background:var(--sup2);font-size:42px;display:grid;place-items:center;transition:transform .15s;border:3px solid transparent}
 .avs button:hover{transform:scale(1.1) rotate(-6deg)}.avs button[aria-pressed=true]{border-color:var(--sol);background:var(--sol-bg);transform:scale(1.08)}
+.langs{display:flex;gap:8px;flex-wrap:wrap}.start .langs{margin-top:16px}.langs button{border-radius:14px;padding:10px 18px;font-weight:900;font-size:17px;background:var(--sup2);border:3px solid transparent}.langs button[aria-checked=true]{border-color:var(--sol);background:var(--sol-bg)}
+.ctys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:370px;overflow:auto;margin-top:10px;padding:2px}.ctys button{display:flex;align-items:center;gap:9px;text-align:left;border-radius:13px;padding:8px 10px;font-weight:800;font-size:15.5px;line-height:1.15;background:var(--sup2);border:3px solid transparent}.ctys button:hover{background:var(--sol-bg)}.ctys button[aria-checked=true]{border-color:var(--sol);background:var(--sol-bg)}.ctys .flg{flex:none;width:27px;height:18px;border-radius:3px}
+.ctyi{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700;font-size:15.5px;margin:12px 0 0}
 .years{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}.years button{border-radius:14px;padding:14px 0;font-weight:900;font-size:17px;background:var(--sup2);transition:transform .15s}
 .years button:hover{transform:translateY(-3px)}.years button[aria-pressed=true]{background:var(--sol);color:var(--navy);box-shadow:0 4px 0 #C99500}
 .prog{display:flex;gap:8px;margin-bottom:22px}.prog span{flex:1;height:8px;border-radius:4px;background:var(--linea);transition:background .3s}.prog span.on{background:var(--sol)}
@@ -470,7 +474,7 @@ table.bt tbody tr:hover{background:var(--sup2)}
 .mob .tip{max-width:min(330px,calc(100vw - 20px))}.mob .tip .tv button{padding:8px 0}
 .mob .dil{gap:10px}.mob .dil h1 .em{font-size:30px;margin-right:8px!important}.mob .ring{width:62px;height:62px}.mob .ring b{width:48px;height:48px;font-size:20px}
 .mob .dopts{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}.mob .dopt{padding:14px;font-size:18px;gap:8px}
-.mob table.bt{margin-top:16px;font-size:13.5px}.mob table.bt :is(td,th){padding:9px 5px}
+.mob table.bt{margin-top:16px;font-size:13.5px}.mob table.bt :is(td,th){padding:9px 4px}html:not([lang=es]).mob table.bt{font-size:12px}
 .mob .stamp{position:static;display:inline-block;font-size:20px;border-width:4px;margin:10px 0 0;transform:rotate(-4deg)}
 .mob .sum>div{padding:14px 16px}.mob .sum b{font-size:30px}
 .mob .travel .ty{font-size:104px}.mob .travel .tb{width:78vw}.mob .travel .stats{gap:22px;font-size:15px}.mob .travel .stats b{font-size:24px}
@@ -486,10 +490,12 @@ table.bt tbody tr:hover{background:var(--sup2)}
 .mob .rkl{grid-template-columns:20px 24px minmax(0,1fr) 62px 32px;font-size:15px}.mob .rkl .bar{display:none}.mob .rkp{padding:9px 6px;gap:8px;font-size:16px}
 .mob .pbar{grid-template-columns:minmax(0,1fr) auto}.mob .pbar>:nth-child(2){grid-column:1/-1;grid-row:2}.mob .polc{gap:12px;padding:14px}.mob .polc h2{font-size:26px}
 .mob .mods{gap:8px}.mob .modc{gap:10px}.mob .endn{padding:14px;gap:12px}.mob .medal{font-size:60px}.mob .tl{grid-template-columns:repeat(2,1fr)}
+.pub{background:var(--sol-bg);border-radius:22px;padding:18px 22px;margin:18px 0}.pub h2{font-size:22px;margin:0}.pub p{margin:8px 0 12px;font-size:17px}.pubr{display:flex;gap:10px;flex-wrap:wrap}.pubr input{flex:1 1 180px;min-width:0;font:800 19px Nunito,sans-serif;padding:10px 16px;border-radius:14px;border:3px solid var(--linea);background:var(--sup);color:var(--tinta)}.pub small{display:block;margin-top:8px;font-size:14.5px}
+.jugb{margin-top:14px;align-self:flex-start}#jugc{font:800 17px Nunito,sans-serif;padding:10px 14px;border-radius:14px;border:3px solid var(--linea);background:var(--sup);color:var(--tinta);margin-top:14px;max-width:100%}.jugt{list-style:none;margin:0;padding:0}.jugt li{display:grid;grid-template-columns:40px 27px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 8px;border-bottom:1px solid var(--linea);font-size:18px}.jugt li.yo{background:var(--sol-bg);border-radius:12px}.jugt li>b:first-child{text-align:center}.jugt span b{overflow-wrap:anywhere}.jugt small{display:block;color:var(--suave);font-weight:700;font-size:13.5px}.jugt .pt{font-size:24px;color:var(--bien)}.jugt .flg{width:27px;height:18px;border-radius:3px}
 /* inicio */
 .mob .start{padding:0;place-items:end stretch;overflow:hidden}.mob .start .box{width:100%;max-height:var(--H);overflow:auto;border-radius:26px 26px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
 .mob .start h1{font-size:30px;gap:10px}.mob .start .box p{font-size:16.5px!important}.mob .prog{margin-bottom:16px}
-.mob .avs{display:grid;grid-template-columns:repeat(4,1fr)}.mob .avs button{width:100%;height:62px;font-size:36px}.mob .years{grid-template-columns:repeat(3,1fr)}.mob .field{margin-top:16px}
+.mob .ctys{grid-template-columns:1fr 1fr;max-height:none}.mob .langs{display:grid;grid-template-columns:1fr 1fr}.mob .langs button{padding:9px 6px;font-size:16px}.mob .ctys button{min-height:44px;font-size:15px;padding:7px 8px}.mob .avs{display:grid;grid-template-columns:repeat(4,1fr)}.mob .avs button{width:100%;height:62px;font-size:36px}.mob .years{grid-template-columns:repeat(3,1fr)}.mob .field{margin-top:16px}
 .mob .how{gap:8px;margin-top:12px}.mob .how>div{padding:10px 12px;font-size:15px;line-height:1.35}.mob .how .em{font-size:24px;float:left;margin:0 10px 0 0}
 /* ajustes finos */
 .mob .em{flex:none}.mob .crt{flex-wrap:wrap}
@@ -511,11 +517,17 @@ table.bt tbody tr:hover{background:var(--sup2)}
 <body>
 <div id="root"><div class="start"><div class="box"><h1>Hasta tu jubilación</h1><p>Cargando el país…</p></div></div></div>
 <div id="layer"></div>
-<script src="fx.js"></script>
-<script src="data.js"></script>
-<script src="engine.js"></script>
-<script src="paises.js"></script>
-<script src="ui.js"></script>
-<script src="movil.js"></script>
+<script>
+// Idioma: enlace (#lang=en), lo último elegido o el del navegador. El español es el original; los demás salen de idiomas/construir.mjs
+(function () {
+  var L = ['es', 'en', 'fr', 'de'], m = /lang=(es|en|fr|de)/.exec(location.hash + location.search), l = m && m[1];
+  try { l = l || localStorage.getItem('htj-idioma'); } catch (e) {}
+  if (L.indexOf(l) < 0) { l = (navigator.language || 'es').slice(0, 2).toLowerCase(); if (L.indexOf(l) < 0) l = /^(ca|gl|eu)$/.test(l) ? 'es' : 'en'; }
+  var T = { es: 0, en: ['Until You Retire', 'Loading the country…'], fr: ['Jusqu’à ta retraite', 'Chargement du pays…'], de: ['Bis zu deiner Rente', 'Das Land wird geladen …'] }[l], d = l === 'es' ? '' : l + '/';
+  window.HTJ_LANG = l; document.documentElement.lang = l;
+  if (T) { document.title = T[0]; document.querySelector('#root h1').textContent = T[0]; document.querySelector('#root p').textContent = T[1]; }
+  ['fx.js', 'clasificacion.js', d + 'data.js', 'engine.js', 'inicio.js', d + 'paises.js', d + 'ui.js', d + 'movil.js'].forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
+})();
+</script>
 </body>
 </html>

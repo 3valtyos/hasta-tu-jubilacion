@@ -1,4 +1,4 @@
-// Clasificación mundial: 25 países simulados que compiten con la España del jugador
+// Clasificación mundial: 25 países simulados que compiten con el del jugador (me)
 const WORLD = (() => {
 const Y0 = 2027;
 // Datos de partida reales, último año disponible (fuentes en data.js). Orden: riqueza por persona (dólares de 2021, igualando precios), paro, deuda 2027 y 2030 (FMI),
@@ -43,13 +43,14 @@ const P = [
   ['ener', '🔌', 'Energía de fuera', ' %', 0, 100, 0, 'De cada 100 de energía que gasta el país, cuánta tiene que comprar fuera'],
   ['hap', '😊', 'Felicidad', ' / 10', 2, 4.5, 7.8, 'La nota media que la gente pone a su vida'],
 ];
+let me = 'ESP';
 const EV = { reforma: ['✂️', 'recorta las pensiones'], sube: ['👴', 'sube las pensiones bajas'], fam: ['👶', 'ayuda a las familias con hijos'], sol: ['☀️', 'apuesta por energía propia'], crisis: ['📉', 'entra en crisis'], deuda: ['🚨', 'no puede pagar su deuda y recorta'], auge: ['🚀', 'vive un auge económico'] };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const H = (...a) => Engine.hash(...a);
 const dep = (c, y) => { const X = [2027, 2040, 2055, 2070, 2095], v = c[11]; if (y >= 2095) return v[4]; let i = 0; while (y > X[i + 1]) i++; return v[i] + (v[i + 1] - v[i]) * (y - X[i]) / (X[i + 1] - X[i]); };
 const pt = (p, v) => v == null ? null : clamp((p[0] === 'gdp' ? (Math.log(v) - Math.log(p[5])) / (Math.log(p[6]) - Math.log(p[5])) : (v - p[5]) / (p[6] - p[5])) * 100, 0, 100);
 const total = o => { let s = 0, n = 0; for (const p of P) { const x = pt(p, o[p[0]]); if (x != null) { s += x; n++; } } return s / n; };
-// Vida de un país. W: choques mundiales de la partida, los mismos que sufre España
+// Vida de un país. W: choques mundiales de la partida, los mismos que sufre el país del jugador
 function sim(seed, id, W, end, quiet) {
   const c = C[id], out = [], ev = []; let [, gdp, u, debt, d30, pov, gini, life, fert, ener, hap] = c;
   const u0 = u, un = u, drift = clamp((d30 - debt) / 3, -2, 2.5), e0 = ener; let bump = 0, gb = 0, last = {};
@@ -81,19 +82,19 @@ function sim(seed, id, W, end, quiet) {
   }
   return { out, ev };
 }
-// España de la partida: parte del dato real y cambia lo que cambie el juego
+// El país de la partida: parte del dato real y cambia lo que cambie el juego
 function esp(h, h0) {
-  const c = C.ESP, rich = (h.gdp / h.tot) / (h0.gdp / h0.tot), m = x => (x.e0m + x.e0f) / 2;
-  const o = { gdp: c[1] * rich, u: h.u, debt: h.debt, pov: clamp(c[5] * h.poverty / h0.poverty, 1, 60), gini: c[6] * h.gini / h0.gini, life: c[7] + m(h) - m(h0), fert: Math.max(0.6, c[8] + h.icf - h0.icf), ener: c[9] * h.dep[0], hap: clamp(c[10] + 0.5 * Math.log(rich) + 0.03 * (h.clima - h0.clima), 2.5, 8.3) };
+  const c = C[me], rich = (h.gdp / h.tot) / (h0.gdp / h0.tot), m = x => (x.e0m + x.e0f) / 2;
+  const o = { gdp: c[1] * rich, u: h.u, debt: h.debt, pov: c[5] == null ? null : clamp(c[5] * h.poverty / h0.poverty, 1, 60), gini: c[6] * h.gini / h0.gini, life: c[7] + m(h) - m(h0), fert: Math.max(0.6, c[8] + h.icf - h0.icf), ener: c[9] > 0 ? c[9] * h.dep[0] : c[9] * (2 - h.dep[0]), hap: clamp(c[10] + 0.5 * Math.log(rich) + 0.03 * (h.clima - h0.clima), 2.5, 8.3) };
   o.tot = total(o); return o;
 }
-const all = (seed, W, end) => { const r = {}; for (const id in C) if (id !== 'ESP') r[id] = sim(seed, id, W, end); return r; };
+const all = (seed, W, end) => { const r = {}; for (const id in C) if (id !== me) r[id] = sim(seed, id, W, end); return r; };
 // clasificación de un parámetro en un año ('tot' = media de todos)
 function rank(S, es, y, k) {
-  const L = Object.keys(C).map(id => { const o = id === 'ESP' ? es : S[id].out[y - Y0]; return { id, v: o[k], s: k === 'tot' ? o.tot : o[k] }; }).filter(x => x.v != null);
+  const L = Object.keys(C).map(id => { const o = id === me ? es : S[id].out[y - Y0]; return { id, v: o[k], s: k === 'tot' ? o.tot : o[k] }; }).filter(x => x.v != null);
   const p = P.find(q => q[0] === k), up = k === 'tot' || p[6] > p[5]; L.sort((a, b) => up ? b.v - a.v : a.v - b.v); L.forEach((x, i) => { x.pos = i + 1; }); return L;
 }
-const posOf = (S, es, y, k) => rank(S, es, y, k).find(x => x.id === 'ESP').pos;
-return { C, P, EV, sim, esp, all, rank, posOf, pt, total, Y0 };
+const posOf = (S, es, y, k) => rank(S, es, y, k).find(x => x.id === me).pos;
+return { C, get P() { return C[me][5] == null ? P.filter(p => p[0] !== 'pov') : P; }, get me() { return me; }, set me(id) { me = C[id] ? id : 'ESP'; }, EV, sim, esp, all, rank, posOf, pt, total, Y0 };
 })();
 if (typeof globalThis !== 'undefined') globalThis.WORLD = WORLD;
