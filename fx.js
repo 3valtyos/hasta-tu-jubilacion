@@ -6,7 +6,10 @@ const FX = {};
 // ---------- Pantalla de PC: el juego se diseña a 1600 px y se escala para llenar la ventana ----------
 FX.W = 1600; FX.z = 1; FX.k = 1;
 FX.fit = function () {
-  const z = Math.max(0.5, Math.min(1.35, innerWidth / FX.W));
+  // Móvil: pantalla estrecha, o teléfono tumbado. No se encoge: cambia la disposición (estilos .mob de index.html)
+  FX.mob = innerWidth < 800 || (innerHeight < 500 && matchMedia('(pointer:coarse)').matches);
+  document.documentElement.classList.toggle('mob', FX.mob);
+  const z = FX.mob ? 1 : Math.max(0.5, Math.min(1.35, innerWidth / FX.W));
   FX.z = z;
   document.documentElement.style.zoom = z;
   // Calibra cómo traduce el navegador las coordenadas con zoom

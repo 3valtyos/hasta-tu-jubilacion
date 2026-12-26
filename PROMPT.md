@@ -27,7 +27,7 @@ Eres el desarrollador principal de un juego web educativo en español de España
 ## 1. Qué es el juego
 
 - **Nombre:** «Hasta tu jubilación».
-- **Género:** simulador por turnos, educativo, para una persona, **solo para PC** (ratón y pantalla ancha).
+- **Género:** simulador por turnos, educativo, para una persona, **para ordenador y móvil** (con la misma dirección).
 - **Premisa:** el jugador es **la ciudadanía de España** (el 100 % del voto). Desde **2027** hasta **que muere su personaje**, decide cómo sale adelante el país. Los partidos no gobiernan: **proponen y preguntan**, y el ciudadano vota. Cada decisión cambia el país entero (población, economía, cuentas, ánimo) y también **la vida de su propio personaje**: sus estudios, su trabajo, su sueldo, su casa, sus hijos, su negocio y su pensión.
 - **Público:** estudiantes de secundaria y bachillerato, y adultos curiosos.
 - **Idioma y tono:** español de España, cercano, claro, frases cortas, sin tecnicismos. Si aparece un término técnico, lleva burbuja de ayuda.
@@ -44,7 +44,7 @@ Eres el desarrollador principal de un juego web educativo en español de España
   - **Motor:** la simulación. **No debe depender del navegador**, para poder ejecutarla sola (pruebas, calibración, medir el equilibrio) y pasarla a TypeScript sin tocar la lógica.
   - **Países:** los 26 países de la clasificación.
   - **Interfaz** y **efectos** (sonido, animaciones, escalado).
-  - **Aviso para móviles** (`movil.js`): en una pantalla estrecha avisa de que el juego es para ordenador y deja entrar igualmente.
+  - **Aviso para navegadores internos** (`movil.js`): si se abre dentro de TikTok, Instagram o Facebook, recomienda copiar el enlace y abrirlo en el navegador para no perder la partida.
 - **Guardado** en el almacenamiento local del navegador (clave `htj-partida-v2`): partida en curso, récord por año de nacimiento y modo, tema claro u oscuro y sonido. La partida no sale del dispositivo. Lo único que se descarga de fuera son las letras (Google Fonts) y los iconos (unpkg). Si se añaden datos nuevos, una partida guardada antes debe seguir cargando.
 - **Tipografías:** Fredoka (títulos, 500-700) y Nunito (texto, 400-900). **Noto Color Emoji** para que los emojis se vean igual en todos los sistemas.
 - **Determinismo:** todo se simula con una **semilla**. La partida se re-simula desde 2027 con la semilla y la lista de decisiones; así los contrafactuales son exactos. Una vida entera debe calcularse en décimas de segundo.
@@ -52,9 +52,16 @@ Eres el desarrollador principal de un juego web educativo en español de España
 
 ---
 
-## 3. Estilo visual: «Solar», solo PC
+## 3. Estilo visual: «Solar», ordenador y móvil
 
-- **Diseño fijo a 1600 px de ancho**, escalado con `zoom` para llenar cualquier ventana. No hay versión móvil: con ventanas estrechas todo se ve más pequeño, pero siempre con **tres columnas**: menú (izquierda), juego (centro) y «Tu jubilación» / nota (derecha).
+- **Diseño fijo a 1600 px de ancho**, escalado con `zoom` para llenar cualquier ventana. En el ordenador, siempre con **tres columnas**: menú (izquierda), juego (centro) y «Tu jubilación» / nota (derecha).
+- **Versión móvil** (ventana de menos de 800 px, o un teléfono tumbado): `FX.fit()` pone la clase `mob` y no reduce nada. Todos sus estilos empiezan por `.mob`, así que el ordenador no cambia.
+  - Una sola columna que se desplaza entera; el panel derecho queda debajo del contenido.
+  - Menú fijo abajo: País, Decidir, Mi vida, Presupuesto y Más (Gráficos, Mundo, Clasificación, Familia, Fuentes y Ajustes).
+  - Cabecera pequeña y fija: año, clima social, los tres ánimos y el sonido. El camino de la vida es una línea fina debajo.
+  - En Decidir y Presupuesto, botones fijos sobre el menú: «Ver qué cambia» y «Votar y seguir» o «Aprobar presupuesto».
+  - Lo que en el ordenador sale al pasar el ratón, aquí sale al tocar. En el presupuesto hay botones de − y + de 44 px.
+  - Las ventanas son hojas que suben desde abajo. Se propone la partida corta.
 - **Paleta (claro / oscuro):**
   - Fondo `#F4EFE6` / `#111522`; superficie `#FFFFFF` / `#1C2134`; tinta `#1E2A4A` / `#EEF0F6`; texto suave `#6B7390`.
   - Sol (acento) `#F5B700`; bien `#2E9E6A`; mal `#E0533D`; aviso `#F28C28`; hombres `#0072B2`; mujeres `#D55E00`; fantasma «sin hacer nada» `#B8BCC8` (gris punteado); navy `#1E2A4A`.

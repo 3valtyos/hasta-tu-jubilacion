@@ -8,7 +8,7 @@ Un juego sobre España, tus votos y tu pensión. Empiezas en 2027, decides cada 
 
 🕹️ [Jugar en itch.io](https://3valtyos.itch.io/hasta-tu-jubilacion) · 🎬 [Ver el vídeo](https://youtu.be/4sfiEMsbR_M) · 📺 [YouTube](https://www.youtube.com/@3valtyos) · 🎵 [TikTok](https://www.tiktok.com/@3valtyos) · 💬 [Cuéntame tu idea o un fallo](https://github.com/3valtyos/hasta-tu-jubilacion/issues)
 
-Es gratis y se juega en el navegador del ordenador, sin instalar nada. También puedes descargar esta carpeta y abrir `index.html`.
+Es gratis y se juega en el navegador, en el ordenador o en el móvil, sin instalar nada. También puedes descargar esta carpeta y abrir `index.html`.
 
 ## Qué puedes hacer
 
@@ -34,6 +34,6 @@ La partida se guarda solo en tu navegador. El juego no envía tus datos; únicam
 | `paises.js` | Los otros 25 países |
 | `ui.js` | Las pantallas |
 | `fx.js` | Sonidos y animaciones |
-| `movil.js` | Aviso para quien entra desde el móvil |
+| `movil.js` | Aviso para quien entra desde el navegador interno de TikTok, Instagram o Facebook |
 | `test/motor.js` | Pruebas: `node test/motor.js` |
 | `PROMPT.md` | El juego explicado para una IA |

@@ -1,4 +1,4 @@
-// Interfaz de escritorio de «Hasta tu jubilación». Lee el estado del motor; nunca calcula economía por su cuenta.
+// Interfaz (ordenador y móvil) de «Hasta tu jubilación». Lee el estado del motor; nunca calcula economía por su cuenta.
 (function () {
 'use strict';
 const D = DATA, E = Engine, Y0 = E.Y0;
@@ -29,6 +29,7 @@ const GRP = [
 const gen = s => ['👩', '👩🏽', '👧'].includes(G.av) ? s : s.replace(/jubilada/g, 'jubilado').replace(/Jubilada/g, 'Jubilado').replace(/Querida/g, 'Querido').replace(/tranquila/g, 'tranquilo').replace(/solita/g, 'solito').replace(/\bhija\b/g, 'hijo').replace(/\bHija\b/g, 'Hijo');
 const ZERO = 0.5, FREE = 10; // se plantan al llegar a 0 y se calman al volver a 10
 
+const scr = () => $(FX.mob ? '#app' : '#main'); // lo que se desplaza con el dedo o la rueda
 let G = null, W = null, C = {}, tab = 'pais';
 const ui = { sel: null, pyrYear: null, chart: 'pensiones', timer: null, pop: null, step: 0, name: 'Lucía', av: '👩', birth: 2010, queue: [], seen: {} };
 const fresh = k => { if (ui.seen[k]) return ''; ui.seen[k] = 1; return ' fresh'; };
@@ -215,7 +216,7 @@ function select(oid) {
   if (rescued(oid)) { denyRescue(document.querySelector(`.opt[data-sel="${CSS.escape(oid)}"]`)); return; }
   ui.sel = oid; closePop(); FX.sfx('select');
   document.querySelectorAll('.opt').forEach(el => el.setAttribute('aria-checked', el.dataset.sel === oid));
-  const v = $('[data-act=vote]'); if (v) v.disabled = false;
+  const v = $('[data-act=vote]'); if (v) v.disabled = false; const vp = $('.vprev'); if (vp) { vp.disabled = false; vp.innerHTML = prevBtn(); }
   renderAside();
   { const T = x => x.textContent.replace(/\s+/g, ' ').trim(), c = $('#aside .prev'); if (c) FX.say([T(c.querySelector('h2')).replace(/^[^\p{L}]+/u, ''), ...[...c.querySelectorAll('.prow')].map(r => { const s = [...r.children].filter(e => e.getAttribute('aria-hidden') !== 'true').map(T).filter(Boolean); return s[0] + ': ' + (s[1] === s[2] || s[2] === 'igual' ? 'sigue en ' + s[1] : 'de ' + s[1] + ' a ' + s[2]); })].join('. ')); }
 }
@@ -589,7 +590,8 @@ document.addEventListener('pointerover', e => {
   if (!el) { if (!tipPinned) tipT = setTimeout(hideTip, 160); return; }
   tipT = setTimeout(() => { showTip(el); FX.sfx('hover'); }, 220);
 });
-document.addEventListener('focusin', e => { if (ui.mute) return; const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
+document.addEventListener('scroll', () => { if (FX.mob && tipEl) hideTip(); }, true);
+document.addEventListener('focusin', e => { if (ui.mute || FX.mob) return; const el = e.target.closest('[data-tip]'); if (el) showTip(el); });
 
 // ---------- Componentes ----------
 function kpi(k, e, val, label, d, goodUp, cnt) {
@@ -663,17 +665,19 @@ function render() {
 }
 function paint() {
   hideTip(); closePop();
+  const pg = G && [tab, G.year, G.ti, G.rt.join()].join('|'), oy = FX.mob && $('#app') && ui.pg === pg ? $('#app').scrollTop : 0; ui.pg = pg;
   if (!G) { $('#root').innerHTML = startHTML(); $('#layer').innerHTML = ''; return; }
   const unread = G.chat.length - (G.chatSeen || 0);
   const h = hNow();
   const badge = t => t === 'decidir' && G.phase === 'topics' ? G.rt.length - G.ti : t === 'decidir' && G.phase === 'dilemma' ? '!' : t === 'vida' ? (spNudge() ? '!' : 0) : t === 'familia' && unread > 0 && tab !== 'familia' ? (unread > 9 ? '9+' : unread) : 0;
   $('#root').innerHTML = `<div id="app"><a class="skip" href="#main" data-skip="1">Saltar al juego</a>
     <nav class="side" aria-label="Secciones"><div class="logo"><span class="sun em">☀️</span><b>Hasta tu<br>jubilación</b></div>
-    ${TABS.map(t => `<button data-tab="${t[0]}" ${navMoney(t[0], h) ? navTip(t[0]) : ''} ${tab === t[0] ? 'aria-current="page"' : ''}>${em(t[1])}<span>${t[2]}${navTag(t[0], h)}</span>${badge(t[0]) ? `<span class="badge"${badge(t[0]) === '!' ? ' role="img" aria-label="pendiente"' : ''}>${badge(t[0])}</span>` : ''}</button>`).join('')}
-    <span class="grow"></span><button class="sec" data-act="fuentes">${em('📚')} Fuentes</button><button class="sec" data-act="ajustes">${em('⚙️')} Ajustes</button></nav>
+    ${TABS.map((t, i) => `<button data-tab="${t[0]}" ${i > 3 ? 'class="ex" ' : ''}${navMoney(t[0], h) ? navTip(t[0]) : ''} ${tab === t[0] ? 'aria-current="page"' : ''}>${em(t[1])}<span>${t[2]}${navTag(t[0], h)}</span>${badge(t[0]) ? `<span class="badge"${badge(t[0]) === '!' ? ' role="img" aria-label="pendiente"' : ''}>${badge(t[0])}</span>` : ''}</button>`).join('')}
+    <span class="grow"></span><button class="sec ex" data-act="fuentes">${em('📚')} Fuentes</button><button class="sec ex" data-act="ajustes">${em('⚙️')} Ajustes</button><button class="mo mas" data-act="mas" aria-expanded="false">${em('☰')}<span>Más</span></button></nav>
     ${hud(h)}
     <main id="main" tabindex="-1">${safe(() => ({ pais: paisHTML, decidir: decidirHTML, presu: presuHTML, graficos: graficosHTML, vida: vidaHTML, mundo: mundoHTML, ranking: rankingHTML, familia: familiaHTML })[tab](h))}</main>
     <aside class="right" id="aside">${safe(() => asideHTML(h))}</aside></div>`;
+  if (oy) $('#app').scrollTop = oy;
   if (tab === 'familia') G.chatSeen = G.chat.length;
   $('#layer').innerHTML = overlayHTML(h);
   if (tab === 'graficos') drawChart();
@@ -705,7 +709,7 @@ function hud(h) {
     <div><div class="row sb"><b>${cl < 30 ? '🔥 Estallido' : cl < 40 ? '✊ Huelgas' : cl < 45 ? '📣 Protestas' : 'Clima social'}</b><b class="f" style="font-size:24px" data-cnt="clima" data-v="${cl}" data-f="0">${nf(cl)}</b></div>
     <div class="meter"><span style="width:${cl}%;background:${cl < 40 ? 'var(--mal)' : cl < 45 ? 'var(--aviso)' : 'var(--bien)'}"></span>${[30, 40, 45].map(t => `<i class="tk" style="left:${t}%"></i>`).join('')}</div>
     <div class="grps">${GRP.map(g => { const v = h[g.m], lk = isLocked(g); return `<button class="g ${lk ? 'lk' : v < 20 ? 'low' : ''}" data-act="sheet" data-k="${g.m}" data-e="${g.e}" ${tip('Ánimo de ' + g.los, lk ? '¡A cero! No puedes votar nada que les perjudique hasta que vuelva a ' + FREE : 'Si llega a 0 se plantan: no podrás votar nada que les perjudique', nf(v) + ' de 100')}>${em(lk ? '🔒' : g.e)}<b>${nf(v)}</b></button>`; }).join('')}</div></div></div>
-   <button class="hudbtn" data-act="sound" ${tip('Sonido', FX.on ? 'Activado' : 'Desactivado', 'Clic para cambiar')}>${em(FX.on ? '🔊' : '🔇')}</button>
+   <button class="hudbtn" data-act="sound" ${tip('Sonido', FX.on ? 'Activado' : 'Desactivado', 'Pulsa para cambiar')}>${em(FX.on ? '🔊' : '🔇')}</button>
   </header>`;
 }
 
@@ -878,7 +882,7 @@ function spend(s) {
   const mg = evNow('mag'), tot = x => myEv(x).reduce((a, e) => a + e.v, 0); // sin local o sin nadie contratado no hay empresa en la que invertir
   if ((k === 'biz' || k === 'emp' || k === 'neg') && mg && mg.v > 0 && !(cashNow() || {}).K && !evNow('neg') && (tot('biz') < 2 || tot('emp') < 1)) G.me = G.me.filter(e => e !== mg);
   C = {}; FX.sfx(v === 'undo' ? 'select' : 'stamp'); if (v !== 'undo') FX.toast({ kid: em('👶') + ' ¡Vais a tener un hijo! Nacerá en ' + (G.year + 1), home: em('🔑') + ' Te mudas en ' + (G.year + 1) + (c ? ', con la casa pagada' : ''), amo: em('🎉') + ' Pagas toda la hipoteca', bet: em('🎲') + ' Te juegas la empresa. Lo sabrás en ' + (G.year + 3), mag: +v < 0 ? em('💰') + ' Vendes parte de tu empresa' : em('🏭') + ' Inviertes en tu empresa', p2: +v < 0 ? em('💰') + ' Vendes un piso' : em('🏘️') + ' Compras un piso para alquilar', emp: +v < 0 ? em('👋') + ' Despides a ' + (+v < -1 ? -v + ' personas' : 'una persona') : em('🤝') + ' Contratas a ' + (+v > 1 ? v + ' personas' : 'una persona'), neg: em('🏪') + ' Abres tu negocio en ' + (G.year + 1), inv: em('🚪') + ' Sales de la inversión' }[k] || (/^i[1-8]$/.test(k) ? (+v < 0 ? em('🚪') + ' Sacas tu dinero de ' : em('📈') + ' Inviertes en ') + INVN[+k[1]][1] : '') || em('✅') + ' Hecho: desde ' + (G.year + 1));
-  save(); const m = $('#main'), t = m ? m.scrollTop : 0; render(); if ($('#main')) $('#main').scrollTop = t;
+  save(); const m = scr(), t = m ? m.scrollTop : 0; render(); if (scr()) scr().scrollTop = t;
 }
 function cashHTML(j, r) {
   const c = cashNow(), z = r.cash && r.cash.rows.find(x => x.y === G.year); if (!c || !z) return '';
@@ -993,7 +997,7 @@ function spendHTML(j, q) {
    ${S('🏠', 'Casa', homes) + S('💶', 'Pagar de golpe', cash, 'con tus ahorros') + S('☀️', 'Mejoras', oth.filter(x => x.includes('sol:1')))  + (G.retired ? '' : S('👶', 'Hijos', [kid, ...hij])) + (G.retired && hij.length ? S('👶', 'Hijos', hij) : '') + S('🩺', 'Salud y cuidados', sal) + `<div id="sp-neg"></div>` + (bets.length ? S('🎲', 'Apuestas para llegar a lo más alto', bets, 'se sabe a los 3 años; la ciencia y el empleo del país mejoran tu suerte') : '') + (biz.length ? S('🏪', 'Tu negocio', biz) : '') + S('🛒', 'Ritmo de vida', sty) + S('🚗', 'Coche', car) + S('🧹', 'Servicio doméstico', dom) + `<h3 class="sph">${em('💼')} Tus inversiones</h3>` + invHTML(j, B) + `<h3 class="sph">${em('📈')} Invertir más <small class="muted">elige dónde y cuánto</small></h3><div class="spts" style="margin:0 0 6px">${IVT.map(t => `<button class="pill spt" data-ivt="${t[0]}" aria-pressed="${ivt === t[0]}">${em(t[1])} ${t[2]}</button>`).join('')}</div><p class="small muted b" style="margin:0 0 10px">${IV[3]}. El dinero que no inviertes se queda en el banco: ni sube ni baja.<br>${em('📜')} <span style="color:var(--tinta)">En la vida real: ${IV[4]}.</span></p><div class="lch sp">${ivA.join('')}</div>` + S('🏘️', 'Pisos', inv.filter(x => x.includes('"p2:'))) + (oth.some(x => x.includes('cur:')) ? S('📜', 'En ti', oth.filter(x => x.includes('cur:'))) : '')}</section>`;
 }
 function lifeSvg(j, r) {
-  const A = j.life.rows, B = r.life.rows; if (A.length < 2) return ''; const w = 760, h = 230, x0 = A[0].y, x1 = A.at(-1).y, mx = Math.max(...A.map(x => x.net), ...B.map(x => x.net)) / 12 * 1.08;
+  const A = j.life.rows, B = r.life.rows; if (A.length < 2) return ''; const w = FX.mob ? 400 : 760, h = 230, x0 = A[0].y, x1 = A.at(-1).y, mx = Math.max(...A.map(x => x.net), ...B.map(x => x.net)) / 12 * 1.08;
   const X = y => 52 + (y - x0) / (x1 - x0) * (w - 64), Y = v => h - 28 - v / 12 / mx * (h - 42), P = L => L.map((q, i) => (i ? 'L' : 'M') + X(q.y).toFixed(1) + ' ' + Y(q.net).toFixed(1)).join('');
   const past = A.filter(q => q.y <= G.year), fut = A.filter(q => q.y >= G.year), stp = mx > 3000 ? 1000 : 500; let o = '';
   for (let v = 0; v <= mx; v += stp) o += `<line x1="52" x2="${w - 12}" y1="${Y(v * 12)}" y2="${Y(v * 12)}" stroke="var(--linea)"/><text x="46" y="${Y(v * 12) + 5}" text-anchor="end">${nf(v)}</text>`;
@@ -1186,7 +1190,7 @@ function budTop(d, h) {
 function budRow(r, d, h) {
   const k = r[0], L = E.BUD[k], v = d[k] || 0, a = budAmt(k, v, h), lim = budLim(k), mx = budTopOf(k), rng = mx - L.min, on = budOn(), cur = budLast()[k] || 0;
   return `<div class="brow ${lim.why ? 'lk' : ''}" data-row="${k}"><span class="bi em">${r[1]}</span><div class="bn" ${tip(r[2], '▲ ' + r[3] + '. ▼ ' + r[4], lim.why ? '🔒 ' + lim.why : 'Hoy: ' + nf(a, 1) + ' % del PIB')} data-e="${r[1]}"><b>${r[2]}${lim.why ? ' 🔒' : ''}</b><small data-ba="${k}">${M_(a, h)}</small></div>
-   <div class="bs"><i class="z" style="left:${-L.min / rng * 100}%"></i>${cur ? `<i class="z c" style="left:${(cur - L.min) / rng * 100}%"></i>` : ''}<input type="range" min="${L.min}" max="${mx}" step="5" value="${v}" data-bud="${k}" aria-label="${r[2]}: cambio en %" aria-valuetext="${budSay(k, v, a, h)}" ${on ? '' : 'disabled'} style="--p:${(v - L.min) / rng * 100}%;--z:${-L.min / rng * 100}%"></div>
+   ${on ? `<button class="mo bst" data-bst="-5" aria-label="Bajar ${r[2]}">−</button><button class="mo bst b2" data-bst="5" aria-label="Subir ${r[2]}">+</button>` : ''}<div class="bs"><i class="z" style="left:${-L.min / rng * 100}%"></i>${cur ? `<i class="z c" style="left:${(cur - L.min) / rng * 100}%"></i>` : ''}<input type="range" min="${L.min}" max="${mx}" step="5" value="${v}" data-bud="${k}" aria-label="${r[2]}: cambio en %" aria-valuetext="${budSay(k, v, a, h)}" ${on ? '' : 'disabled'} style="--p:${(v - L.min) / rng * 100}%;--z:${-L.min / rng * 100}%"></div>
    <span class="bp f ${budCls(k, v)}" data-bp="${k}">${v ? sg(v, 0) + ' %' : '='}</span>${k === 'viv' ? casasRow(d) : ''}</div>`;
 }
 const budSay = (k, v, a, h) => (v ? sg(v, 0) + ' %' : 'como siempre') + ', ' + M_(a, h);
@@ -1198,6 +1202,7 @@ function presuHTML(h) {
   return `<section class="card"><div class="row sb"><h2>${em('💰')} El presupuesto de España · ${G.year}</h2><span class="pill">${on ? 'Mueve las barras y pulsa «Aprobar»' : G.phase === 'dilemma' ? 'Primero, el dilema' : 'Solo para mirar'}</span></div>
     <div id="btop">${budTop(d, h)}</div>
     <div class="dmet" ${tip('Deuda: ' + nf(h.debt) + ' % del PIB', 'Con ' + 125 + ' % empiezan los recortes forzosos, con ' + E.RESC_ON + ' % llega el rescate y con ' + E.DEFAULT_AT + ' % el país quiebra', 'Interés: ' + nf(h.i, 1) + ' %')} data-e="🏦"><b>${em('🏦')} Deuda ${nf(h.debt)} %</b><div class="dbar"><span style="width:${dp(h.debt)}%;background:${h.debt > 180 ? 'var(--mal)' : h.debt > 125 ? 'var(--aviso)' : 'var(--bien)'}"></span>${[[125, '✂️', 'recortes'], [E.RESC_ON, '🚨', 'rescate'], [E.DEFAULT_AT, '💥', 'quiebra']].map(x => `<i style="left:${dp(x[0])}%"></i><em style="left:${dp(x[0])}%">${x[1]} ${x[0]}</em>`).join('')}</div></div></section>
+   ${on ? `<button class="mo vprev" data-act="verprev"><span>${em('🔮')}<small>Ver qué cambia</small></span></button>` : ''}
    ${h.fund > 0.5 ? `<div class="fundb" ${tip('Fondo de ahorro', 'Con la deuda a cero, lo que sobra se ahorra y crece un 3 % al año, además de los precios. Si un año falta dinero, sale de aquí antes de pedir prestado', M_(h.fund, h))} data-e="🌱">${em('🌱')}<div><b>Fondo de ahorro: ${M_(h.fund, h)}</b><span>Es el ${nf(h.fund)} % del PIB. Este año pone ${M_(h.fundUse, h)} para las pensiones. Mientras haya fondo, las barras de gasto llegan más lejos.</span></div></div>` : ''}
    ${h.resc ? `<div class="lockb">${em('🚨')}<div><b>España está rescatada</b><span>Las subidas de gasto no valen y las leyes caras van a la mitad. Baja la deuda del ${E.RESC_OFF} % para volver a decidir.</span></div></div>` : ''}
    ${modCard()}
@@ -1321,8 +1326,13 @@ function decidirHTML(h) {
    <section class="ask${fk}">${ic(D.CATS[tp.cat][1])}<div><small>CONSULTA CIUDADANA · TEMA ${G.ti + 1} DE ${G.rt.length} · ${esc(D.CATS[tp.cat][0].toUpperCase())}</small><h1>Los partidos te preguntan: ${esc(tp.t)}</h1><p>${subline(tid, h)}</p></div></section>
    ${lockBanner()}
    <div class="opts" role="radiogroup" aria-label="Propuestas">${opts.map((o, i) => optCard(o, i, fk)).join('')}</div>
-   <div class="split2">${marchaHTML()}<button class="vote" data-act="vote" ${ui.sel ? '' : 'disabled'}>${em('🗳️')}<span>Votar y seguir<small>Tu voto pesa: 100 % · ${G.ti + 1}/${G.rt.length}</small></span></button></div>`;
+   <div class="split2">${marchaHTML()}<button class="mo vprev" data-act="verprev" ${ui.sel ? '' : 'disabled'}>${prevBtn()}</button><button class="vote" data-act="vote" ${ui.sel ? '' : 'disabled'}>${em('🗳️')}<span>Votar y seguir<small>Tu voto pesa: 100 % · ${G.ti + 1}/${G.rt.length}</small></span></button></div>`;
 }
+const prevBtn = () => { // móvil: resumen de lo que cambia, junto al botón de votar
+  if (!ui.sel) return `<span>${em('👆')} Elige<small>una propuesta</small></span>`;
+  if (ui.sel.startsWith('N:')) return `<span>${em('⏸️')} Igual<small>Ver detalle</small></span>`;
+  const d = preview(ui.sel).ds, m = (d[0] + d[1]) / 2; return `<span><b class="${Math.abs(m) < 0.05 ? '' : m > 0 ? 'up' : 'dn'}">🏅 ${Math.abs(m) < 0.05 ? '=' : sg(m, 1)}</b><small>Ver qué cambia</small></span>`;
+};
 function lockBanner() {
   const L = lockedGroups(); const rb = inRescue() ? `<div class="lockb">${em('🚨')}<div><b>España está rescatada</b><span>La deuda es del ${nf(hNow().debt)} % del PIB. No puedes aprobar nada que cueste dinero hasta que baje del ${E.RESC_OFF} %. Mira el presupuesto.</span></div><button class="btn" style="flex:none;white-space:nowrap;color:var(--tinta)" data-tab="presu">Ver presupuesto</button></div>` : '';
   if (!L.length) return rb;
@@ -1414,7 +1424,7 @@ function propuestasHTML() {
   const L = G.balances;
   return `<section class="card"><h2>${em('📋')} Mis propuestas</h2>${L.length ? L.map((b, i) => { const o = D.OPT[b.id]; const F = D.FAM[o.f];
     const st = b.data ? b.data.stamp : ['⏳ Balance en ' + b.due, 'var(--suave)'];
-    return `<button class="mp" ${b.data ? `data-bal="${i}"` : ''} ${tip(o.ti, F.n + ' · votada en ' + b.year, b.data ? 'Clic para ver el balance' : 'Aún es pronto para juzgarla')}><span class="row" style="gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:${F.c};display:inline-block"></i><b>${esc(o.ti)} (${b.year})</b></span><b style="color:${st[1]}">${st[0]}</b></button>`; }).join('') : '<p class="muted b">Cuando votes propuestas aparecerán aquí con su balance.</p>'}</section>`;
+    return `<button class="mp" ${b.data ? `data-bal="${i}"` : ''} ${tip(o.ti, F.n + ' · votada en ' + b.year, b.data ? 'Pulsa para ver el balance' : 'Aún es pronto para juzgarla')}><span class="row" style="gap:8px"><i style="width:12px;height:12px;border-radius:50%;background:${F.c};display:inline-block"></i><b>${esc(o.ti)} (${b.year})</b></span><b style="color:${st[1]}">${st[0]}</b></button>`; }).join('') : '<p class="muted b">Cuando votes propuestas aparecerán aquí con su balance.</p>'}</section>`;
 }
 function drawChart() {
   const svg = $('#chart'); if (!svg) return;
@@ -1424,7 +1434,8 @@ function drawChart() {
     inflacion: [['IPC', h => h.infl, '#E0533D'], ['Revalorización', h => h.infl + (h.rv - 1) * 100, '#F5B700'], ['Subida salarios', h => h.infl + h.realWageG * 100, '#0072B2']],
     vivienda: [['Casas (M)', h => h.viv.vivir / 1000, '#2E9E6A'], ['Hogares (M)', h => h.viv.hog / 1000, '#E0533D']],
     dependencias: [['Energía', h => h.dep[0], '#E0533D'], ['Alimentos', h => h.dep[1], '#F28C28'], ['Comercio', h => h.dep[2], '#7E6BB5'], ['Suministros', h => h.dep[3], '#2F7F8C'], ['Tipos', h => h.dep[4], '#1E2A4A']] }[ui.chart];
-  const Wd = 980, Ht = 460, pl = 56, pr = 80, pt = 50, pb = 46;
+  const mb = FX.mob, ny = S.length + (ui.chart === 'dependencias' ? 0 : 1), lg = i => mb ? [i % 3 * 145, Math.floor(i / 3) * 24] : [i * 150, 0]; // leyenda: en el móvil, tres por fila
+  const Wd = mb ? 480 : 980, Ht = 460, pl = mb ? 40 : 56, pr = mb ? 58 : 80, pt = mb ? 56 + lg(ny - 1)[1] : 50, pb = 46;
   const x0 = Y0, x1 = G.dead ? G.year : Math.max(Math.round(jubNow().endY), G.year + 2);
   const now = runNow().H, pj = jubNow().H, rf = jubRef().H;
   const ghost = ui.chart === 'dependencias' ? null : S[0];
@@ -1435,11 +1446,11 @@ function drawChart() {
   const X = y => pl + (y - x0) / (x1 - x0) * (Wd - pl - pr), Yv = v => pt + (1 - (v - lo) / (hi - lo)) * (Ht - pt - pb);
   let o = `<rect x="${X(G.year)}" y="${pt}" width="${X(x1) - X(G.year)}" height="${Ht - pt - pb}" fill="var(--sup2)" rx="8"/><text x="${(X(G.year) + X(x1)) / 2}" y="${(pt + Ht - pb) / 2}" text-anchor="middle" style="font-size:22px;font-family:Fredoka;fill:var(--fantasma)">${G.dead ? '' : '🔮 Futuro por jugar'}</text>`;
   for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; o += `<line x1="${pl}" x2="${Wd - pr}" y1="${Yv(v)}" y2="${Yv(v)}" stroke="var(--linea)"/><text x="${pl - 10}" y="${Yv(v) + 5}" text-anchor="end">${nf(v, hi - lo < 5 ? 1 : 0)}</text>`; }
-  for (let y = x0; y <= x1; y += 10) o += `<text x="${X(y)}" y="${Ht - pb + 26}" text-anchor="middle">${y}</text>`;
+  for (let y = x0; y <= x1; y += mb ? 20 : 10) o += `<text x="${X(y)}" y="${Ht - pb + 26}" text-anchor="middle">${y}</text>`;
   if (ghost) { let d = ''; for (let y = x0; y <= x1; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Yv(ghost[1](rf[y - Y0])).toFixed(1); o += `<path d="${d}" fill="none" stroke="var(--suave)" stroke-width="3" stroke-dasharray="8 7"/>`; }
   if (ghost && G.year < x1) { let d = ''; for (let y = G.year; y <= Math.min(x1, pj.length + Y0 - 1); y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Yv(S[0][1](pj[y - Y0])).toFixed(1); o += `<path d="${d}" fill="none" stroke="${S[0][2]}" stroke-width="2.5" stroke-dasharray="2 6" opacity=".8"/>`; }
   S.forEach(s => { let d = ''; for (let y = x0; y <= G.year; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Yv(s[1](now[y - Y0])).toFixed(1); const lv = s[1](now[G.year - Y0]); o += `<path class="ln" d="${d}" fill="none" stroke="${s[2]}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${X(G.year)}" cy="${Yv(lv)}" r="7" fill="${s[2]}"/><text x="${X(G.year) + 12}" y="${Yv(lv) + 6}" style="fill:${s[2]};font-family:Fredoka;font-size:19px">${nf(lv, 1)}</text>`; });
-  o += `<g transform="translate(${pl},20)">${S.map((s, i) => `<rect x="${i * 150}" y="-8" width="22" height="6" rx="3" fill="${s[2]}"/><text x="${i * 150 + 28}" y="0" style="fill:var(--tinta)">${s[0]}</text>`).join('')}${ghost ? `<line x1="${S.length * 150}" x2="${S.length * 150 + 22}" y1="-5" y2="-5" stroke="var(--suave)" stroke-width="3" stroke-dasharray="5 4"/><text x="${S.length * 150 + 28}" y="0" style="fill:var(--tinta)">Sin hacer nada</text>` : ''}</g>`;
+  o += `<g transform="translate(${mb ? 12 : pl},20)">${S.map((s, i) => `<rect x="${lg(i)[0]}" y="${lg(i)[1] - 8}" width="22" height="6" rx="3" fill="${s[2]}"/><text x="${lg(i)[0] + 28}" y="${lg(i)[1]}" style="fill:var(--tinta)">${s[0]}</text>`).join('')}${ghost ? `<line x1="${lg(ny - 1)[0]}" x2="${lg(ny - 1)[0] + 22}" y1="${lg(ny - 1)[1] - 5}" y2="${lg(ny - 1)[1] - 5}" stroke="var(--suave)" stroke-width="3" stroke-dasharray="5 4"/><text x="${lg(ny - 1)[0] + 28}" y="${lg(ny - 1)[1]}" style="fill:var(--tinta)">Sin hacer nada</text>` : ''}</g>`;
   svg.setAttribute('aria-label', 'Gráfico de ' + CHARTS.find(c => c[0] === ui.chart)[2].toLowerCase() + '. ' + S.map(s => `${s[0]}: ${nf(s[1](now[0]), 1)} en ${Y0} y ${nf(s[1](now[G.year - Y0]), 1)} en ${G.year}`).join('. ') + (ghost ? `. Sin hacer nada, ${ghost[0].toLowerCase()}: ${nf(ghost[1](rf[G.year - Y0]), 1)} en ${G.year}` : ''));
   { const ys = []; for (let y = x0; y <= G.year; y += 4) ys.push(y); const tb = $('#charttb'); if (tb) tb.innerHTML = `<table><caption>Datos del gráfico, cada cuatro años</caption><tr><th>Año</th>${S.map(s => `<th>${s[0]}</th>`).join('')}${ghost ? '<th>Sin hacer nada</th>' : ''}</tr>${ys.map(y => `<tr><th>${y}</th>${S.map(s => `<td>${nf(s[1](now[y - Y0]), 1)}</td>`).join('')}${ghost ? `<td>${nf(ghost[1](rf[y - Y0]), 1)}</td>` : ''}</tr>`).join('')}</table>`; }
   const evs = []; for (let y = x0; y <= G.year; y++) { for (const s of W[y].shocks) evs.push([y, D.SHM[s]]); for (const e of W[y].events) evs.push([y, D.EVM[e]]); }
@@ -1460,7 +1471,7 @@ function drawChart() {
     S.forEach(s => { const h = past ? now[y - Y0] : (ghost && s === S[0] ? pj[y - Y0] : null); if (!h) return; const v = s[1](h); dots += `<circle cx="${X(y)}" cy="${Yv(v)}" r="6" fill="${s[2]}" stroke="#fff" stroke-width="2"/>`; lines.push(`● ${s[0]}: ${nf(v, 1)}`); });
     if (ghost && rf[y - Y0]) lines.push(`┄ Sin hacer nada: ${nf(ghost[1](rf[y - Y0]), 1)}`);
     $('#xhd').innerHTML = dots;
-    const t = $('#xht'); const bx = X(y) + 14 > Wd - 240 ? X(y) - 240 : X(y) + 14;
+    const t = $('#xht'); const bx = Math.max(4, X(y) + 14 > Wd - 240 ? X(y) - 240 : X(y) + 14);
     t.innerHTML = lines.map((l, i) => `<tspan x="${bx + 12}" dy="${i ? 20 : 0}" style="fill:#fff;${i ? '' : 'font-weight:900;font-size:16px'}">${esc(l)}</tspan>`).join('');
     t.setAttribute('y', pt + 24); const b = $('#xhb'); b.setAttribute('x', bx); b.setAttribute('y', pt + 2); b.setAttribute('width', 226); b.setAttribute('height', lines.length * 20 + 14);
   });
@@ -1537,7 +1548,7 @@ function rankingHTML() {
   <p class="small muted">Los datos de partida son reales, los últimos publicados. Lo que pasa después en los demás países es una simulación, no una previsión.</p>`;
 }
 function rkSvg(n) {
-  const w = 620, h = 260, l = 44, r = 14, t = 14, b = 30, X = y => l + (y - Y0) / Math.max(1, G.year - Y0) * (w - l - r), Q = p => t + (p - 1) / (n - 1) * (h - t - b), D2 = ref => { let d = ''; for (let y = Y0; y <= G.year; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Q(rkPos('tot', y, ref)).toFixed(1); return d; };
+  const w = FX.mob ? 380 : 620, h = 260, l = 44, r = 14, t = 14, b = 30, X = y => l + (y - Y0) / Math.max(1, G.year - Y0) * (w - l - r), Q = p => t + (p - 1) / (n - 1) * (h - t - b), D2 = ref => { let d = ''; for (let y = Y0; y <= G.year; y++) d += (d ? 'L' : 'M') + X(y).toFixed(1) + ' ' + Q(rkPos('tot', y, ref)).toFixed(1); return d; };
   return `<svg viewBox="0 0 ${w} ${h}" style="width:100%" role="img" aria-label="Puesto de España cada año">${[1, 5, 10, 15, 20, 26].map(p => `<line x1="${l}" x2="${w - r}" y1="${Q(p)}" y2="${Q(p)}" stroke="var(--linea)"/><text x="${l - 8}" y="${Q(p) + 5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--suave)">${p}.ª</text>`).join('')}<text x="${l}" y="${h - 6}" font-size="14" font-weight="700" fill="var(--suave)">${Y0}</text><text x="${w - r}" y="${h - 6}" text-anchor="end" font-size="14" font-weight="700" fill="var(--suave)">${G.year}</text>
    <path d="${D2(true)}" fill="none" stroke="var(--suave)" stroke-width="2.500" stroke-dasharray="5 6"/><path d="${D2(false)}" fill="none" stroke="#E0533D" stroke-width="4" stroke-linejoin="round"/><circle cx="${X(G.year)}" cy="${Q(rkPos('tot'))}" r="7" fill="#E0533D"/></svg><p class="small b"><span style="color:#E0533D">━ Con tus votos</span> &nbsp; <span class="muted">┅ Sin tus votos</span></p>`;
 }
@@ -1768,7 +1779,7 @@ function startHTML() {
       <div style="--i:2"><span class="em">📰</span><b>Cuatro años después</b>, el periódico te cuenta qué ha pasado y por qué.</div>
       <div style="--i:3"><span class="em">🏅</span><b>Tu nota</b>: la mitad es el país que dejas; el resto, tu bolsillo (pensión y sueldo) y la felicidad de los grupos.</div>
       <div style="--i:4"><span class="em">🔒</span><b>Cuida los ánimos</b>: si un grupo llega a cero, no podrás votar nada que le perjudique.</div>
-      <div style="--i:5"><span class="em">👆</span><b>Pasa el ratón</b> por cualquier emoji o número para ver qué significa.</div>
+      <div style="--i:5"><span class="em">👆</span><b>${FX.mob ? 'Toca' : 'Pasa el ratón'}</b> ${FX.mob ? '' : 'por '}cualquier emoji o número para ver qué significa.</div>
       </div>`;
   return `<div class="start">${floaty}<div class="box">${prog}${body}<div class="btns">${has && st === 0 ? '<button class="btn" data-act="continue">▶️ Continuar partida</button>' : ''}${st > 0 ? '<button class="btn" data-act="back">◂ Atrás</button>' : ''}<button class="btn pri" data-act="${st < 2 ? 'next' : 'begin'}">${st < 2 ? 'Siguiente ▸' : '🚀 Empezar en 2027'}</button></div></div></div>`;
 }
@@ -1796,15 +1807,17 @@ document.addEventListener('click', e => {
   const t = e.target;
   if (t.closest('[data-skip]')) { e.preventDefault(); focusTo($('#main')); return; }
   if (t.closest('button,[data-dil]')) FX.sfx('click');
+  const nv = document.querySelector('nav.open'); if (nv && !t.closest('nav')) { nv.classList.remove('open'); nv.querySelector('.mas').setAttribute('aria-expanded', 'false'); }
+  const bs = t.closest('[data-bst]'); if (bs) { const i = bs.closest('.brow').querySelector('input'); i.value = +i.value + +bs.dataset.bst; budInput(i); return; }
   const tb = t.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; ui.modal = null; ui.sheet = null; render(); const m = $('#main'); if (m) m.scrollTop = 0; if (tab === 'familia') { const cb = $('#chatbody'); if (cb) cb.scrollTop = cb.scrollHeight; } return; }
   const q = t.closest('[data-q]'); if (q) { e.stopPropagation(); if (ui.pop === q.dataset.q && ui.pinned) closePop(); else openPop(q.dataset.q, q, true); return; }
-  const op = t.closest('[data-sel]'); if (op && !t.closest('#pop')) { select(op.dataset.sel); return; }
+  const op = t.closest('[data-sel]'); if (op && !t.closest('#pop')) { const q = FX.mob && op.dataset.sel === ui.sel && t.closest('[data-tip]'); if (q) showTip(q, true); else select(op.dataset.sel); return; }
   const lf = t.closest('[data-life]'); if (lf) { lifePick(lf.dataset.life); return; }
   const sp = t.closest('[data-sp]'); if (sp) { if (!sp.classList.contains('no')) spend(sp.dataset.sp); else { FX.sfx('down'); FX.toast(em('🔒') + ' ' + sp.dataset.why); } return; }
-  const iv1 = t.closest('[data-ivt]'); if (iv1) { ui.ivt = +iv1.dataset.ivt; const m = $('#main'), y = m.scrollTop; render(); $('#main').scrollTop = y; FX.sfx('select'); return; }
+  const iv1 = t.closest('[data-ivt]'); if (iv1) { ui.ivt = +iv1.dataset.ivt; const y = scr().scrollTop; render(); scr().scrollTop = y; FX.sfx('select'); return; }
   const lc = t.closest('[data-lch]'); if (lc) { lifeChange(lc.dataset.lch); return; }
   const dl = t.closest('[data-dil]'); if (dl) { chooseDilemma(+dl.dataset.dil); return; }
-  const rk = t.closest('[data-rk]'); if (rk) { ui.rk = rk.dataset.rk; const m = $('#main'), y = m.scrollTop; render(); $('#main').scrollTop = y; FX.sfx('select'); return; }
+  const rk = t.closest('[data-rk]'); if (rk) { ui.rk = rk.dataset.rk; const y = scr().scrollTop; render(); scr().scrollTop = y; FX.sfx('select'); return; }
   const ch = t.closest('[data-chart]'); if (ch) { ui.chart = ch.dataset.chart; render(); return; }
   const cp = t.closest('[data-cri]'); if (cp) { crisisPick(cp.dataset.cri, cp); return; }
   const mo = t.closest('[data-mod]'); if (mo && !t.closest('a')) { ui.ms = mo.dataset.mod; const m = $('.modal'), y = m.scrollTop; render(); $('.modal').scrollTop = y; FX.sfx('select'); return; }
@@ -1835,6 +1848,8 @@ document.addEventListener('click', e => {
     modelo: () => { ui.modal = 'modelo'; ui.ms = null; render(); FX.sfx('page'); }, modok: modApprove, fuentes: () => { ui.modal = 'fuentes'; render(); }, ajustes: () => { ui.modal = 'ajustes'; render(); },
     closemodal: () => { ui.modal = null; ui.sheet = null; render(); }, closepop: closePop,
     sheet: () => { if (a.dataset.k && MET[a.dataset.k]) { ui.sheet = a.dataset.k; hideTip(); render(); FX.sfx('page'); } },
+    mas: () => { const o = a.closest('nav').classList.toggle('open'); a.setAttribute('aria-expanded', o); },
+    verprev: () => $('#aside').scrollIntoView({ behavior: 'smooth', block: 'start' }),
     sound: () => { FX.setSound(!FX.on); render(); if (FX.on) FX.sfx('select'); },
     pyrplay: pyrPlay, budok: budApprove, budspread: budSpread, budback: () => { ui.bud = null; render(); FX.sfx('page'); }, budzero: () => { const d = budDraft(); for (const k of E.BKEYS) { const l = budLim(k); d[k] = Math.max(l.lo, Math.min(l.hi, 0)); } render(); FX.sfx('page'); },
   })[act]?.();
@@ -1856,7 +1871,7 @@ addEventListener('resize', () => FX.fit());
 
 // ---------- Arranque ----------
 try { const th = localStorage.getItem('htj-tema'); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
-FX.fit();
+FX.fit(); ui.quick = FX.mob; // en el móvil se propone la partida corta
 function start() { render(); }
 start();
 })();
